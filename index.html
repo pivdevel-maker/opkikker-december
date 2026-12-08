@@ -188,9 +188,9 @@ function meetScroll(){
   const max = vw.scrollHeight - vw.clientHeight;
   const pct = max > 0 ? Math.round(vw.scrollTop / max * 100) : 100;
   meting.scroll = Math.max(meting.scroll, pct);
-  const a = $('art7'), boxTop = vw.getBoundingClientRect().top, boxBot = vw.getBoundingClientRect().bottom;
-  const r = a.getBoundingClientRect();
-  if (r.top < boxBot - 20 && r.bottom > boxTop) meting.art7 = true;
+  // artikel 7 telt als gezien zodra de onderkant van het venster er ooit voorbij kwam (ook bij snel scrollen)
+  const a = $('art7'), art7Pos = a.getBoundingClientRect().top - vw.getBoundingClientRect().top + vw.scrollTop;
+  if (vw.scrollTop + vw.clientHeight > art7Pos + 20) meting.art7 = true;
 }
 vw.addEventListener('scroll', meetScroll, {passive:true});
 
