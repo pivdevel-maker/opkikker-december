@@ -48,13 +48,13 @@ h2{font-size:72px;margin-bottom:34px}
 .legende b{font-family:"Bricolage Grotesque";font-size:54px}
 
 /* cirkels */
-.cirkels{position:relative;height:660px}
+.cirkels{position:relative;height:620px;margin-top:10px}
 .cirkel{position:absolute;border-radius:50%;border:4px solid var(--inkt);display:flex;justify-content:center;padding-top:30px;font:800 32px "Bricolage Grotesque";opacity:0;transform:scale(.7);transition:opacity .6s,transform .7s cubic-bezier(.2,1.4,.4,1)}
 .cirkel.aan{opacity:1;transform:scale(1)}
-.c1{width:900px;height:660px;left:-20px;top:0;background:#fff}
-.c2{width:720px;height:520px;left:70px;top:120px;background:#cfe0ff}
-.c3{width:540px;height:380px;left:160px;top:240px;background:var(--roze)}
-.c4{width:320px;height:200px;left:270px;top:400px;background:var(--geel);align-items:center;padding:0;text-align:center;line-height:1.1;flex-direction:column;justify-content:center}
+.c1{width:820px;height:620px;left:0;top:0;background:#fff}
+.c2{width:660px;height:490px;left:80px;top:115px;background:#cfe0ff}
+.c3{width:500px;height:360px;left:160px;top:235px;background:var(--roze)}
+.c4{width:300px;height:180px;left:260px;top:405px;background:var(--geel);align-items:center;padding:0;text-align:center;line-height:1.1;flex-direction:column;justify-content:center}
 .c4 small{display:block;font:500 18px "IBM Plex Mono";margin-top:8px}
 .anno{position:absolute;font:500 22px "IBM Plex Mono";line-height:1.35;opacity:0;transition:opacity .5s .4s}
 .cirkel.aan + .anno,.anno.aan{opacity:1}
@@ -203,13 +203,13 @@ h2{font-size:72px;margin-bottom:34px}
   <div><span class="kicker">Waar past een taalmodel?</span></div>
   <div class="cirkels">
     <div class="cirkel c1">Artificiële intelligentie</div>
-    <div class="anno" style="left:960px;top:20px;width:420px">Alles wat een computer "slim" laat lijken. Ook een schaakprogramma uit 1997.</div>
+    <div class="anno" style="left:900px;top:20px;width:440px">Alles wat een computer "slim" laat lijken. Ook een schaakprogramma uit 1997.</div>
     <div class="cirkel c2">Machine learning</div>
-    <div class="anno" style="left:960px;top:180px;width:420px">← leert patronen uit voorbeelden, in plaats van regels te krijgen</div>
+    <div class="anno" style="left:900px;top:150px;width:440px">← leert patronen uit voorbeelden, in plaats van regels te krijgen</div>
     <div class="cirkel c3">Deep learning</div>
-    <div class="anno" style="left:960px;top:330px;width:420px">← met neurale netwerken: miljarden getallen die samen rekenen</div>
+    <div class="anno" style="left:900px;top:280px;width:440px">← met neurale netwerken: miljarden getallen die samen rekenen</div>
     <div class="cirkel c4">Taalmodellen<small>ChatGPT · Claude · Gemini</small></div>
-    <div class="anno" style="left:960px;top:480px;width:420px">← getraind op tekst, met één taak: <span class="mark">het volgende woord voorspellen</span></div>
+    <div class="anno" style="left:900px;top:450px;width:440px">← getraind op tekst, met één taak: <span class="mark">het volgende woord voorspellen</span></div>
   </div>
 </section>
 
@@ -325,7 +325,6 @@ h2{font-size:72px;margin-bottom:34px}
   </div>
   <div class="regels">
     <p class="verschijn" style="font-size:27px;line-height:1.45;margin:0">Sommige AI-tools klikken, vullen formulieren in en voeren acties uit in je browser, <b>met jouw account en jouw rechten</b>. Alles wat jij mag in Smartschool, kan de agent ook. En hij leest alles mee wat op je scherm staat.</p>
-    <div class="regel verschijn"><span class="x">✕</span><div>Gebruik nooit een AI-agent met een account <b>met beheerrechten</b>.</div></div>
     <div class="regel verschijn"><span class="x">✕</span><div>Laat AI nooit zelfstandig gegevens <b>wijzigen of verwijderen</b>.</div></div>
     <div class="regel verschijn"><span class="x">✕</span><div>Gebruik AI-agents nooit op pagina's met <b>leerlinggegevens</b>.</div></div>
   </div>
@@ -527,13 +526,20 @@ const ZINNEN = [
 ];
 let zinIdx = 0, zinStap = 0, bezig = false;
 const zinEl = document.getElementById('zin'), kandEl = document.getElementById('kandidaten');
+function zinGrootte(z){
+  const vol = z.start.concat(z.stappen.map(st=>st[0][0]));
+  const m = document.createElement('div'); m.id = 'zinmeet';
+  m.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font:600 50px "Source Serif 4",serif;left:0;top:0';
+  vol.forEach(w=>{ const s = document.createElement('span'); s.style.cssText = 'display:inline-block;margin-right:.26em;padding:0 6px'; s.textContent = w; m.append(s); });
+  podium.append(m); const w = m.scrollWidth + 40; m.remove();
+  return Math.max(26, Math.min(48, Math.floor(48 * 1360 / Math.max(w*48/50,1))));
+}
 function toonZin(){
   zinEl.innerHTML = ''; const z = ZINNEN[zinIdx];
   z.start.concat(z.gekozen||[]).forEach((w,i)=>{ const s = document.createElement('span'); s.className = 'w' + (i >= z.start.length ? ' nieuw' : ''); s.textContent = w; zinEl.append(s); });
   const c = document.createElement('span'); c.className = 'cursor'; zinEl.append(c);
-  // past de zin altijd op één regel
-  let fs = 50; zinEl.style.fontSize = fs + 'px';
-  while (zinEl.scrollWidth > 1400 && fs > 26){ fs -= 2; zinEl.style.fontSize = fs + 'px'; }
+  // één vaste lettergrootte per zin, berekend op de volledige zin: niets verspringt
+  const fs = zinGrootte(z); zinEl.style.fontSize = fs + 'px';
   zinEl.querySelectorAll('.cursor').forEach(k=>k.style.height = fs + 'px');
 }
 /* netwerk in inkt */
@@ -577,12 +583,15 @@ async function voorspel(){
   await wacht(700);
   const s = sc(), pr = podium.getBoundingClientRect(), b = top.querySelector('.woord').getBoundingClientRect(), cur = zinEl.querySelector('.cursor').getBoundingClientRect();
   const v = document.createElement('div'); v.id = 'vlieger'; v.textContent = kand[0][0];
-  const x0 = (b.left-pr.left)/s, y0 = (b.top-pr.top)/s; v.style.left = x0+'px'; v.style.top = y0+'px'; podium.append(v);
-  const dx = (cur.left-pr.left)/s - x0, dy = (cur.top-pr.top)/s - y0;
-  v.animate([{transform:'translate(0,0) rotate(0)'},{transform:`translate(${dx*.5}px,${dy-110}px) rotate(-6deg) scale(1.2)`},{transform:`translate(${dx}px,${dy}px) scale(1.35)`}],{duration:850,easing:'cubic-bezier(.4,0,.2,1)'}).onfinish = ()=>{
-    v.remove(); z.gekozen.push(kand[0][0]); toonZin(); bezig = false; };
+  const x0 = (b.left-pr.left)/s, y0 = (b.top-pr.top)/s; v.style.left = x0+'px'; v.style.top = y0+'px'; v.style.transformOrigin = '0 0'; podium.append(v);
+  // landt precies op de plek van de cursor, rechts van de zin, op dezelfde grootte als de zin
+  const fs = parseFloat(zinEl.style.fontSize) || 48, eind = fs/36;
+  const dx = (cur.left-pr.left)/s - x0 - 2, dy = (cur.top-pr.top)/s - y0 - fs*.12;
+  v.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${dx}px,${dy*.4}px) scale(${(1+eind)/2})`,offset:.55},{transform:`translate(${dx}px,${dy}px) scale(${eind})`}],{duration:800,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'}).onfinish = ()=>{
+    z.gekozen.push(kand[0][0]); toonZin(); v.remove(); bezig = false; };
   zinStap++;
 }
+document.fonts?.ready?.then(()=>{ if (slides[huidig]?.id === 's-voorspel' && !bezig) toonZin(); });
 handlers['s-voorspel'] = {
   in(){ zinIdx = 0; zinStap = 0; ZINNEN.forEach(z=>z.gekozen=[]); kandEl.innerHTML=''; toonZin(); },
   stap(){ if (bezig) return true; const z = ZINNEN[zinIdx];
