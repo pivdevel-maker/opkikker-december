@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elk woord is een gok</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--papier:#f4efe6;--papier2:#ebe4d6;--inkt:#1b1b1b;--grijs:#77706a;--rood:#ff533d;--geel:#ffc52e;--blauw:#2f6bff;--roze:#ff9ec4;--groen:#22a874}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--papier2);overflow:hidden}
+body{font-family:"Source Serif 4",Georgia,serif;color:var(--inkt)}
+#podium{position:absolute;width:1600px;height:900px;background:var(--papier);overflow:hidden}
+.slide{position:absolute;inset:0;padding:80px 120px;opacity:0;pointer-events:none;transition:opacity .45s ease}
+.slide.actief{opacity:1;pointer-events:auto}
+h1,h2{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;margin:0;line-height:.98;letter-spacing:-.02em}
+h1{font-size:132px}
+h2{font-size:72px;margin-bottom:34px}
+.label{font:700 18px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase}
+.kicker{display:inline-block;font:700 19px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;background:var(--inkt);color:var(--papier);padding:6px 12px;margin-bottom:26px}
+.groot{font-size:38px;line-height:1.4;max-width:1150px}
+.mark{background:linear-gradient(transparent 55%,var(--geel) 55%)}
+.markr{background:linear-gradient(transparent 55%,var(--roze) 55%)}
+.verschijn{opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s}
+.verschijn.aan{opacity:1;transform:none}
+.noot{font:500 21px "IBM Plex Mono",monospace;color:var(--inkt)}
+#voet{position:absolute;bottom:26px;right:40px;font:500 16px "IBM Plex Mono";color:var(--grijs);z-index:5}
+#balk{position:absolute;left:0;bottom:0;height:8px;background:var(--rood);transition:width .5s;z-index:5}
+
+/* titel */
+#s-titel{display:flex;flex-direction:column;justify-content:center}
+#titelwoorden{position:absolute;inset:0;z-index:0}
+#s-titel > *:not(#titelwoorden){position:relative;z-index:1}
+.tw{position:absolute;font:500 20px "IBM Plex Mono";color:var(--grijs);background:var(--papier);padding:2px 8px;border:2px solid var(--inkt);border-radius:4px;white-space:nowrap;transition:transform 1.2s ease}
+
+/* resultaten: wafel */
+.reswrap{display:grid;grid-template-columns:640px 1fr;gap:70px;align-items:start;margin-top:10px}
+#wafel{display:grid;grid-template-columns:repeat(10,48px);gap:12px}
+.bol{width:48px;height:48px;border-radius:50%;border:3px solid var(--inkt);background:var(--papier);transition:background .4s,transform .4s}
+.bol.akkoord{background:var(--rood)}
+.bol.niet{background:var(--groen)}
+.bol.art7{box-shadow:0 0 0 5px var(--geel)}
+.legende{display:grid;gap:22px;font-size:30px;line-height:1.35}
+.legende div{display:flex;gap:18px;align-items:center}
+.legende .bol{flex:none;width:36px;height:36px}
+.legende b{font-family:"Bricolage Grotesque";font-size:54px}
+
+/* cirkels */
+.cirkels{position:relative;height:660px}
+.cirkel{position:absolute;border-radius:50%;border:4px solid var(--inkt);display:flex;justify-content:center;padding-top:30px;font:800 32px "Bricolage Grotesque";opacity:0;transform:scale(.7);transition:opacity .6s,transform .7s cubic-bezier(.2,1.4,.4,1)}
+.cirkel.aan{opacity:1;transform:scale(1)}
+.c1{width:940px;height:660px;left:220px;top:0;background:#fff}
+.c2{width:740px;height:520px;left:320px;top:120px;background:#cfe0ff}
+.c3{width:540px;height:380px;left:420px;top:240px;background:var(--roze)}
+.c4{width:320px;height:200px;left:530px;top:400px;background:var(--geel);align-items:center;padding:0;text-align:center;line-height:1.1}
+.c4 small{display:block;font:500 18px "IBM Plex Mono";margin-top:8px}
+.anno{position:absolute;font:500 22px "IBM Plex Mono";line-height:1.35;opacity:0;transition:opacity .5s .4s}
+.cirkel.aan + .anno,.anno.aan{opacity:1}
+
+/* regels vs leren */
+.tweeluik{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.paneel{border:3px solid var(--inkt);background:#fff;padding:36px 40px;box-shadow:10px 10px 0 var(--inkt)}
+.paneel h3{font:800 38px "Bricolage Grotesque";margin:0 0 26px}
+.stroom{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.blok{font:700 24px "IBM Plex Mono";border:3px solid var(--inkt);padding:10px 16px}
+.blok.uit{background:var(--geel)}
+.pijl{font:700 30px "IBM Plex Mono"}
+.paneel p{font-size:27px;line-height:1.45;margin:28px 0 0}
+
+/* voorspel */
+#s-voorspel{padding:60px 100px}
+#zin{font:600 50px "Source Serif 4",serif;min-height:70px;line-height:1.3;margin-top:4px}
+#zin .w{display:inline-block;margin-right:.26em}
+#zin .w.nieuw{background:var(--geel);padding:0 6px}
+#zin .cursor{display:inline-block;width:5px;height:50px;background:var(--rood);vertical-align:-8px;animation:knip 1s steps(1) infinite}
+@keyframes knip{50%{opacity:0}}
+#netwerk{position:absolute;left:90px;top:255px;width:540px;height:520px}
+#kandidaten{position:absolute;left:720px;top:270px;width:800px}
+.kand{display:grid;grid-template-columns:250px 1fr 120px;align-items:center;gap:18px;height:74px;opacity:0;transform:translateX(24px);transition:opacity .35s,transform .35s}
+.kand.aan{opacity:1;transform:none}
+.kand .woord{font:600 36px "Source Serif 4";text-align:right}
+.kand .spoor{height:42px;position:relative}
+.kand .vul{height:100%;width:0;background:var(--blauw);border:3px solid var(--inkt);transition:width 1s cubic-bezier(.2,.9,.3,1)}
+.kand .getal{font:700 30px "IBM Plex Mono"}
+.kand.gekozen .vul{background:var(--rood)}
+.kand.gekozen .woord{background:var(--geel);justify-self:end;padding:0 8px}
+.kand.weg{opacity:.22}
+.kand.rest .woord{font:500 22px "IBM Plex Mono";color:var(--grijs)}
+.kand.rest .vul{background:repeating-linear-gradient(45deg,var(--papier),var(--papier) 6px,#cfc6b6 6px,#cfc6b6 12px)}
+#vlieger{position:absolute;font:600 36px "Source Serif 4";background:var(--geel);padding:0 8px;pointer-events:none;z-index:10}
+#voorspel-anno{position:absolute;left:1000px;top:200px;opacity:0;transition:opacity .4s}
+#voorspel-anno.aan{opacity:1}
+.kolomlabel{position:absolute;top:212px}
+#voorspel-tip{position:absolute;bottom:34px;left:100px;color:var(--grijs)}
+
+/* temperatuur */
+.tempwrap{display:grid;grid-template-columns:1fr 470px;gap:60px}
+.tbalk{display:grid;grid-template-columns:210px 1fr 100px;gap:18px;align-items:center;height:62px}
+.tbalk .woord{text-align:right;font:600 30px "Source Serif 4"}
+.tbalk .vul{height:36px;background:var(--roze);border:3px solid var(--inkt);transition:width .25s;min-width:3px}
+.tbalk .getal{font:700 26px "IBM Plex Mono"}
+.tbalk.hit .woord{background:var(--geel);justify-self:end;padding:0 8px}
+.tbalk.hit .vul{background:var(--rood)}
+.thermo{border:3px solid var(--inkt);background:#fff;padding:32px;box-shadow:10px 10px 0 var(--inkt)}
+.thermo .tval{font:800 96px "Bricolage Grotesque";line-height:1}
+.thermo input{width:100%;accent-color:var(--rood);height:34px;margin:16px 0}
+.thermo p{font-size:24px;line-height:1.45;margin:0}
+.knop{margin-top:24px;font:700 24px "IBM Plex Mono";background:var(--geel);color:var(--inkt);border:3px solid var(--inkt);padding:14px 26px;cursor:pointer;box-shadow:5px 5px 0 var(--inkt)}
+.knop:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--inkt)}
+#tzin{font:600 42px "Source Serif 4";margin:0 0 22px;min-height:58px}
+#tzin b{background:var(--geel);padding:0 6px}
+
+/* embeddings */
+#kaart{position:absolute;left:120px;top:240px;width:880px;height:580px;border:3px solid var(--inkt);background:#fff;background-image:linear-gradient(#eee6d8 1px,transparent 1px),linear-gradient(90deg,#eee6d8 1px,transparent 1px);background-size:40px 40px}
+.pt{position:absolute;transform:translate(-50%,-50%) scale(0);transition:transform .5s cubic-bezier(.2,1.5,.4,1);font:600 25px "Source Serif 4";white-space:nowrap;display:flex;align-items:center;gap:8px}
+.pt.aan{transform:translate(-50%,-50%) scale(1)}
+.pt i{width:20px;height:20px;border-radius:50%;border:3px solid var(--inkt);display:inline-block}
+.groepnaam{position:absolute;font:700 18px "IBM Plex Mono";text-transform:uppercase;opacity:0;transition:opacity .4s .3s}
+.groepnaam.aan{opacity:1}
+.vector{position:absolute;left:1060px;top:250px;width:440px;font:500 22px "IBM Plex Mono";line-height:1.6}
+.vector b{font:800 34px "Bricolage Grotesque"}
+.vector p{font:400 27px "Source Serif 4";line-height:1.45}
+
+/* agent */
+#lus{position:absolute;left:100px;top:220px;width:620px;height:620px}
+.agentstappen{position:absolute;left:790px;top:240px;width:700px;display:grid;gap:18px}
+.astap{border:3px solid var(--inkt);background:#fff;padding:16px 22px;font-size:26px;line-height:1.4;display:flex;gap:18px}
+.astap .label{min-width:100px;padding:5px 8px;height:fit-content;border:2px solid var(--inkt)}
+
+/* smartschool-agent */
+.venster{position:absolute;left:120px;top:250px;width:640px;height:470px;border:3px solid var(--inkt);background:#fff;box-shadow:10px 10px 0 var(--inkt);overflow:hidden}
+.venster .bar{height:44px;border-bottom:3px solid var(--inkt);background:var(--papier);display:flex;align-items:center;gap:8px;padding:0 14px;font:500 16px "IBM Plex Mono"}
+.venster .bar i{width:14px;height:14px;border-radius:50%;border:2px solid var(--inkt);display:inline-block}
+.venster .url{margin-left:12px;border:2px solid var(--inkt);padding:2px 10px;flex:1;background:#fff}
+.venster .inhoud{padding:24px 28px;display:grid;gap:14px}
+.venster .rij{display:flex;justify-content:space-between;align-items:center;border:2px solid var(--inkt);padding:10px 14px;font:500 20px "IBM Plex Mono"}
+.venster .rij span:last-child{border:2px solid var(--inkt);padding:2px 10px;background:var(--geel);font-weight:700}
+.venster .rij.wis span:last-child{background:var(--rood);color:#fff}
+.venster .leest{position:absolute;inset:44px 0 0 0;background:repeating-linear-gradient(0deg,transparent 0 30px,rgba(255,83,61,.08) 30px 34px);animation:scan 3s linear infinite;pointer-events:none}
+@keyframes scan{from{background-position:0 0}to{background-position:0 136px}}
+#agentcursor{position:absolute;width:34px;height:34px;left:0;top:0;transition:left .9s cubic-bezier(.5,0,.3,1),top .9s cubic-bezier(.5,0,.3,1);z-index:3}
+#agentcursor .tag{position:absolute;left:30px;top:26px;font:700 14px "IBM Plex Mono";background:var(--inkt);color:var(--papier);padding:3px 8px;white-space:nowrap}
+.klik{animation:klik .3s}
+@keyframes klik{50%{transform:scale(.94);background:var(--roze)}}
+.regels{position:absolute;left:840px;top:250px;width:660px;display:grid;gap:18px}
+.regel{border:3px solid var(--inkt);background:#fff;padding:18px 22px;font-size:27px;line-height:1.35;display:flex;gap:16px;align-items:flex-start}
+.regel .x{flex:none;width:40px;height:40px;border-radius:50%;border:3px solid var(--inkt);background:var(--rood);color:#fff;display:flex;align-items:center;justify-content:center;font:800 24px "Bricolage Grotesque"}
+.regel .v{background:var(--groen)}
+.mag{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.mag h3{font:800 28px "Bricolage Grotesque";margin:0 0 12px;display:inline-block;padding:4px 14px;border:3px solid var(--inkt)}
+.mag .lijst{display:grid;gap:10px}
+.mag .regel{font-size:21px;padding:10px 16px;align-items:center}
+.mag .regel .x{width:32px;height:32px;font-size:19px}
+.citaat{font:600 44px/1.3 "Source Serif 4";max-width:1300px}
+.niveaus{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:10px}
+.niv{border:3px solid var(--inkt);padding:26px;box-shadow:8px 8px 0 var(--inkt);min-height:300px}
+.niv b{font:800 90px "Bricolage Grotesque";line-height:1;display:block}
+.niv h4{font:800 30px "Bricolage Grotesque";margin:14px 0 10px;line-height:1.05}
+.niv p{font-size:24px;line-height:1.4;margin:0}
+.ws{display:flex;gap:50px;margin-top:20px}
+.wsk{width:300px;height:300px;border-radius:50%;border:4px solid var(--inkt);box-shadow:10px 10px 0 var(--inkt);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.wsk span{font:800 120px "Bricolage Grotesque";line-height:1}
+.wsk p{font:800 27px/1.05 "Bricolage Grotesque";margin:8px 0 0;text-align:center}
+/* lessen */
+.punten{list-style:none;padding:0;margin:0;display:grid;gap:30px;max-width:1300px}
+.punten li{font-size:36px;line-height:1.38;display:flex;gap:28px;align-items:flex-start}
+.punten .nr{flex:none;width:64px;height:64px;border-radius:50%;border:4px solid var(--inkt);display:flex;align-items:center;justify-content:center;font:800 34px "Bricolage Grotesque"}
+</style>
+</head>
+<body>
+<div id="podium">
+
+<!-- 1 titel -->
+<section class="slide" id="s-titel">
+  <div id="titelwoorden"></div>
+  <div><span class="kicker">Een verhaal over AI</span></div>
+  <h1>Elk woord<br>is een <span class="mark">gok</span>.</h1>
+  <p class="groot" style="margin-top:34px">Hoe een taalmodel schrijft: van machine learning tot AI-agent, één voorspelling per keer.</p>
+</section>
+
+<!-- 2 resultaten -->
+<section class="slide" id="s-resultaten">
+  <div><span class="kicker">Maar eerst: een klein experiment</span></div>
+  <h2>Wie werkt er binnenkort in mijn tuin?</h2>
+  <div class="reswrap">
+    <div>
+      <div id="wafel"></div>
+      <p class="noot" style="margin-top:18px">● = één collega die de boodschap opende</p>
+    </div>
+    <div class="legende">
+      <div class="verschijn"><span class="bol akkoord"></span><span><b id="r-akkoord">?</b> gingen akkoord met de voorwaarden</span></div>
+      <div class="verschijn"><span class="bol niet"></span><span><b id="r-niet">?</b> weigerden (en kregen de boodschap toch)</span></div>
+      <div class="verschijn"><span class="bol art7"></span><span><b id="r-art7">?</b> hadden artikel 7 ooit in beeld</span></div>
+      <div class="verschijn"><span style="font-size:36px;width:36px;text-align:center">⏱</span><span><b id="r-sec">?</b> lazen 12 artikels in minder dan 10 seconden</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 cirkels -->
+<section class="slide" id="s-cirkels">
+  <div><span class="kicker">Waar past een taalmodel?</span></div>
+  <div class="cirkels">
+    <div class="cirkel c1">Artificiële intelligentie</div>
+    <div class="anno" style="left:1180px;top:40px;width:330px">Alles wat een computer "slim" laat lijken. Ook een schaakprogramma uit 1997.</div>
+    <div class="cirkel c2">Machine learning</div>
+    <div class="anno" style="left:1080px;top:200px;width:420px">← leert patronen uit voorbeelden, in plaats van regels te krijgen</div>
+    <div class="cirkel c3">Deep learning</div>
+    <div class="anno" style="left:980px;top:330px;width:500px">← met neurale netwerken: miljarden getallen die samen rekenen</div>
+    <div class="cirkel c4">Taalmodellen<small>ChatGPT · Claude · Gemini</small></div>
+    <div class="anno" style="left:870px;top:520px;width:600px">← getraind op tekst, met één taak: <span class="mark">het volgende woord voorspellen</span></div>
+  </div>
+</section>
+
+<!-- 4 leren -->
+<section class="slide" id="s-leren">
+  <div><span class="kicker">Machine learning</span></div>
+  <h2>Niet programmeren, maar laten leren</h2>
+  <div class="tweeluik">
+    <div class="paneel verschijn">
+      <h3>Klassiek programma</h3>
+      <div class="stroom"><span class="blok">regels</span><span class="pijl">+</span><span class="blok">gegevens</span><span class="pijl">→</span><span class="blok uit">antwoord</span></div>
+      <p>"Als een mail <i>gratis</i> én <i>klik hier</i> bevat, is het spam." Een mens schrijft elke regel zelf.</p>
+    </div>
+    <div class="paneel verschijn">
+      <h3>Machine learning</h3>
+      <div class="stroom"><span class="blok">gegevens</span><span class="pijl">+</span><span class="blok">antwoorden</span><span class="pijl">→</span><span class="blok uit">regels</span></div>
+      <p>Toon een miljoen mails waarvan je weet of ze spam zijn. Het model zoekt zelf de patronen en stelt miljoenen getallen ("gewichten") bij tot het zelden nog fout zit.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 taalmodel -->
+<section class="slide" id="s-taalmodel">
+  <div><span class="kicker">Een taalmodel</span></div>
+  <h2>Eén vraag, miljarden keren gesteld:</h2>
+  <p class="verschijn" style="font:600 76px 'Source Serif 4';margin:10px 0 0"><span class="mark">"Welk woord komt hierna?"</span></p>
+  <ul class="punten" style="margin-top:56px">
+    <li class="verschijn"><span class="nr">1</span><div>Getraind op honderden miljarden woorden: boeken, websites, artikels.</div></li>
+    <li class="verschijn"><span class="nr">2</span><div>Zoals de woordsuggesties op je gsm, maar met een enorm geheugen voor wat er al stond.</div></li>
+  </ul>
+</section>
+
+<!-- 6 voorspellen -->
+<section class="slide" id="s-voorspel">
+  <div><span class="kicker">Live: zo schrijft een taalmodel</span></div>
+  <div id="zin"></div>
+  <div class="label kolomlabel" style="left:100px">① het netwerk rekent</div>
+  <div class="label kolomlabel" style="left:720px">② kans op het volgende woord</div>
+  <canvas id="netwerk" width="1080" height="1040"></canvas>
+  <div id="kandidaten"></div>
+  <div class="noot" id="voorspel-tip">→ volgend woord &nbsp;·&nbsp; de getallen zijn ter illustratie</div>
+</section>
+
+<!-- 7 temperatuur -->
+<section class="slide" id="s-temp">
+  <div><span class="kicker">Daarom krijg je nooit twee keer hetzelfde antwoord</span></div>
+  <h2 style="font-size:60px;margin-bottom:28px">Het model gooit met <span class="markr">gewogen dobbelstenen</span></h2>
+  <div class="tempwrap">
+    <div>
+      <p id="tzin">Ik drink mijn koffie het liefst met <b>…</b></p>
+      <div id="tbalken"></div>
+    </div>
+    <div class="thermo">
+      <div class="label">"Temperatuur"</div>
+      <div class="tval" id="tval">1,0</div>
+      <input type="range" id="tslider" min="0.1" max="2.5" step="0.05" value="1">
+      <p><b>Laag</b>: altijd het veiligste woord.<br><b>Hoog</b>: creatief… of ketchup.</p>
+      <button class="knop" id="tkies">🎲 Gooi!</button>
+    </div>
+  </div>
+</section>
+
+<!-- 8 getallen -->
+<section class="slide" id="s-getallen">
+  <div><span class="kicker">Hoe "begrijpt" een model woorden?</span></div>
+  <h2>Elk woord is een lijst getallen</h2>
+  <div id="kaart"></div>
+  <div class="vector verschijn">
+    <b>kat</b><br>[0,21 −1,03 0,88 0,04 …]<br>
+    <b>hond</b><br>[0,19 −0,97 0,91 0,12 …]<br>
+    <p>Woorden met een gelijkaardige betekenis krijgen gelijkaardige getallen. Op de kaart liggen ze <span class="mark">dicht bij elkaar</span>.</p>
+  </div>
+</section>
+
+<!-- 9 agent -->
+<section class="slide" id="s-agent">
+  <div><span class="kicker">Van taalmodel naar agent</span></div>
+  <h2>Een agent voorspelt ook <span class="mark">acties</span></h2>
+  <canvas id="lus" width="1240" height="1240"></canvas>
+  <div class="agentstappen">
+    <div class="astap verschijn"><span class="label" style="background:var(--geel)">Doel</span><div>"Zoek een datum voor de oudercontacten die voor iedereen past."</div></div>
+    <div class="astap verschijn"><span class="label" style="background:#cfe0ff">Denk</span><div>Volgende stap voorspellen: "Ik moet eerst de agenda's bekijken."</div></div>
+    <div class="astap verschijn"><span class="label" style="background:var(--roze)">Doe</span><div>Gebruikt een hulpmiddel: opent de gedeelde kalender.</div></div>
+    <div class="astap verschijn"><span class="label" style="background:#bfeedb">Bekijk</span><div>"Dinsdag 20 januari past voor 31 van de 33." En opnieuw: denk…</div></div>
+  </div>
+</section>
+
+<!-- 10 lessen -->
+<section class="slide" id="s-lessen">
+  <div><span class="kicker">Wat betekent dit voor ons?</span></div>
+  <h2>Drie dingen om mee te nemen</h2>
+  <ul class="punten">
+    <li class="verschijn"><span class="nr">1</span><div><b>Het klinkt zeker, maar het is een kans.</b> Een vlot antwoord is niet hetzelfde als een juist antwoord. Controleer feiten.</div></li>
+    <li class="verschijn"><span class="nr">2</span><div><b>Het model weet niets, het voorspelt.</b> Daarom kan het bronnen of cijfers verzinnen ("hallucineren").</div></li>
+    <li class="verschijn"><span class="nr">3</span><div><b>Phishing wordt overtuigender.</b> Een foutloze, persoonlijke mail bewijst niets meer. Lees, zoals bij <span class="mark">artikel 7</span>, wat je aanvaardt.</div></li>
+  </ul>
+</section>
+
+<!-- 10a agents in smartschool -->
+<section class="slide" id="s-ss-agent">
+  <div><span class="kicker">Dichter bij huis</span></div>
+  <h2>AI-agents kunnen Smartschool <span class="mark">bedienen</span></h2>
+  <div class="venster">
+    <div class="bar"><i></i><i></i><i></i><span class="url">smartschool · jouw account</span></div>
+    <div class="inhoud">
+      <div class="rij" data-k="0"><span>Berichten (12)</span><span>open</span></div>
+      <div class="rij" data-k="1"><span>Puntenboek 4B</span><span>wijzig</span></div>
+      <div class="rij" data-k="2"><span>LVS · leerlingdossier</span><span>lees</span></div>
+      <div class="rij wis" data-k="3"><span>Agenda-item</span><span>verwijder</span></div>
+    </div>
+    <div class="leest"></div>
+    <div id="agentcursor"><svg width="34" height="34" viewBox="0 0 34 34"><path d="M4 3 L4 28 L11 21 L16 32 L21 30 L16 19 L26 19 Z" fill="#ff533d" stroke="#1b1b1b" stroke-width="3" stroke-linejoin="round"/></svg><span class="tag">AI-agent</span></div>
+  </div>
+  <div class="regels">
+    <p class="verschijn" style="font-size:27px;line-height:1.45;margin:0">Sommige AI-tools klikken, vullen formulieren in en voeren acties uit in je browser, <b>met jouw account en jouw rechten</b>. Alles wat jij mag in Smartschool, kan de agent ook. En hij leest alles mee wat op je scherm staat.</p>
+    <div class="regel verschijn"><span class="x">✕</span><div>Gebruik nooit een AI-agent met een account <b>met beheerrechten</b>.</div></div>
+    <div class="regel verschijn"><span class="x">✕</span><div>Laat AI nooit zelfstandig gegevens <b>wijzigen of verwijderen</b>.</div></div>
+    <div class="regel verschijn"><span class="x">✕</span><div>Gebruik AI-agents nooit op pagina's met <b>leerlinggegevens</b>.</div></div>
+  </div>
+</section>
+
+<!-- 10b gouden regels -->
+<section class="slide" id="s-ss-gdpr">
+  <div><span class="kicker">Onze afspraken · de GDPR geldt ook voor AI</span></div>
+  <h2>Drie gouden regels</h2>
+  <ul class="punten">
+    <li class="verschijn"><span class="nr">1</span><div><b>Geen herkenbare gegevens</b> van leerlingen, ouders of collega's in een AI-tool.</div></li>
+    <li class="verschijn"><span class="nr">2</span><div><b>AI beslist nooit</b> over punten, attesten of (her)oriëntering. Jij beslist, jij evalueert.</div></li>
+    <li class="verschijn"><span class="nr">3</span><div><b>Twijfel je? Vraag het eerst.</b></div></li>
+  </ul>
+</section>
+
+<!-- 10c gegevens -->
+<section class="slide" id="s-ss-data">
+  <div><span class="kicker">Persoonsgegevens</span></div>
+  <h2 style="font-size:50px;margin-bottom:16px">Gegevens uit Smartschool horen niet zomaar in AI-tools</h2>
+  <p class="verschijn" style="font-size:24px;line-height:1.4;margin:0 0 20px;max-width:1360px">Een LVS-dossier, rapport of export uploaden naar een AI-tool is <span class="markr">persoonsgegevens delen met een externe partij</span>. Dat gaat sneller dan ooit, en het is verleidelijk om tijd te winnen.</p>
+  <div class="mag">
+    <div>
+      <h3 class="verschijn" style="background:var(--rood);color:#fff">Dit mag absoluut niet</h3>
+      <div class="lijst">
+        <div class="regel verschijn"><span class="x">✕</span><div>Dossiers, rapporten, punten of exports uploaden naar consumentenversies van AI-tools, gratis of betalend.</div></div>
+        <div class="regel verschijn"><span class="x">✕</span><div>Zorg-, gezondheids- of gezinsinformatie uit het LVS uploaden zonder akkoord van de directeur.</div></div>
+        <div class="regel verschijn"><span class="x">✕</span><div>Een AI laten beslissen over de beoordeling of (her)oriëntering van een leerling.</div></div>
+        <div class="regel verschijn"><span class="x">✕</span><div>Exports met persoonsgegevens (bv. bevragingen in Educheck) uploaden naar AI-tools.</div></div>
+        <div class="regel verschijn"><span class="x">✕</span><div>Foto's, video's of stemopnames van leerlingen in een AI-tool zetten.</div></div>
+      </div>
+    </div>
+    <div>
+      <h3 class="verschijn" style="background:var(--groen);color:#fff">Dit mag wel</h3>
+      <div class="lijst">
+        <div class="regel verschijn"><span class="x v">✓</span><div>Lesmateriaal, opdrachten en remediëring maken met elke goedgekeurde tool.</div></div>
+        <div class="regel verschijn"><span class="x v">✓</span><div>Tools gebruiken waarvoor de school een verwerkersovereenkomst heeft (Copilot), met toestemming van de directeur en beperkt tot de gegevens die echt nodig zijn.</div></div>
+        <div class="regel verschijn"><span class="x v">✓</span><div>Gegevens eerst anonimiseren (geen namen, klassen of herkenbare details) en dan gebruiken in een goedgekeurde AI-tool.</div></div>
+        <div class="regel verschijn"><span class="x v">✓</span><div>AI een voorzet laten geven voor feedback, als je die zelf naleest en aanpast.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10d tools -->
+<section class="slide" id="s-tools">
+  <div><span class="kicker">Welke tools mag ik gebruiken?</span></div>
+  <h2>Twee soorten tools op de schoollijst</h2>
+  <div class="tweeluik" style="margin-top:20px">
+    <div class="paneel verschijn" style="background:#bfeedb">
+      <span class="label" style="border:2px solid var(--inkt);padding:4px 10px;background:#fff">Categorie A</span>
+      <h3 style="margin-top:18px">Met verwerkersovereenkomst</h3>
+      <p style="margin-top:0">Copilot (aangemeld met je schoolaccount)<br>AI-functies in Smartschool</p>
+      <p><b>Persoonsgegevens:</b> enkel met <span class="mark">toestemming van de directeur</span>, en alleen wat strikt nodig is.</p>
+    </div>
+    <div class="paneel verschijn" style="background:var(--roze)">
+      <span class="label" style="border:2px solid var(--inkt);padding:4px 10px;background:#fff">Categorie B</span>
+      <h3 style="margin-top:18px">Zonder overeenkomst</h3>
+      <p style="margin-top:0">ChatGPT · Grammarly · Canva AI<br>Khanmigo · Duolingo</p>
+      <p><b>Persoonsgegevens:</b> <span class="mark">nooit</span>.</p>
+    </div>
+  </div>
+  <p class="noot verschijn" style="margin-top:40px">Staat een tool niet op de lijst? Vraag hem eerst aan bij de ICT-verantwoordelijke.</p>
+</section>
+
+<!-- 10e ai-niveaus -->
+<section class="slide" id="s-niveaus">
+  <div><span class="kicker">AI in opdrachten en evaluatie</span></div>
+  <h2 style="font-size:60px">Standaard geen AI. Mag het toch? Maak het niveau <span class="mark">expliciet</span>.</h2>
+  <div class="niveaus">
+    <div class="niv verschijn" style="background:#fff;outline:6px solid var(--rood);outline-offset:6px"><b>0</b><h4>Geen AI</h4><p>Volledig eigen werk. Dit geldt altijd, tenzij jij een ander niveau vermeldt.</p></div>
+    <div class="niv verschijn" style="background:#cfe0ff"><b>1</b><h4>AI om te starten</h4><p>Ideeën en uitleg; de tekst of oplossing is eigen werk.</p></div>
+    <div class="niv verschijn" style="background:var(--geel)"><b>2</b><h4>AI als hulp</h4><p>Feedback, taal of hulp bij een onderdeel, met vermelding.</p></div>
+    <div class="niv verschijn" style="background:var(--roze)"><b>3</b><h4>AI als deel van de opdracht</h4><p>De opdracht draait rond AI, volgens jouw instructies.</p></div>
+  </div>
+  <p class="groot verschijn" style="margin-top:40px;font-size:30px">Staat er geen niveau bij een opdracht, toets of examen, dan is AI <b>niet toegelaten</b>. En: <b>een AI-detector is geen bewijs</b>. Laat een leerling het werk eerst mondeling toelichten.</p>
+</section>
+
+
+
+<!-- workshops -->
+<section class="slide" id="s-workshops">
+  <div><span class="kicker">Vanaf januari</span></div>
+  <h2>Zin om er meer mee te doen?</h2>
+  <div class="ws">
+    <div class="wsk verschijn" style="background:#cfe0ff"><span>1</span><p>Brede<br>basiszorg</p></div>
+    <div class="wsk verschijn" style="background:var(--geel)"><span>2</span><p>Brede<br>remediëring</p></div>
+    <div class="wsk verschijn" style="background:var(--roze)"><span>3</span><p>Sterke<br>praktijken</p></div>
+  </div>
+  <p class="groot verschijn" style="margin-top:50px">Vanaf januari volgen <span class="mark">drie workshops</span>, op vrijwillige basis, voor wie meer aan de slag wil met AI. Data en inschrijving volgen via Smartschool.</p>
+</section>
+
+<!-- 11 slot -->
+<section class="slide" id="s-slot" style="display:flex;flex-direction:column;justify-content:center">
+  <div><span class="kicker">Fijne vakantie</span></div>
+  <h1 style="font-size:104px">Volgend woord met<br>de hoogste kans:<br><span class="mark">vragen?</span></h1>
+</section>
+
+<div id="balk"></div>
+<div id="voet"></div>
+</div>
+
+<script>
+/* ===== Resultaten van de website: invullen na de meting ===== */
+const RESULTATEN = { akkoord: null, niet: null, art7: null, seconden: null };
+// Live ophalen bij de anonieme teller van de website (lukt dat niet, dan blijven bovenstaande waarden)
+const TELLER = "https://abacus.jasoncameron.dev/get/pvdec26-wens-k7q3m/";
+async function haalResultaten(){
+  const lees = async k => { try { const r = await fetch(TELLER + k); if (r.status === 404) return 0; if (!r.ok) return null; return (await r.json()).value; } catch(e){ return null; } };
+  const [a,n,a7,t] = await Promise.all(['akkoord','niet','art7','tijd-0-10'].map(lees));
+  if (a != null) Object.assign(RESULTATEN, {akkoord:a, niet:n, art7:a7, seconden:t});
+}
+haalResultaten().then(()=>{ if (slides[huidig].id === 's-resultaten') handlers['s-resultaten'].in(); });
+
+/* ===== schaal ===== */
+const podium = document.getElementById('podium');
+function schaal(){ const s = Math.min(innerWidth/1600, innerHeight/900);
+  podium.style.transform = `scale(${s})`; podium.style.transformOrigin = '0 0';
+  podium.style.left = (innerWidth-1600*s)/2 + 'px'; podium.style.top = (innerHeight-900*s)/2 + 'px'; }
+addEventListener('resize', schaal); schaal();
+const sc = () => podium.getBoundingClientRect().width/1600;
+
+/* ===== navigatie ===== */
+const slides = [...document.querySelectorAll('.slide')];
+let huidig = 0, stap = 0;
+const handlers = {};
+function ga(i){
+  i = Math.max(0, Math.min(slides.length-1, i));
+  slides[huidig].classList.remove('actief');
+  huidig = i; stap = 0;
+  const s = slides[i];
+  s.querySelectorAll('.verschijn,.cirkel').forEach(e=>e.classList.remove('aan'));
+  s.classList.add('actief');
+  handlers[s.id]?.in?.();
+  document.getElementById('voet').textContent = (i+1) + ' / ' + slides.length;
+  document.getElementById('balk').style.width = ((i+1)/slides.length*100) + '%';
+  try { history.replaceState(null,'','#'+(i+1)); } catch(e){}
+}
+function volgende(){
+  const s = slides[huidig], h = handlers[s.id];
+  if (h?.stap){ if (h.stap(++stap)) return; }
+  else { const items = s.querySelectorAll('.verschijn,.cirkel'); if (stap < items.length){ items[stap++].classList.add('aan'); return; } }
+  ga(huidig+1);
+}
+addEventListener('keydown', e=>{
+  if (['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(e.key)){ e.preventDefault(); volgende(); }
+  if (['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){ e.preventDefault(); ga(huidig-1); }
+  if (e.key==='f'||e.key==='F'){ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+});
+podium.addEventListener('click', e=>{ if (e.target.closest('button,input')) return; e.clientX > innerWidth/3 ? volgende() : ga(huidig-1); });
+
+/* ===== titel: woordlabels met kansen ===== */
+(function(){
+  const tw = document.getElementById('titelwoorden');
+  const w = ['vakantie 0,52','een 0,58','koffie 0,07','sneeuw 0,09','het 0,22','school 0,18','. 0,71','leerling 0,04','misschien 0,03','rust 0,14','en 0,12','ja 0,44'];
+  const plek = [[1050,110],[1320,190],[1180,300],[1400,400],[1020,470],[1260,560],[1450,660],[1100,700],[900,780],[1380,790],[1500,90],[880,150]];
+  w.forEach((t,i)=>{ const d = document.createElement('div'); d.className='tw'; d.textContent=t; d.style.left=plek[i][0]+'px'; d.style.top=plek[i][1]+'px'; d.style.transform=`rotate(${(i%5-2)*3}deg)`; tw.append(d); });
+  setInterval(()=>{ tw.querySelectorAll('.tw').forEach(d=>{ d.style.transform = `rotate(${(Math.random()*12-6).toFixed(1)}deg) translateY(${(Math.random()*16-8).toFixed(0)}px)`; }); }, 1400);
+})();
+
+/* ===== resultaten (wafel) ===== */
+handlers['s-resultaten'] = {
+  in(){
+    const R = RESULTATEN, waf = document.getElementById('wafel'); waf.innerHTML = '';
+    const totaal = (R.akkoord ?? 0) + (R.niet ?? 0) || 50;
+    for (let i=0;i<totaal;i++){ const b = document.createElement('div'); b.className='bol'; waf.append(b); }
+    const zet = (id,v) => document.getElementById(id).textContent = v==null ? '?' : v;
+    zet('r-akkoord',R.akkoord); zet('r-niet',R.niet); zet('r-art7',R.art7); zet('r-sec',R.seconden);
+  },
+  stap(n){
+    const R = RESULTATEN, bollen = [...document.querySelectorAll('#wafel .bol')], items = document.querySelectorAll('#s-resultaten .verschijn');
+    if (n > items.length) return false;
+    items[n-1].classList.add('aan');
+    if (n===1 && R.akkoord!=null) bollen.slice(0,R.akkoord).forEach((b,i)=>setTimeout(()=>b.classList.add('akkoord'),i*35));
+    if (n===2 && R.niet!=null) bollen.slice(R.akkoord??0).forEach((b,i)=>setTimeout(()=>b.classList.add('niet'),i*35));
+    if (n===3 && R.art7!=null){ const v = bollen.slice((R.akkoord??0)).concat(bollen.slice(0,R.akkoord??0)); v.slice(0,R.art7).forEach((b,i)=>setTimeout(()=>b.classList.add('art7'),i*35)); }
+    return true;
+  }
+};
+
+/* ===== cirkels: cirkel + annotatie per stap ===== */
+handlers['s-cirkels'] = {
+  in(){ document.querySelectorAll('#s-cirkels .anno').forEach(a=>a.classList.remove('aan')); },
+  stap(n){ const c = document.querySelectorAll('#s-cirkels .cirkel'); if (n > c.length) return false; c[n-1].classList.add('aan'); return true; }
+};
+
+/* ===== voorspel-animatie ===== */
+const ZINNEN = [
+  { start: ['Na','een','lang','trimester','verdienen','alle','leerkrachten'],
+    stappen: [
+      [['een',.58],['rust',.14],['vakantie',.11],['applaus',.06],['opslag',.04]],
+      [['welverdiende',.37],['vakantie',.21],['pluim',.12],['lange',.09],['warme',.06]],
+      [['vakantie',.52],['rust',.19],['pauze',.11],['kerstvakantie',.08],['pint',.03]],
+      [['.',.71],['!',.18],['en',.06],[',',.03],['🎉',.01]] ] },
+  { start: ['De','printer','in','de','leraarskamer','is','weer'],
+    stappen: [
+      [['kapot',.46],['stuk',.21],['leeg',.13],['vastgelopen',.09],['bezet',.05]],
+      [['.',.62],['!',.20],['en',.11],['…',.05],['?',.01]] ] }
+];
+let zinIdx = 0, zinStap = 0, bezig = false;
+const zinEl = document.getElementById('zin'), kandEl = document.getElementById('kandidaten');
+function toonZin(){
+  zinEl.innerHTML = ''; const z = ZINNEN[zinIdx];
+  z.start.concat(z.gekozen||[]).forEach((w,i)=>{ const s = document.createElement('span'); s.className = 'w' + (i >= z.start.length ? ' nieuw' : ''); s.textContent = w; zinEl.append(s); });
+  const c = document.createElement('span'); c.className = 'cursor'; zinEl.append(c);
+}
+/* netwerk in inkt */
+const net = document.getElementById('netwerk'), nx = net.getContext('2d');
+const lagen = [6,9,11,9,6].map((n,li,arr)=>Array.from({length:n},(_,i)=>({x:60+li*(960/(arr.length-1)), y:520+(i-(n-1)/2)*92, g:0})));
+let pulsen = [];
+(function tekenNet(){
+  nx.clearRect(0,0,1080,1040);
+  nx.strokeStyle = 'rgba(27,27,27,.12)'; nx.lineWidth = 2;
+  for (let l=0;l<lagen.length-1;l++) for (const a of lagen[l]) for (const b of lagen[l+1]){ nx.beginPath(); nx.moveTo(a.x,a.y); nx.lineTo(b.x,b.y); nx.stroke(); }
+  pulsen = pulsen.filter(p=>p.t<1);
+  for (const p of pulsen){ p.t = Math.min(1,p.t+p.v); const x = p.a.x+(p.b.x-p.a.x)*p.t, y = p.a.y+(p.b.y-p.a.y)*p.t;
+    nx.strokeStyle = '#ff533d'; nx.lineWidth = 4; nx.beginPath(); nx.moveTo(p.a.x+(p.b.x-p.a.x)*Math.max(0,p.t-.25),p.a.y+(p.b.y-p.a.y)*Math.max(0,p.t-.25)); nx.lineTo(x,y); nx.stroke();
+    if (p.t >= 1) p.b.g = 1; }
+  for (const laag of lagen) for (const n of laag){ n.g *= .95;
+    nx.fillStyle = n.g > .05 ? `rgba(255,197,46,${.3+.7*n.g})` : '#f4efe6'; nx.strokeStyle = '#1b1b1b'; nx.lineWidth = 4;
+    nx.beginPath(); nx.arc(n.x,n.y,18+6*n.g,0,7); nx.fill(); nx.stroke(); }
+  requestAnimationFrame(tekenNet);
+})();
+function vuur(duur){ return new Promise(res=>{ const t0 = performance.now();
+  (function golf(){ lagen[0].forEach(n=>{ if (Math.random()<.3) n.g = 1; });
+    for (let l=0;l<lagen.length-1;l++) for (let k=0;k<3;k++){
+      pulsen.push({a:lagen[l][Math.random()*lagen[l].length|0], b:lagen[l+1][Math.random()*lagen[l+1].length|0], t:0, v:.035+Math.random()*.03}); }
+    if (performance.now()-t0 < duur) setTimeout(golf,70); else setTimeout(res,450); })(); }); }
+const wacht = ms => new Promise(r=>setTimeout(r,ms));
+function telOp(el, doel){ const t0 = performance.now();
+  (function f(){ const t = Math.min(1,(performance.now()-t0)/1000), e = 1-Math.pow(1-t,3);
+    el.textContent = (doel*e).toFixed(2).replace('.',','); if (t<1) requestAnimationFrame(f); })(); }
+async function voorspel(){
+  const z = ZINNEN[zinIdx], kand = z.stappen[zinStap]; bezig = true; kandEl.innerHTML = '';
+  await vuur(1100);
+  const rest = Math.max(0, 1 - kand.reduce((s,k)=>s+k[1],0));
+  const rijen = kand.concat([['… 100.000 andere', rest]]).map(([w,p],i)=>{
+    const r = document.createElement('div'); r.className = 'kand' + (i===kand.length ? ' rest' : '');
+    r.innerHTML = '<div class="woord"></div><div class="spoor"><div class="vul"></div></div><div class="getal">0,00</div>';
+    r.querySelector('.woord').textContent = w; kandEl.append(r); return {r,p}; });
+  for (const {r,p} of rijen){ await wacht(110); r.classList.add('aan');
+    setTimeout(()=>{ r.querySelector('.vul').style.width = Math.max(1,p*100/0.72) + '%'; telOp(r.querySelector('.getal'), p); }, 80); }
+  await wacht(1500);
+  const top = rijen[0].r; top.classList.add('gekozen'); rijen.slice(1).forEach(({r})=>r.classList.add('weg'));
+  await wacht(700);
+  const s = sc(), pr = podium.getBoundingClientRect(), b = top.querySelector('.woord').getBoundingClientRect(), cur = zinEl.querySelector('.cursor').getBoundingClientRect();
+  const v = document.createElement('div'); v.id = 'vlieger'; v.textContent = kand[0][0];
+  const x0 = (b.left-pr.left)/s, y0 = (b.top-pr.top)/s; v.style.left = x0+'px'; v.style.top = y0+'px'; podium.append(v);
+  const dx = (cur.left-pr.left)/s - x0, dy = (cur.top-pr.top)/s - y0;
+  v.animate([{transform:'translate(0,0) rotate(0)'},{transform:`translate(${dx*.5}px,${dy-110}px) rotate(-6deg) scale(1.2)`},{transform:`translate(${dx}px,${dy}px) scale(1.35)`}],{duration:850,easing:'cubic-bezier(.4,0,.2,1)'}).onfinish = ()=>{
+    v.remove(); z.gekozen.push(kand[0][0]); toonZin(); bezig = false; };
+  zinStap++;
+}
+handlers['s-voorspel'] = {
+  in(){ zinIdx = 0; zinStap = 0; ZINNEN.forEach(z=>z.gekozen=[]); kandEl.innerHTML=''; toonZin(); },
+  stap(){ if (bezig) return true; const z = ZINNEN[zinIdx];
+    if (zinStap < z.stappen.length){ voorspel(); return true; }
+    if (zinIdx < ZINNEN.length-1){ zinIdx++; zinStap = 0; kandEl.innerHTML=''; toonZin(); return true; }
+    return false; }
+};
+
+/* ===== temperatuur ===== */
+const TKAND = [['melk',.45],['suiker',.25],['een koekje',.13],["collega's",.09],['honing',.04],['whisky',.03],['ketchup',.01]];
+const tb = document.getElementById('tbalken'), ts = document.getElementById('tslider');
+TKAND.forEach(([w])=>{ const r = document.createElement('div'); r.className = 'tbalk';
+  r.innerHTML = '<div class="woord"></div><div><div class="vul"></div></div><div class="getal"></div>'; r.querySelector('.woord').textContent = w; tb.append(r); });
+let tKansen = [];
+function herbereken(){ const T = +ts.value; document.getElementById('tval').textContent = T.toFixed(1).replace('.',',');
+  const g = TKAND.map(([,p])=>Math.pow(p,1/T)), som = g.reduce((a,b)=>a+b,0); tKansen = g.map(v=>v/som);
+  [...tb.children].forEach((r,i)=>{ r.querySelector('.vul').style.width = (tKansen[i]*100) + '%'; r.querySelector('.getal').textContent = tKansen[i].toFixed(2).replace('.',','); }); }
+ts.oninput = herbereken; herbereken();
+document.getElementById('tkies').onclick = ()=>{ let r = Math.random(), i = 0; while (i < tKansen.length-1 && (r -= tKansen[i]) > 0) i++;
+  [...tb.children].forEach((e,j)=>e.classList.toggle('hit', j===i)); document.querySelector('#tzin b').textContent = TKAND[i][0] + '.'; };
+
+/* ===== woorden als getallen ===== */
+const GROEPEN = [
+  {naam:'dieren',kleur:'#2f6bff',x:120,y:70,w:[['kat',150,170],['hond',250,140],['konijn',180,260],['hamster',300,230]]},
+  {naam:'schoolvakken',kleur:'#ffc52e',x:560,y:50,w:[['wiskunde',610,120],['Frans',740,190],['geschiedenis',620,240],['LO',770,110]]},
+  {naam:'feestdagen',kleur:'#ff9ec4',x:420,y:370,w:[['Kerstmis',570,430],['Nieuwjaar',720,480],['sneeuw',610,520],['Sinterklaas',450,480]]}];
+const kaartEl = document.getElementById('kaart');
+GROEPEN.forEach((g,gi)=>{ const n = document.createElement('div'); n.className='groepnaam'; n.dataset.groep=gi; n.style.left=g.x+'px'; n.style.top=g.y+'px'; n.textContent=g.naam; kaartEl.append(n);
+  g.w.forEach(([w,x,y])=>{ const p = document.createElement('div'); p.className='pt'; p.dataset.groep=gi; p.style.left=x+'px'; p.style.top=y+'px';
+    const i = document.createElement('i'); i.style.background = g.kleur; p.append(i, document.createTextNode(w)); kaartEl.append(p); }); });
+handlers['s-getallen'] = {
+  in(){ kaartEl.querySelectorAll('.pt,.groepnaam').forEach(p=>p.classList.remove('aan')); },
+  stap(n){ if (n<=3){ kaartEl.querySelectorAll(`[data-groep="${n-1}"]`).forEach((p,i)=>setTimeout(()=>p.classList.add('aan'),i*120)); return true; }
+    if (n===4){ document.querySelector('#s-getallen .vector').classList.add('aan'); return true; } return false; }
+};
+
+/* ===== agent-lus ===== */
+(function(){
+  const c = document.getElementById('lus'), x = c.getContext('2d'), M = 620, R = 400;
+  const knopen = [['Doel','#ffc52e'],['Denk','#cfe0ff'],['Doe','#ff9ec4'],['Bekijk','#bfeedb']];
+  let hoek = -Math.PI/2;
+  (function t(){ x.clearRect(0,0,1240,1240);
+    x.strokeStyle = '#1b1b1b'; x.lineWidth = 6; x.setLineDash([4,22]); x.lineCap='round'; x.beginPath(); x.arc(M,M,R,0,7); x.stroke(); x.setLineDash([]);
+    knopen.forEach(([n,k],i)=>{ const a = -Math.PI/2 + i*Math.PI/2, px = M+R*Math.cos(a), py = M+R*Math.sin(a);
+      const d = Math.abs(((hoek-a)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI), gl = Math.max(0,1-d/.5);
+      x.fillStyle = '#1b1b1b'; x.beginPath(); x.arc(px+12,py+12,112,0,7); x.fill();
+      x.fillStyle = k; x.strokeStyle = '#1b1b1b'; x.lineWidth = 7; x.beginPath(); x.arc(px-6*gl,py-6*gl,112,0,7); x.fill(); x.stroke();
+      x.fillStyle = '#1b1b1b'; x.font = '800 46px "Bricolage Grotesque"'; x.textAlign='center'; x.textBaseline='middle'; x.fillText(n,px-6*gl,py-6*gl); });
+    const ox = M+R*Math.cos(hoek), oy = M+R*Math.sin(hoek);
+    x.fillStyle = '#ff533d'; x.strokeStyle='#1b1b1b'; x.lineWidth=6; x.beginPath(); x.arc(ox,oy,26,0,7); x.fill(); x.stroke();
+    x.fillStyle = '#1b1b1b'; x.font = '500 30px "IBM Plex Mono"'; x.fillText('herhaal tot', M, M-22); x.fillText('het doel bereikt is', M, M+22);
+    hoek += .012; requestAnimationFrame(t); })();
+})();
+
+/* ===== agent-cursor in Smartschool-venster ===== */
+(function(){
+  const cur = document.getElementById('agentcursor'), rijen = [...document.querySelectorAll('#s-ss-agent .rij')];
+  let i = 0;
+  setInterval(()=>{
+    if (!document.getElementById('s-ss-agent').classList.contains('actief')) return;
+    const r = rijen[i % rijen.length], knop = r.lastElementChild;
+    cur.style.left = (knop.offsetLeft + 20) + 'px';
+    cur.style.top = (r.offsetTop + 10) + 'px';
+    setTimeout(()=>{ r.classList.remove('klik'); void r.offsetWidth; r.classList.add('klik'); }, 950);
+    i++;
+  }, 1600);
+})();
+
+let startDia = 1; try { startDia = parseInt(location.hash.slice(1))||1; } catch(e){}
+ga(startDia-1);
+</script>
+</body>
+</html>
