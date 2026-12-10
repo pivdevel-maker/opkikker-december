@@ -167,6 +167,29 @@ h2{font-size:72px;margin-bottom:34px}
 .punten{list-style:none;padding:0;margin:0;display:grid;gap:30px;max-width:1300px}
 .punten li{font-size:36px;line-height:1.38;display:flex;gap:28px;align-items:flex-start}
 .punten .nr{flex:none;width:64px;height:64px;border-radius:50%;border:4px solid var(--inkt);display:flex;align-items:center;justify-content:center;font:800 34px "Bricolage Grotesque"}
+/* afwezigheden */
+.afwwrap{display:grid;grid-template-columns:470px 1fr;gap:70px;align-items:start}
+.stat{border:3px solid var(--inkt);background:#fff;padding:22px 28px;box-shadow:10px 10px 0 var(--inkt);margin-bottom:34px}
+.stat .label{display:inline-block;border:2px solid var(--inkt);padding:4px 10px}
+.stat b{display:block;font:800 104px "Bricolage Grotesque";line-height:1;margin:14px 0 6px}
+.stat p{font:500 22px "IBM Plex Mono";margin:0}
+.grafiek{position:relative;height:430px;border-bottom:4px solid var(--inkt);display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding:0 20px;align-items:end}
+.maand{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:end;height:100%;position:relative}
+.maand .naam{position:absolute;bottom:-46px;left:0;right:0;text-align:center;font:700 20px "IBM Plex Mono";text-transform:uppercase}
+.staaf{border:3px solid var(--inkt);border-bottom:0;position:relative;height:0;transition:height .8s cubic-bezier(.2,.9,.3,1)}
+.staaf span{position:absolute;top:-30px;left:50%;transform:translateX(-50%);font:700 17px "IBM Plex Mono";white-space:nowrap;opacity:0;transition:opacity .4s .5s}
+.staaf.op span{opacity:1}
+.staaf.vj{background:repeating-linear-gradient(45deg,var(--papier),var(--papier) 6px,#cfc6b6 6px,#cfc6b6 12px)}
+.staaf.l{background:var(--rood)}
+.staaf.b{background:var(--blauw)}
+.grafleg{display:flex;gap:30px;margin-top:62px;font:500 19px "IBM Plex Mono";flex-wrap:wrap}
+.grafleg i{display:inline-block;width:22px;height:22px;border:3px solid var(--inkt);vertical-align:-5px;margin-right:8px}
+.klastab{width:100%;border-collapse:collapse;font:500 22px "IBM Plex Mono"}
+.klastab th{font:700 16px "IBM Plex Mono";text-transform:uppercase;letter-spacing:.05em;text-align:left;padding:0 8px 10px;border-bottom:3px solid var(--inkt)}
+.klastab td{padding:11px 8px;border-bottom:2px solid rgba(27,27,27,.2);vertical-align:top}
+.klastab td:first-child{font:800 26px "Bricolage Grotesque"}
+.klastab .hoog{background:var(--geel);padding:0 6px}
+.klastab small{display:block;font:400 18px "Source Serif 4";color:var(--grijs);margin-top:2px}
 </style>
 </head>
 <body>
@@ -417,6 +440,61 @@ h2{font-size:72px;margin-bottom:34px}
   <p class="groot verschijn" style="margin-top:50px">Vanaf januari volgen <span class="mark">drie workshops</span>, op vrijwillige basis, voor wie meer aan de slag wil met AI. Data en inschrijving volgen via Smartschool.</p>
 </section>
 
+<!-- 12 afwezigheden: school -->
+<section class="slide" id="s-afw">
+  <div><span class="kicker">Te laat en problematisch afwezig</span></div>
+  <h2 style="font-size:60px">Minder L-codes, minder B-codes</h2>
+  <div class="afwwrap">
+    <div>
+      <div class="stat verschijn"><span class="label" style="background:var(--rood);color:#fff">L · te laat</span><b>−57%</b><p>4.295 → 1.833 halve dagen</p></div>
+      <div class="stat verschijn"><span class="label" style="background:var(--blauw);color:#fff">B · problematisch afwezig</span><b>−32%</b><p>1.964 → 1.327 halve dagen</p></div>
+    </div>
+    <div>
+      <div class="grafiek" id="afwgraf"></div>
+      <div class="grafleg">
+        <span><i class="staaf vj" style="height:22px"></i>2025-2026</span>
+        <span><i style="background:var(--rood)"></i>L 2026-2027</span>
+        <span><i style="background:var(--blauw)"></i>B 2026-2027</span>
+      </div>
+    </div>
+  </div>
+  <p class="noot" style="position:absolute;left:120px;bottom:44px;color:var(--grijs);font-size:17px;max-width:1300px">Officiële registraties in Smartschool, september–november. Zonder de stakingsdagen van 9/10, 12/10 en 23/11. Er zijn dit jaar ook 8% minder leerlingen.</p>
+</section>
+
+<!-- 13 afwezigheden: klassen -->
+<section class="slide" id="s-afw-klassen">
+  <div><span class="kicker">Per klas · % van de halve dagen</span></div>
+  <h2 style="font-size:60px">Waar het beter gaat, waar we kunnen groeien</h2>
+  <div class="tweeluik" style="gap:40px">
+    <div class="paneel verschijn" style="background:#bfeedb;padding:26px 30px">
+      <h3 style="font-size:32px;margin-bottom:14px">Verbeterd</h3>
+      <table class="klastab">
+        <tr><th>Klas</th><th>L vorig jaar → nu</th><th>B vorig jaar → nu</th></tr>
+        <tr><td>4BO</td><td>14,0 → <b>5,4</b></td><td>6,2 → <b>1,7</b></td></tr>
+        <tr><td>4LOG2</td><td>20,8 → <b>6,7</b></td><td>8,7 → <b>4,9</b></td></tr>
+        <tr><td>3LOG1</td><td>16,5 → <b>7,2</b></td><td>7,3 → <b>2,7</b></td></tr>
+        <tr><td>2ECOMW1</td><td>15,0 → <b>5,8</b></td><td>4,9 → <b>2,2</b></td></tr>
+        <tr><td>5BW</td><td>15,7 → <b>3,3</b></td><td>6,6 → <b>4,2</b></td></tr>
+        <tr><td>2MTW</td><td>12,0 → <b>3,4</b></td><td>7,5 → <b>4,1</b></td></tr>
+        <tr><td>6OOS1</td><td>9,2 → <b>4,4</b></td><td>8,2 → <b>4,3</b></td></tr>
+      </table>
+    </div>
+    <div class="paneel verschijn" style="background:var(--roze);padding:26px 30px">
+      <h3 style="font-size:32px;margin-bottom:14px">Groeipunten</h3>
+      <table class="klastab">
+        <tr><th>Klas</th><th>L nu</th><th>B nu</th></tr>
+        <tr><td>4LOG1</td><td><span class="hoog">13,7</span></td><td><span class="hoog">9,0</span><small>vorig jaar 7,3</small></td></tr>
+        <tr><td>5BO1</td><td>5,3</td><td><span class="hoog">11,1</span><small>vorig jaar 8,2</small></td></tr>
+        <tr><td>5OOS1 · 5OOS2</td><td>9,6 · 9,4</td><td>5,7 · 6,8</td></tr>
+        <tr><td>6BO · 6BO2</td><td>8,5 · 10,0</td><td>5,7 · 3,2</td></tr>
+        <tr><td>1B2 · 2EO</td><td>3,8 · 5,1</td><td>5,6 · 5,6<small>vorig jaar 4,1 · 4,0</small></td></tr>
+      </table>
+      <p style="font:500 19px 'IBM Plex Mono';margin:16px 0 0">Schoolgemiddelde nu: L 6,3 · B 4,6</p>
+    </div>
+  </div>
+  <p class="noot" style="position:absolute;left:120px;bottom:44px;color:var(--grijs);font-size:17px;max-width:1300px">September–november, zonder stakingsdagen. Zelfde klasnaam, maar andere leerlingen dan vorig jaar. Klassen met minder dan 6 leerlingen staan er niet bij.</p>
+</section>
+
 <!-- 11 slot -->
 <section class="slide" id="s-slot" style="display:flex;flex-direction:column;justify-content:center">
   <div><span class="kicker">Fijne vakantie</span></div>
@@ -658,6 +736,25 @@ handlers['s-getallen'] = {
     setTimeout(()=>{ r.classList.remove('klik'); void r.offsetWidth; r.classList.add('klik'); }, 950);
     i++;
   }, 1600);
+})();
+
+/* ===== afwezigheden: maandgrafiek ===== */
+(function(){
+  // [maand, L vorig jaar, L dit jaar, B vorig jaar, B dit jaar] · sep–nov, zonder stakingsdagen
+  const D = [['september',1540,623,518,391],['oktober',1270,719,610,477],['november',1485,491,836,459]];
+  const MAX = 1540, H = 370, graf = document.getElementById('afwgraf'), fmt = v => v.toLocaleString('nl-BE');
+  D.forEach(([m,...w])=>{ const g = document.createElement('div'); g.className = 'maand';
+    ['vj','l','vj','b'].forEach((k,i)=>{ const s = document.createElement('div'); s.className = 'staaf ' + k; s.dataset.h = Math.round(w[i]/MAX*H); s.dataset.nu = (i%2); const t = document.createElement('span'); t.textContent = fmt(w[i]); s.append(t); g.append(s); });
+    const n = document.createElement('div'); n.className = 'naam'; n.textContent = m.slice(0,3); g.append(n); graf.append(g); });
+  const staven = () => [...graf.querySelectorAll('.staaf')];
+  handlers['s-afw'] = {
+    in(){ staven().forEach(s=>{ s.style.transition='none'; s.style.height='0'; s.classList.remove('op'); void s.offsetHeight; s.style.transition=''; }); },
+    stap(n){
+      if (n===1){ staven().filter(s=>s.dataset.nu==='0').forEach((s,i)=>setTimeout(()=>{ s.style.height = s.dataset.h+'px'; s.classList.add('op'); }, i*80)); return true; }
+      if (n===2){ staven().filter(s=>s.dataset.nu==='1').forEach((s,i)=>setTimeout(()=>{ s.style.height = s.dataset.h+'px'; s.classList.add('op'); }, i*120)); return true; }
+      const items = document.querySelectorAll('#s-afw .verschijn'); if (n-3 < items.length){ items[n-3].classList.add('aan'); return true; }
+      return false; }
+  };
 })();
 
 let startDia = 1; try { startDia = parseInt(location.hash.slice(1))||1; } catch(e){}
