@@ -285,8 +285,12 @@ h2{font-size:72px;margin-bottom:34px}
 @keyframes krimp{to{transform:scaleY(.96) translateX(6px)}}
 
 /* hospiteerdagen */
-.hospwrap{display:grid;grid-template-columns:760px 1fr;gap:50px;align-items:center;margin-top:-10px}
-.hosptekst p{font-size:31px;line-height:1.4;margin:0 0 24px}
+.hospwrap{display:grid;grid-template-columns:620px 1fr;gap:50px;align-items:center;margin-top:0}
+.hospstats{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:28px}
+.hospstats div{border:3px solid var(--inkt);background:#fff;padding:12px 18px;box-shadow:7px 7px 0 var(--inkt)}
+.hospstats b{display:block;font:800 58px "Bricolage Grotesque";line-height:1}
+.hospstats span{font:500 18px "IBM Plex Mono"}
+.hosptekst p{font-size:27px;line-height:1.4;margin:0 0 18px}
 .hospdank{border-left:8px solid var(--rood);padding-left:22px}
 .bezoeker{transition:transform 2.6s cubic-bezier(.4,0,.3,1),opacity .4s}
 #hospsvg .raam{transition:fill .5s}
@@ -772,7 +776,7 @@ h2{font-size:72px;margin-bottom:34px}
   <div><span class="kicker">Een woord van dank</span></div>
   <h2>Dank je wel voor de <span class="mark">hospiteerdagen</span></h2>
   <div class="hospwrap">
-    <svg id="hospsvg" viewBox="0 0 760 520" width="760" height="520">
+    <svg id="hospsvg" viewBox="0 0 760 520" width="620" height="424">
       <line x1="0" y1="470" x2="760" y2="470" stroke="#1b1b1b" stroke-width="5"/>
       <rect x="430" y="120" width="300" height="350" fill="#fff" stroke="#1b1b1b" stroke-width="5"/>
       <path d="M410 125 L580 40 L750 125 Z" fill="#ff533d" stroke="#1b1b1b" stroke-width="5" stroke-linejoin="round"/>
@@ -783,9 +787,14 @@ h2{font-size:72px;margin-bottom:34px}
       <g id="bezoekers"></g>
     </svg>
     <div class="hosptekst">
-      <p class="verschijn">Leerlingen van het lager onderwijs liepen een dag mee en proefden van <b>een echte schooldag</b> bij ons.</p>
-      <p class="verschijn">Dat lukte alleen dankzij jullie: <span class="mark">open klassen</span>, extra voorbereiding en een warm onthaal.</p>
-      <p class="verschijn hospdank">Voor veel van die kinderen was dit hun eerste stap in ons huis. Merci!</p>
+      <div class="hospstats verschijn">
+        <div><b data-tot="253">0</b><span>zesdeklassers op bezoek</span></div>
+        <div><b data-tot="9">0</b><span>basisscholen</span></div>
+        <div><b data-tot="4">0</b><span>dagdelen (4, 7 en 10 december)</span></div>
+        <div><b data-tot="10">0</b><span>vakken om te proeven</span></div>
+      </div>
+      <p class="verschijn">Merci aan iedereen die zijn <span class="mark">klas openzette</span> en een les van twintig minuten op maat maakte.</p>
+      <p class="verschijn hospdank">En aan de begeleiders: Delfine, Marleen, Rayane, Sami, Severine, Soufiane, Veerle en Veronique.</p>
     </div>
   </div>
 </section>
@@ -1135,7 +1144,10 @@ handlers['s-hospiteer'] = {
     bs.forEach(b=>{ b.style.transition = 'none'; b.style.transform = 'none'; b.style.opacity = 1; });
     void document.getElementById('hospsvg').getBoundingClientRect();
     bs.slice().reverse().forEach((b,i)=>setTimeout(()=>{ b.style.transition = ''; b.style.transform = `translateX(${b.dataset.dx}px)`; setTimeout(()=>{ b.style.opacity = 0; if (i % 2 === 1){ const r = document.querySelectorAll('#hospsvg .raam')[(i-1)/2]; r && r.classList.add('licht'); } }, 2500); }, 500 + i*450)); },
-  stap(n){ const items = slides[huidig].querySelectorAll('.verschijn'); if (n <= items.length){ items[n-1].classList.add('aan'); return true; } return false; }
+  stap(n){ const items = slides[huidig].querySelectorAll('.verschijn'); if (n > items.length) return false; items[n-1].classList.add('aan');
+    if (n === 1) items[0].querySelectorAll('b[data-tot]').forEach(el=>{ const doel = +el.dataset.tot, t0 = performance.now();
+      (function f(){ const t = Math.min(1,(performance.now()-t0)/1400), e = 1-Math.pow(1-t,3); el.textContent = Math.round(doel*e); if (t<1) requestAnimationFrame(f); })(); });
+    return true; }
 };
 /* ===== nieuwe naam ===== */
 let naamTimer = null;
