@@ -198,12 +198,179 @@ h2{font-size:72px;margin-bottom:34px}
 .graadtab tr.sub td:first-child{font:500 21px "IBM Plex Mono";padding-left:34px;color:var(--grijs)}
 .regels2{display:grid;gap:18px}
 .regels2 .regel{font-size:25px}
+
+/* ===== taal: kleitabletten ===== */
+.klei{filter:drop-shadow(10px 10px 0 var(--inkt))}
+.wig{opacity:0;transform:scale(1.8);transform-box:fill-box;transform-origin:center;transition:opacity .25s,transform .35s cubic-bezier(.2,1.5,.4,1)}
+.wig.aan{opacity:1;transform:none}
+.raadwrap{display:grid;grid-template-columns:1fr 620px;gap:60px;align-items:center;margin-top:10px}
+.gok{font:800 46px "Bricolage Grotesque";border:3px solid var(--inkt);background:#fff;padding:18px 28px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;box-shadow:8px 8px 0 var(--inkt)}
+.gok.fout{color:var(--grijs);text-decoration:line-through;text-decoration-thickness:4px;background:var(--papier)}
+.gok.juist{background:var(--geel)}
+.gok small{font:500 20px "IBM Plex Mono";text-decoration:none}
+/* wafel tabletten */
+.tabwrap{display:grid;grid-template-columns:660px 1fr;gap:70px;align-items:start}
+#tabwafel{display:grid;grid-template-columns:repeat(10,50px);gap:12px 14px}
+.tab{width:50px;height:40px;border:3px solid var(--inkt);border-radius:9px 9px 12px 12px;background:var(--papier);transition:background .4s,transform .4s}
+.tab.boek{background:#d9a066}
+.tab.lijst{background:var(--blauw)}
+.tablegende{display:grid;gap:30px;font-size:29px;line-height:1.35}
+.tablegende > div{display:flex;gap:20px;align-items:flex-start}
+.tablegende .tab{flex:none;margin-top:6px}
+.tablegende span b{font:800 54px "Bricolage Grotesque";display:block;line-height:1}
+/* tijdlijn */
+#tlijn{position:absolute;left:0;top:0;width:1600px;height:900px}
+.tpunt{position:absolute;width:330px;transform:translateX(-50%);text-align:center;opacity:0;transition:opacity .5s,transform .5s}
+.tpunt.aan{opacity:1}
+.tpunt .jaar{font:700 22px "IBM Plex Mono";display:inline-block;background:var(--inkt);color:var(--papier);padding:3px 10px;margin-bottom:8px}
+.tpunt h3{font:800 32px "Bricolage Grotesque";margin:0 0 6px;line-height:1.05}
+.tpunt p{font-size:22px;line-height:1.3;margin:0}
+.tpunt.boven{bottom:470px}
+.tpunt.onder{top:500px}
+.tstip{position:absolute;top:470px;width:30px;height:30px;margin-left:-15px;border-radius:50%;border:4px solid var(--inkt);background:var(--papier);opacity:0;transition:opacity .4s,background .4s}
+.tstip.aan{opacity:1;background:var(--geel)}
+#tgat{position:absolute;top:474px;height:22px;background:repeating-linear-gradient(45deg,#d9a066,#d9a066 8px,var(--papier) 8px,var(--papier) 14px);border:3px solid var(--inkt);width:0;transition:width 1.2s cubic-bezier(.2,.9,.3,1)}
+#tgatlabel{position:absolute;top:530px;font:700 22px "IBM Plex Mono";opacity:0;transition:opacity .5s .8s;text-align:center;width:330px;transform:translateX(-50%)}
+#tgatlabel.aan{opacity:1}
+/* ea-nasir */
+.eawrap{display:grid;grid-template-columns:520px 1fr;gap:70px;align-items:start}
+.brief p{font-size:33px;line-height:1.4;margin:0 0 20px}
+.brief .wie{font:700 20px "IBM Plex Mono";text-transform:uppercase;letter-spacing:.05em;color:var(--grijs);margin-bottom:10px}
+.zak{background:var(--geel);padding:0 6px}
+.eafeit{border-left:8px solid var(--rood);padding:6px 0 6px 22px;font-size:26px;line-height:1.4;margin-top:24px}
+/* zaakvak-woorden */
+.woordtab{display:grid;grid-template-columns:260px 1fr 1fr;border-top:4px solid var(--inkt);margin-top:6px}
+.woordtab > div{padding:18px 18px;border-bottom:2px solid var(--inkt);font-size:28px;line-height:1.3}
+.woordtab .kop{font:700 18px "IBM Plex Mono";text-transform:uppercase;letter-spacing:.06em;color:var(--grijs);padding:12px 18px}
+.woordtab .wd{font:800 36px "Bricolage Grotesque"}
+.woordtab .thuis{color:var(--grijs)}
+.woordtab .les{background:#fff}
+.vier{display:flex;gap:14px;margin-top:30px;align-items:center;flex-wrap:wrap}
+.vier span{font:700 21px "IBM Plex Mono";border:3px solid var(--inkt);padding:8px 14px;background:var(--geel)}
+.vier i{font:700 24px "IBM Plex Mono";font-style:normal}
+/* talenbeleid */
+.lijnen{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.lijn{border:3px solid var(--inkt);background:#fff;padding:28px 30px;box-shadow:10px 10px 0 var(--inkt);min-height:395px}
+.lijn .nr{font:800 64px "Bricolage Grotesque";line-height:1}
+.lijn h3{font:800 32px "Bricolage Grotesque";margin:8px 0 16px;line-height:1.05}
+.lijn ul{margin:0;padding-left:22px;font-size:23px;line-height:1.4}
+.lijn li{margin-bottom:10px}
+.lijn:nth-child(1) .nr{color:var(--blauw)}
+.lijn:nth-child(2) .nr{color:var(--rood)}
+.lijn:nth-child(3) .nr{color:var(--groen)}
+.agenda{display:flex;gap:12px;margin-top:40px;flex-wrap:nowrap}
+.agenda div{font:500 18px "IBM Plex Mono";border:3px solid var(--inkt);padding:8px 12px;background:var(--papier);white-space:nowrap}
+.agenda b{font-weight:700}
 </style>
 </head>
 <body>
 <div id="podium">
 
 <!-- 1 titel -->
+<!-- T1 raadsel -->
+<section class="slide" id="s-raadsel">
+  <div><span class="kicker">Een raadsel om mee te beginnen</span></div>
+  <h2>Wie schreef de allereerste tekst?</h2>
+  <div class="raadwrap">
+    <div>
+      <div class="gok verschijn" id="gok1">Een dichter? <small></small></div>
+      <div class="gok verschijn" id="gok2">Een priester? <small></small></div>
+      <div class="gok verschijn" id="gok3">Een boekhouder. <small>✓</small></div>
+      <p class="noot verschijn" style="margin-top:20px;font-size:23px;line-height:1.45">Het schrift ontstond om bij te houden <b>wie wat leverde en wie wat schuldig was</b>.</p>
+    </div>
+    <div>
+      <svg class="klei" id="tablet1" viewBox="0 0 600 470" width="600" height="470"></svg>
+      <p class="noot" style="margin-top:22px">Illustratie: kleitablet, Uruk, ca. 3200 v.C.<br>tekens voor gerst, bier en schapen + getallen</p>
+    </div>
+  </div>
+</section>
+
+<!-- T2 wat stond erop -->
+<section class="slide" id="s-tabletten">
+  <div><span class="kicker">Wat stond er op de oudste kleitabletten?</span></div>
+  <h2>Bijna alles was <span class="mark">boekhouding</span></h2>
+  <div class="tabwrap">
+    <div><div id="tabwafel"></div><p class="noot" style="margin-top:18px">▭ = 1 % van de tabletten (Uruk, 3300–3000 v.C.)</p></div>
+    <div class="tablegende">
+      <div class="verschijn"><span class="tab boek"></span><span><b>± 85</b>rekeningen: gerst, bier, schapen, rantsoenen voor arbeiders</span></div>
+      <div class="verschijn"><span class="tab lijst"></span><span><b>± 15</b>woordenlijsten, om nieuwe schrijvers op te leiden</span></div>
+      <div class="verschijn"><span class="tab"></span><span><b>0</b>verhalen, gedichten of brieven</span></div>
+      <p class="verschijn" style="font-size:27px;line-height:1.4;margin:6px 0 0;border-left:8px solid var(--blauw);padding-left:20px">Het oudste lesmateriaal ter wereld? <b>Woordenlijsten.</b> Onze woordenschatroutine heeft een lange traditie.</p>
+    </div>
+  </div>
+</section>
+
+<!-- T3 tijdlijn -->
+<section class="slide" id="s-tijdlijn">
+  <div><span class="kicker">Eerst tellen, dan pas vertellen</span></div>
+  <h2>Gilgamesj kwam pas veel later</h2>
+  <svg id="tlijn" viewBox="0 0 1600 900"><line x1="120" y1="485" x2="420" y2="485" stroke="#1b1b1b" stroke-width="4" stroke-dasharray="4 10"/><text x="436" y="494" font-family="IBM Plex Mono" font-weight="700" font-size="26">//</text><line x1="480" y1="485" x2="1480" y2="485" stroke="#1b1b1b" stroke-width="4"/><polygon points="1480,473 1504,485 1480,497" fill="#1b1b1b"/></svg>
+  <div id="tgat" style="left:580px"></div>
+  <div id="tgatlabel" style="left:730px">± 700 jaar: alleen tellen en lijsten</div>
+  <div class="tstip" style="left:200px"></div>
+  <div class="tpunt onder" style="left:210px"><span class="jaar">ca. 8000 v.C.</span><h3>Telsteentjes</h3><p>kleine vormpjes uit klei: één steentje = één schaap of één maat graan</p></div>
+  <div class="tstip" style="left:580px"></div>
+  <div class="tpunt boven" style="left:580px"><span class="jaar">ca. 3300 v.C.</span><h3>Het schrift</h3><p>in Uruk: tekens in klei om voorraden en schulden bij te houden</p></div>
+  <div class="tstip" style="left:930px"></div>
+  <div class="tpunt onder" style="left:960px;top:580px"><span class="jaar">ca. 2600 v.C.</span><h3>De eerste literatuur</h3><p>spreuken, hymnes en wijze raad</p></div>
+  <div class="tstip" style="left:1180px"></div>
+  <div class="tpunt boven" style="left:1180px"><span class="jaar">ca. 2100 v.C.</span><h3>Gilgamesj</h3><p>de eerste verhalen over de koning van Uruk, het oudste grote verhaal ter wereld</p></div>
+  <div class="tstip" style="left:1355px"></div>
+  <div class="tpunt onder" style="left:1360px;top:500px;width:300px"><span class="jaar">ca. 1750 v.C.</span><h3>Ea-nasir</h3><p>de oudste klachtbrief van een klant…</p></div>
+</section>
+
+<!-- T4 ea-nasir -->
+<section class="slide" id="s-eanasir">
+  <div><span class="kicker">Ur, ca. 1750 v.C. · British Museum</span></div>
+  <h2>De oudste klantenklacht ter wereld</h2>
+  <div class="eawrap">
+    <div>
+      <svg class="klei" id="tablet2" viewBox="0 0 500 520" width="500" height="520"></svg>
+      <p class="noot" style="margin-top:20px">illustratie</p>
+    </div>
+    <div class="brief">
+      <div class="wie verschijn">Van Nanni, aan koperhandelaar Ea-nasir (vrij vertaald)</div>
+      <p class="verschijn">“Je had me <span class="zak">goede koperstaven</span> beloofd. Toch toonde je mijn boodschapper <span class="zak">slechte staven</span> en zei je: neem ze of laat ze.”</p>
+      <p class="verschijn">“Wie denk je dat ik ben, dat je mij zo behandelt? Mijn <span class="zak">geld</span> ligt al bij jou.”</p>
+      <p class="verschijn">“Vanaf nu aanvaard ik geen koper meer dat niet van <span class="zak">goede kwaliteit</span> is.”</p>
+      <div class="eafeit verschijn">Ea-nasir bewaarde de klachten zelf: in zijn huis vonden archeologen een hele stapel kleitabletten van boze klanten.</div>
+    </div>
+  </div>
+</section>
+
+<!-- T5 zaakvak -->
+<section class="slide" id="s-zaakvak">
+  <div><span class="kicker">Elke les is een taalles</span></div>
+  <h2>Ook in economie zit de <span class="mark">taal</span> in de weg</h2>
+  <div class="woordtab">
+    <div class="kop">woord</div><div class="kop">wat een leerling thuis denkt</div><div class="kop">wat het in onze les betekent</div>
+    <div class="wd verschijn">balans</div><div class="thuis verschijn">evenwicht, een weegschaal</div><div class="les verschijn">overzicht van bezittingen en schulden</div>
+    <div class="wd verschijn">vordering</div><div class="thuis verschijn">vooruitgang</div><div class="les verschijn">geld dat je nog moet krijgen</div>
+    <div class="wd verschijn">krediet</div><div class="thuis verschijn">vertrouwen, iemand iets gunnen</div><div class="les verschijn">geld lenen, of uitstel van betaling</div>
+    <div class="wd verschijn">aandeel</div><div class="thuis verschijn">mijn stukje, mijn deel van de taak</div><div class="les verschijn">een stukje eigendom van een bedrijf</div>
+  </div>
+  <div class="vier verschijn"><b style="font:700 21px 'IBM Plex Mono'">Woordenschat in 4 takten (Verhalle):</b><span>voorbewerken</span><i>→</i><span>betekenis geven</span><i>→</i><span>inoefenen</span><i>→</i><span>controleren</span></div>
+</section>
+
+<!-- T6 talenbeleid -->
+<section class="slide" id="s-talenbeleid">
+  <div><span class="kicker">Talenbeleid 2026-2027</span></div>
+  <h2>Drie lijnen voor dit schooljaar</h2>
+  <div class="lijnen">
+    <div class="lijn verschijn"><div class="nr">1</div><h3>Taalontwikkelend lesgeven</h3><ul><li>In elke niet-taalvakgroep werkt minstens 1 leerkracht met de <b>woordenschatroutine</b> (4 takten), met één gedeeld sjabloon.</li><li>Een <b>taalontwikkelende lesstart</b>.</li><li>Technieken verzameld in een map op Smartschool.</li></ul></div>
+    <div class="lijn verschijn"><div class="nr">2</div><h3>Technisch lezen</h3><ul><li>Elke eerstejaars gaat tussen september en mei <b>minstens 2 AVI-niveaus</b> vooruit.</li><li><b>Voor-, door- en koorlezen</b> bij elke leesactiviteit in Taalatelier, Nederlands en Remediëring.</li></ul></div>
+    <div class="lijn verschijn"><div class="nr">3</div><h3>Taalafspraken en feedback</h3><ul><li>Vanaf DWI krijgt <b>elke leerling taalgerichte feedback</b> op de afgesproken taalafspraken.</li><li>Ook in de zaakvakken: taal telt mee in de feedback.</li></ul></div>
+  </div>
+  <div class="agenda verschijn"><div><b>jan</b> pannenkoekenpoëzie</div><div><b>4 feb</b> infoavond</div><div><b>maart</b> jeugdboekenmaand</div><div><b>mei</b> eindmeting AVI</div><div>vragen? <b>Heleen &amp; Chris</b></div></div>
+</section>
+
+<!-- T7 brug naar AI -->
+<section class="slide" id="s-brug" style="display:flex;flex-direction:column;justify-content:center">
+  <div><span class="kicker">Van kleitablet naar taalmodel</span></div>
+  <h2 style="font-size:84px;max-width:1300px">De eerste schrijvers telden gerst.<br><span class="verschijn" style="display:inline-block">Een taalmodel telt <span class="mark">woorden</span>.</span></h2>
+  <p class="groot verschijn" style="margin-top:20px">Het heeft alles geleerd uit tekst. Daarom geldt ook hier: wie goed leest, ziet sneller waar AI zich vergist.</p>
+</section>
+
 <section class="slide" id="s-titel">
   <div id="titelwoorden"></div>
   <div><span class="kicker">Een verhaal over AI</span></div>
@@ -761,6 +928,63 @@ handlers['s-getallen'] = {
       return false; }
   };
 })();
+
+
+/* ===== taal: kleitabletten tekenen ===== */
+function kleitablet(svg, w, h, regels, seed){
+  let r = seed; const rnd = ()=>((r = (r*9301+49297)%233280)/233280);
+  const ns = 'http://www.w3.org/2000/svg', mk = (t,a)=>{ const e = document.createElementNS(ns,t); for (const k in a) e.setAttribute(k,a[k]); return e; };
+  svg.innerHTML = '';
+  const defs = mk('defs',{}); defs.innerHTML = `<radialGradient id="kg${seed}" cx="40%" cy="35%" r="80%"><stop offset="0" stop-color="#e3b57e"/><stop offset="1" stop-color="#b9824d"/></radialGradient>`; svg.append(defs);
+  svg.append(mk('rect',{x:6,y:6,width:w-12,height:h-12,rx:46,fill:`url(#kg${seed})`,stroke:'#1b1b1b','stroke-width':5}));
+  const wiggen = []; const rh = (h-80)/regels;
+  for (let i=0;i<regels;i++){
+    const y = 50 + i*rh;
+    if (i>0) svg.append(mk('line',{x1:40,y1:y-6,x2:w-40,y2:y-6,stroke:'#7a4f2a','stroke-width':3,opacity:.55}));
+    let x = 50;
+    while (x < w-70){
+      const soort = rnd();
+      if (soort < .35){ // getal: ronde indrukken
+        const n = 1 + (rnd()*4|0);
+        for (let k=0;k<n && x < w-60;k++){ const c = mk('circle',{cx:x+12,cy:y+rh/2-4,r:11,fill:'#7a4f2a',stroke:'#4a2e15','stroke-width':2,class:'wig'}); svg.append(c); wiggen.push(c); x += 30; }
+      } else { // wig: kop + staart
+        const g = mk('g',{class:'wig'}); const hor = rnd() < .6, cy = y+rh/2-4;
+        if (hor) g.innerHTML = `<polygon points="${x},${cy-12} ${x+20},${cy} ${x},${cy+12}" fill="#4a2e15"/><line x1="${x+16}" y1="${cy}" x2="${x+54}" y2="${cy}" stroke="#4a2e15" stroke-width="4"/>`;
+        else g.innerHTML = `<polygon points="${x},${cy-rh/2+14} ${x+12},${cy-rh/2+34} ${x+24},${cy-rh/2+14}" fill="#4a2e15"/><line x1="${x+12}" y1="${cy-rh/2+30}" x2="${x+12}" y2="${cy+rh/2-14}" stroke="#4a2e15" stroke-width="4"/>`;
+        svg.append(g); wiggen.push(g); x += hor ? 66 : 38;
+      }
+      x += 8 + rnd()*14;
+    }
+  }
+  return wiggen;
+}
+function schrijfTablet(wiggen, ms){ wiggen.forEach(e=>e.classList.remove('aan')); wiggen.forEach((e,i)=>setTimeout(()=>e.classList.add('aan'), 300 + i*ms)); }
+const T1 = kleitablet(document.getElementById('tablet1'), 600, 470, 5, 7);
+const T2 = kleitablet(document.getElementById('tablet2'), 500, 520, 7, 31);
+handlers['s-raadsel'] = {
+  in(){ schrijfTablet(T1, 45); ['gok1','gok2'].forEach(id=>document.getElementById(id).classList.remove('fout')); document.getElementById('gok3').classList.remove('juist'); },
+  stap(n){ const items = slides[huidig].querySelectorAll('.verschijn'); if (n <= items.length){ items[n-1].classList.add('aan');
+    if (n === 3){ document.getElementById('gok1').classList.add('fout'); document.getElementById('gok2').classList.add('fout'); document.getElementById('gok3').classList.add('juist'); }
+    return true; } return false; }
+};
+handlers['s-eanasir'] = { in(){ schrijfTablet(T2, 22); }, stap(n){ const items = slides[huidig].querySelectorAll('.verschijn'); if (n <= items.length){ items[n-1].classList.add('aan'); return true; } return false; } };
+const tw = document.getElementById('tabwafel');
+for (let i=0;i<100;i++){ const t = document.createElement('div'); t.className = 'tab'; tw.append(t); }
+handlers['s-tabletten'] = {
+  in(){ [...tw.children].forEach(t=>t.className='tab'); },
+  stap(n){ const items = slides[huidig].querySelectorAll('.verschijn'); if (n > items.length) return false; items[n-1].classList.add('aan');
+    if (n === 1) [...tw.children].slice(0,85).forEach((t,i)=>setTimeout(()=>t.classList.add('boek'), i*14));
+    if (n === 2) [...tw.children].slice(85).forEach((t,i)=>setTimeout(()=>t.classList.add('lijst'), i*40));
+    return true; }
+};
+handlers['s-tijdlijn'] = {
+  in(){ const s = slides[huidig]; s.querySelectorAll('.tpunt,.tstip').forEach(e=>e.classList.remove('aan')); document.getElementById('tgat').style.width = '0'; document.getElementById('tgatlabel').classList.remove('aan'); },
+  stap(n){ const s = slides[huidig], p = s.querySelectorAll('.tpunt'), d = s.querySelectorAll('.tstip');
+    if (n <= 2){ p[n-1].classList.add('aan'); d[n-1].classList.add('aan'); return true; }
+    if (n === 3){ document.getElementById('tgat').style.width = '350px'; document.getElementById('tgatlabel').classList.add('aan'); return true; }
+    if (n <= 6){ p[n-2].classList.add('aan'); d[n-2].classList.add('aan'); return true; }
+    return false; }
+};
 
 let startDia = 1; try { startDia = parseInt(location.hash.slice(1))||1; } catch(e){}
 ga(startDia-1);
