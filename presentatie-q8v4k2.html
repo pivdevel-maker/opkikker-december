@@ -240,12 +240,13 @@ h2{font-size:72px;margin-bottom:34px}
 .eafeit{border-left:8px solid var(--rood);padding:6px 0 6px 22px;font-size:26px;line-height:1.4;margin-top:24px}
 /* zaakvak-woorden */
 .woordtab{display:grid;grid-template-columns:260px 1fr 1fr;border-top:4px solid var(--inkt);margin-top:6px}
-.woordtab > div{padding:18px 18px;border-bottom:2px solid var(--inkt);font-size:28px;line-height:1.3}
+.woordtab > div{padding:9px 18px;border-bottom:2px solid var(--inkt);font-size:26px;line-height:1.25;display:flex;flex-direction:column;justify-content:center}
 .woordtab .kop{font:700 18px "IBM Plex Mono";text-transform:uppercase;letter-spacing:.06em;color:var(--grijs);padding:12px 18px}
-.woordtab .wd{font:800 36px "Bricolage Grotesque"}
+.woordtab .wd{font:800 32px "Bricolage Grotesque"}
+.woordtab .wd small{font:700 14px "IBM Plex Mono";text-transform:uppercase;letter-spacing:.06em;color:var(--blauw);margin-top:2px}
 .woordtab .thuis{color:var(--grijs)}
 .woordtab .les{background:#fff}
-.vier{display:flex;gap:14px;margin-top:30px;align-items:center;flex-wrap:wrap}
+.vier{display:flex;gap:14px;margin-top:22px;align-items:center;flex-wrap:wrap}
 .vier span{font:700 21px "IBM Plex Mono";border:3px solid var(--inkt);padding:8px 14px;background:var(--geel)}
 .vier i{font:700 24px "IBM Plex Mono";font-style:normal}
 /* talenbeleid */
@@ -280,7 +281,7 @@ h2{font-size:72px;margin-bottom:34px}
     </div>
     <div>
       <svg class="klei" id="tablet1" viewBox="0 0 600 470" width="600" height="470"></svg>
-      <p class="noot" style="margin-top:22px">Illustratie: kleitablet, Uruk, ca. 3200 v.C.<br>tekens voor gerst, bier en schapen + getallen</p>
+      <p class="noot" style="margin-top:22px">Illustratie: kleitablet, Uruk, ca. 3200 v.C.<br><span id="tabletuitleg" style="opacity:0;transition:opacity .5s">tekens voor gerst, bier en schapen + getallen</span></p>
     </div>
   </div>
 </section>
@@ -341,13 +342,15 @@ h2{font-size:72px;margin-bottom:34px}
 <!-- T5 zaakvak -->
 <section class="slide" id="s-zaakvak">
   <div><span class="kicker">Elke les is een taalles</span></div>
-  <h2>Ook in economie zit de <span class="mark">taal</span> in de weg</h2>
+  <h2>In elk vak zit de <span class="mark">taal</span> in de weg</h2>
   <div class="woordtab">
-    <div class="kop">woord</div><div class="kop">wat een leerling thuis denkt</div><div class="kop">wat het in onze les betekent</div>
-    <div class="wd verschijn">balans</div><div class="thuis verschijn">evenwicht, een weegschaal</div><div class="les verschijn">overzicht van bezittingen en schulden</div>
-    <div class="wd verschijn">vordering</div><div class="thuis verschijn">vooruitgang</div><div class="les verschijn">geld dat je nog moet krijgen</div>
-    <div class="wd verschijn">krediet</div><div class="thuis verschijn">vertrouwen, iemand iets gunnen</div><div class="les verschijn">geld lenen, of uitstel van betaling</div>
-    <div class="wd verschijn">aandeel</div><div class="thuis verschijn">mijn stukje, mijn deel van de taak</div><div class="les verschijn">een stukje eigendom van een bedrijf</div>
+    <div class="kop">woord</div><div class="kop">wat een leerling thuis denkt</div><div class="kop">wat het in de les betekent</div>
+    <div class="wd verschijn">balans<small>economie</small></div><div class="thuis verschijn">evenwicht, een weegschaal</div><div class="les verschijn">overzicht van bezittingen en schulden</div>
+    <div class="wd verschijn">vordering<small>economie</small></div><div class="thuis verschijn">vooruitgang</div><div class="les verschijn">geld dat je nog moet krijgen</div>
+    <div class="wd verschijn">macht<small>wiskunde</small></div><div class="thuis verschijn">de baas zijn, sterk zijn</div><div class="les verschijn">2³: een getal herhaald vermenigvuldigen</div>
+    <div class="wd verschijn">product<small>wiskunde</small></div><div class="thuis verschijn">iets uit de winkel</div><div class="les verschijn">de uitkomst van een vermenigvuldiging</div>
+    <div class="wd verschijn">bekken<small>aardrijkskunde</small></div><div class="thuis verschijn">een kom, of je heupen</div><div class="les verschijn">laag gebied, omringd door hoger land</div>
+    <div class="wd verschijn">partij<small>recht</small></div><div class="thuis verschijn">een feestje</div><div class="les verschijn">wie meedoet in een contract of rechtszaak</div>
   </div>
   <div class="vier verschijn"><b style="font:700 21px 'IBM Plex Mono'">Woordenschat in 4 takten (Verhalle):</b><span>voorbewerken</span><i>→</i><span>betekenis geven</span><i>→</i><span>inoefenen</span><i>→</i><span>controleren</span></div>
 </section>
@@ -962,9 +965,9 @@ function schrijfTablet(wiggen, ms){ wiggen.forEach(e=>e.classList.remove('aan'))
 const T1 = kleitablet(document.getElementById('tablet1'), 600, 470, 5, 7);
 const T2 = kleitablet(document.getElementById('tablet2'), 500, 520, 7, 31);
 handlers['s-raadsel'] = {
-  in(){ schrijfTablet(T1, 45); ['gok1','gok2'].forEach(id=>document.getElementById(id).classList.remove('fout')); document.getElementById('gok3').classList.remove('juist'); },
+  in(){ schrijfTablet(T1, 45); ['gok1','gok2'].forEach(id=>document.getElementById(id).classList.remove('fout')); document.getElementById('gok3').classList.remove('juist'); document.getElementById('tabletuitleg').style.opacity = 0; },
   stap(n){ const items = slides[huidig].querySelectorAll('.verschijn'); if (n <= items.length){ items[n-1].classList.add('aan');
-    if (n === 3){ document.getElementById('gok1').classList.add('fout'); document.getElementById('gok2').classList.add('fout'); document.getElementById('gok3').classList.add('juist'); }
+    if (n === 3){ document.getElementById('gok1').classList.add('fout'); document.getElementById('gok2').classList.add('fout'); document.getElementById('gok3').classList.add('juist'); document.getElementById('tabletuitleg').style.opacity = 1; }
     return true; } return false; }
 };
 handlers['s-eanasir'] = { in(){ schrijfTablet(T2, 22); }, stap(n){ const items = slides[huidig].querySelectorAll('.verschijn'); if (n <= items.length){ items[n-1].classList.add('aan'); return true; } return false; } };
