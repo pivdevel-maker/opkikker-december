@@ -190,6 +190,14 @@ h2{font-size:72px;margin-bottom:34px}
 .klastab td:first-child{font:800 26px "Bricolage Grotesque"}
 .klastab .hoog{background:var(--geel);padding:0 6px}
 .klastab small{display:block;font:400 18px "Source Serif 4";color:var(--grijs);margin-top:2px}
+.graadwrap{display:grid;grid-template-columns:860px 1fr;gap:50px;align-items:start}
+.graadtab td{padding:7px 8px}
+.graadtab tr.graad td{font:800 24px "Bricolage Grotesque";border-top:3px solid var(--inkt);border-bottom:0;padding-top:12px}
+.graadtab tr.graad td b{font-weight:800}
+.graadtab tr.sub td{font:500 21px "IBM Plex Mono";border-bottom:0}
+.graadtab tr.sub td:first-child{font:500 21px "IBM Plex Mono";padding-left:34px;color:var(--grijs)}
+.regels2{display:grid;gap:18px}
+.regels2 .regel{font-size:25px}
 </style>
 </head>
 <body>
@@ -458,41 +466,38 @@ h2{font-size:72px;margin-bottom:34px}
       </div>
     </div>
   </div>
-  <p class="noot" style="position:absolute;left:120px;bottom:44px;color:var(--grijs);font-size:17px;max-width:1300px">Officiële registraties in Smartschool, september–november. Zonder de stakingsdagen van 9/10, 12/10 en 23/11. Er zijn dit jaar ook 8% minder leerlingen.</p>
+  <p class="noot" style="position:absolute;left:120px;bottom:44px;color:var(--grijs);font-size:17px;max-width:1300px">Officiële registraties in Smartschool, september–november. Er zijn dit jaar ook 8% minder leerlingen.</p>
 </section>
 
-<!-- 13 afwezigheden: klassen -->
-<section class="slide" id="s-afw-klassen">
-  <div><span class="kicker">Per klas · % van de halve dagen</span></div>
-  <h2 style="font-size:60px">Waar het beter gaat, waar we kunnen groeien</h2>
-  <div class="tweeluik" style="gap:40px">
-    <div class="paneel verschijn" style="background:#bfeedb;padding:26px 30px">
-      <h3 style="font-size:32px;margin-bottom:14px">Verbeterd</h3>
-      <table class="klastab">
-        <tr><th>Klas</th><th>L vorig jaar → nu</th><th>B vorig jaar → nu</th></tr>
-        <tr><td>4BO</td><td>14,0 → <b>5,4</b></td><td>6,2 → <b>1,7</b></td></tr>
-        <tr><td>4LOG2</td><td>20,8 → <b>6,7</b></td><td>8,7 → <b>4,9</b></td></tr>
-        <tr><td>3LOG1</td><td>16,5 → <b>7,2</b></td><td>7,3 → <b>2,7</b></td></tr>
-        <tr><td>2ECOMW1</td><td>15,0 → <b>5,8</b></td><td>4,9 → <b>2,2</b></td></tr>
-        <tr><td>5BW</td><td>15,7 → <b>3,3</b></td><td>6,6 → <b>4,2</b></td></tr>
-        <tr><td>2MTW</td><td>12,0 → <b>3,4</b></td><td>7,5 → <b>4,1</b></td></tr>
-        <tr><td>6OOS1</td><td>9,2 → <b>4,4</b></td><td>8,2 → <b>4,3</b></td></tr>
+<!-- 13 afwezigheden: graad en finaliteit -->
+<section class="slide" id="s-afw-graad">
+  <div><span class="kicker">Per graad en finaliteit · % van de halve dagen</span></div>
+  <h2 style="font-size:60px">Bijna overal beter, met twee groeipunten</h2>
+  <div class="graadwrap">
+    <div class="paneel verschijn" style="padding:22px 30px">
+      <table class="klastab graadtab">
+        <tr><th></th><th>L vorig jaar → nu</th><th>B vorig jaar → nu</th></tr>
+        <tr class="graad"><td>1ste graad</td><td>10,2 → <b>4,6</b></td><td>4,0 → <b>3,4</b></td></tr>
+        <tr class="sub"><td>A-stroom</td><td>11,0 → <b>4,9</b></td><td>4,2 → <b>3,8</b></td></tr>
+        <tr class="sub"><td>B-stroom</td><td>9,4 → <b>4,3</b></td><td>3,8 → <b>2,9</b></td></tr>
+        <tr class="graad"><td>2de graad</td><td>14,3 → <b>7,5</b></td><td>6,6 → <b>4,3</b></td></tr>
+        <tr class="sub"><td>D</td><td>14,1 → <b>6,5</b></td><td>6,2 → <b>4,0</b></td></tr>
+        <tr class="sub"><td>DA</td><td>11,2 → <b>5,7</b></td><td>5,8 → <b>3,4</b></td></tr>
+        <tr class="sub"><td>A</td><td>16,6 → <b class="hoog">9,1</b></td><td>7,4 → <b>5,0</b></td></tr>
+        <tr class="graad"><td>3de graad</td><td>14,5 → <b>6,7</b></td><td>7,1 → <b>6,2</b></td></tr>
+        <tr class="sub"><td>D</td><td>11,4 → <b>5,4</b></td><td>5,6 → <b>4,9</b></td></tr>
+        <tr class="sub"><td>DA</td><td>18,4 → <b>7,2</b></td><td>6,7 → <b class="hoog">7,9 ▲</b></td></tr>
+        <tr class="sub"><td>A</td><td>12,3 → <b>7,0</b></td><td>8,1 → <b>5,3</b></td></tr>
       </table>
     </div>
-    <div class="paneel verschijn" style="background:var(--roze);padding:26px 30px">
-      <h3 style="font-size:32px;margin-bottom:14px">Groeipunten</h3>
-      <table class="klastab">
-        <tr><th>Klas</th><th>L nu</th><th>B nu</th></tr>
-        <tr><td>4LOG1</td><td><span class="hoog">13,7</span></td><td><span class="hoog">9,0</span><small>vorig jaar 7,3</small></td></tr>
-        <tr><td>5BO1</td><td>5,3</td><td><span class="hoog">11,1</span><small>vorig jaar 8,2</small></td></tr>
-        <tr><td>5OOS1 · 5OOS2</td><td>9,6 · 9,4</td><td>5,7 · 6,8</td></tr>
-        <tr><td>6BO · 6BO2</td><td>8,5 · 10,0</td><td>5,7 · 3,2</td></tr>
-        <tr><td>1B2 · 2EO</td><td>3,8 · 5,1</td><td>5,6 · 5,6<small>vorig jaar 4,1 · 4,0</small></td></tr>
-      </table>
-      <p style="font:500 19px 'IBM Plex Mono';margin:16px 0 0">Schoolgemiddelde nu: L 6,3 · B 4,6</p>
+    <div class="regels2">
+      <div class="regel verschijn"><span class="x v">✓</span><div><b>L is overal ongeveer gehalveerd</b>, in elke graad en elke finaliteit.</div></div>
+      <div class="regel verschijn"><span class="x v">✓</span><div><b>De 1ste graad</b> heeft de minste L- en B-codes.</div></div>
+      <div class="regel verschijn"><span class="x" style="background:var(--geel);color:var(--inkt)">!</span><div><b>3de graad DA:</b> de enige groep waar B <b>stijgt</b> (6,7 → 7,9%).</div></div>
+      <div class="regel verschijn"><span class="x" style="background:var(--geel);color:var(--inkt)">!</span><div><b>2de graad A:</b> het meeste te laat komen (9,1%).</div></div>
     </div>
   </div>
-  <p class="noot" style="position:absolute;left:120px;bottom:44px;color:var(--grijs);font-size:17px;max-width:1300px">September–november, zonder stakingsdagen. Zelfde klasnaam, maar andere leerlingen dan vorig jaar. Klassen met minder dan 6 leerlingen staan er niet bij.</p>
+  <p class="noot" style="position:absolute;left:120px;bottom:44px;color:var(--grijs);font-size:17px;max-width:1300px">September–november. D = doorstroom · DA = dubbele finaliteit · A = arbeidsmarkt.</p>
 </section>
 
 <!-- 11 slot -->
