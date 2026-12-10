@@ -310,6 +310,20 @@ h2{font-size:72px;margin-bottom:34px}
 .naamdatum{border:3px solid var(--inkt);background:#fff;padding:20px 26px;box-shadow:10px 10px 0 var(--inkt)}
 .naamdatum b{display:block;font:800 46px "Bricolage Grotesque";margin-top:8px}
 .naamoproep{font-size:30px;line-height:1.45;margin:0}
+
+/* OLB-dag */
+.olbbalk{display:flex;height:84px;border:4px solid var(--inkt);margin-top:6px}
+.olbbalk > div{border-right:3px solid var(--inkt);display:flex;align-items:center;justify-content:center;overflow:hidden;transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.2,1.4,.4,1)}
+.olbbalk > div:last-child{border-right:0}
+.olbbalk.aan > div{transform:none}
+.olbbalk span{font:700 18px "IBM Plex Mono";white-space:nowrap}
+.olbbalk .streep{background:repeating-linear-gradient(45deg,var(--papier),var(--papier) 5px,#cfc6b6 5px,#cfc6b6 10px)}
+.olbtijden{display:flex;justify-content:space-between;font:700 19px "IBM Plex Mono";margin-top:8px}
+.olbkaarten{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:34px}
+.olbkaarten > div{border:3px solid var(--inkt);background:#fff;padding:22px 26px;box-shadow:9px 9px 0 var(--inkt)}
+.olbkaarten h3{font:800 30px "Bricolage Grotesque";margin:0 0 10px;line-height:1.05}
+.olbkaarten p{font-size:23px;line-height:1.4;margin:0}
+.olbnoot{font-size:25px;line-height:1.4;margin:34px 0 0;border-left:8px solid var(--groen);padding-left:20px;max-width:1300px}
 </style>
 </head>
 <body>
@@ -771,6 +785,29 @@ h2{font-size:72px;margin-bottom:34px}
 </section>
 
 <!-- 11 slot -->
+<!-- OLB-dag -->
+<section class="slide" id="s-olb">
+  <div><span class="kicker">Vrijdag 18 december · 1ste tot 5de jaar</span></div>
+  <h2>De OLB-dag in één oogopslag</h2>
+  <div class="olbbalk" id="olbbalk">
+    <div style="flex:10;background:#fff"><span>start</span></div>
+    <div style="flex:25;background:#cfe0ff"><span>terugkijken</span></div>
+    <div style="flex:15;background:var(--geel)"><span>vakbezoek 1</span></div>
+    <div style="flex:5" class="streep"></div>
+    <div style="flex:15;background:var(--geel)"><span>vakbezoek 2</span></div>
+    <div style="flex:5" class="streep"></div>
+    <div style="flex:30;background:var(--roze)"><span>keuze-uur</span></div>
+    <div style="flex:15;background:#bfeedb"><span>afspreken</span></div>
+  </div>
+  <div class="olbtijden"><span>9.00</span><span>11.00 → gesprekken tot 14.30</span></div>
+  <div class="olbkaarten">
+    <div class="verschijn"><h3>Voormiddag in de eigen klas</h3><p>Eén werkblad in eenvoudige taal. Twee vakleraren bespreken elk 15 minuten hun examen en geven <b>één tip</b>. Daarna stellen collega's opties en richtingen voor.</p></div>
+    <div class="verschijn"><h3>11 minuten per leerling</h3><p>Elke leerling komt terug voor een gesprek met de klastitularis: trots, werkpunten, keuze en welbevinden.</p></div>
+    <div class="verschijn"><h3>Eén notitie in het LVS</h3><p>Werkpunten, keuze en opvolging. Ouders lezen mee in Smartschool, in januari kijken we terug.</p></div>
+  </div>
+  <p class="olbnoot verschijn">Uitgewerkt met een klein groepje collega's als toetsing. In deze drukke periode wou ik jullie niet nog extra belasten. <b>Na de OLB-dag is jullie feedback meer dan welkom.</b></p>
+</section>
+
 <!-- hospiteerdagen -->
 <section class="slide" id="s-hospiteer">
   <div><span class="kicker">Een woord van dank</span></div>
@@ -1162,6 +1199,14 @@ handlers['s-naam'] = {
         naamTimer = setInterval(()=>{ el.textContent = doel.slice(0, ++i); if (i >= doel.length){ clearInterval(naamTimer); setTimeout(()=>document.querySelector('.naamnieuw').classList.remove('typt'), 1500); } }, 85); }, 1000);
       return true; }
     const items = slides[huidig].querySelectorAll('.verschijn'); if (n-1 <= items.length){ items[n-2].classList.add('aan'); return true; } return false; }
+};
+
+
+/* ===== OLB-dag: dagbalk ===== */
+handlers['s-olb'] = {
+  in(){ const b = document.getElementById('olbbalk'); b.classList.remove('aan');
+    [...b.children].forEach((d,i)=>d.style.transitionDelay = (0.3 + i*0.12) + 's'); setTimeout(()=>b.classList.add('aan'), 50); },
+  stap(n){ const items = slides[huidig].querySelectorAll('.verschijn'); if (n <= items.length){ items[n-1].classList.add('aan'); return true; } return false; }
 };
 
 let startDia = 1; try { startDia = parseInt(location.hash.slice(1))||1; } catch(e){}
