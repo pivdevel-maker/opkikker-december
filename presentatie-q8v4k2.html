@@ -286,12 +286,26 @@ h2{font-size:72px;margin-bottom:34px}
 
 /* hospiteerdagen */
 .hospwrap{display:grid;grid-template-columns:620px 1fr;gap:50px;align-items:center;margin-top:0}
-.hospstats{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:28px}
-.hospstats div{border:3px solid var(--inkt);background:#fff;padding:12px 18px;box-shadow:7px 7px 0 var(--inkt)}
-.hospstats b{display:block;font:800 58px "Bricolage Grotesque";line-height:1}
+.hospstats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+.hospstats div{border:3px solid var(--inkt);background:#fff;padding:10px 16px;box-shadow:7px 7px 0 var(--inkt)}
+.hospstats b{display:block;font:800 50px "Bricolage Grotesque";line-height:1}
 .hospstats span{font:500 18px "IBM Plex Mono"}
 .hosptekst p{font-size:27px;line-height:1.4;margin:0 0 18px}
 .hospdank{border-left:8px solid var(--rood);padding-left:22px}
+.hospnamen{display:flex;flex-wrap:wrap;gap:8px 10px;margin:-6px 0 18px}
+.hospnamen span{font:600 22px "IBM Plex Mono";background:#fff;border:2.5px solid var(--inkt);padding:4px 12px;box-shadow:4px 4px 0 var(--inkt);opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.verschijn.aan .hospnamen span{opacity:1;transform:none}
+.verschijn.aan .hospnamen span:nth-child(1){transition-delay:0.15s}
+.verschijn.aan .hospnamen span:nth-child(2){transition-delay:0.30s}
+.verschijn.aan .hospnamen span:nth-child(3){transition-delay:0.45s}
+.verschijn.aan .hospnamen span:nth-child(4){transition-delay:0.60s}
+.verschijn.aan .hospnamen span:nth-child(5){transition-delay:0.75s}
+.verschijn.aan .hospnamen span:nth-child(6){transition-delay:0.90s}
+.verschijn.aan .hospnamen span:nth-child(7){transition-delay:1.05s}
+.verschijn.aan .hospnamen span:nth-child(8){transition-delay:1.20s}
+.verschijn.aan .hospnamen span:nth-child(9){transition-delay:1.35s}
+.verschijn.aan .hospnamen span:nth-child(10){transition-delay:1.50s}
+
 .bezoeker{transition:transform 2.6s cubic-bezier(.4,0,.3,1),opacity .4s}
 #hospsvg .raam{transition:fill .5s}
 #hospsvg .raam.licht{fill:#ffc52e}
@@ -870,13 +884,15 @@ h2{font-size:72px;margin-bottom:34px}
     </svg>
     <div class="hosptekst">
       <div class="hospstats verschijn">
-        <div><b data-tot="253">0</b><span>zesdeklassers op bezoek</span></div>
+        <div><b data-tot="253">0</b><span>leerlingen van het 6de leerjaar</span></div>
         <div><b data-tot="9">0</b><span>basisscholen</span></div>
         <div><b data-tot="4">0</b><span>dagdelen (4, 7 en 10 december)</span></div>
         <div><b data-tot="10">0</b><span>vakken om te proeven</span></div>
       </div>
-      <p class="verschijn">Merci aan iedereen die zijn <span class="mark">klas openzette</span> en een les van twintig minuten op maat maakte.</p>
-      <p class="verschijn hospdank">En aan de begeleiders: Delfine, Marleen, Rayane, Sami, Severine, Soufiane, Veerle en Veronique.</p>
+      <div class="verschijn"><p>Merci aan wie zijn <span class="mark">klas openzette</span> en een les op maat maakte:</p>
+        <div class="hospnamen"><span>Lotte Selders</span><span>Dhr. Ben El Abed</span></div></div>
+      <div class="verschijn hospdank"><p>En aan onze begeleiders:</p>
+        <div class="hospnamen"><span>Delfine</span><span>Marleen</span><span>Rayane</span><span>Sami</span><span>Severine</span><span>Soufiane</span><span>Veerle</span><span>Veronique</span></div></div>
     </div>
   </div>
 </section>
