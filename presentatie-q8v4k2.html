@@ -349,6 +349,14 @@ h2{font-size:72px;margin-bottom:34px}
 #s-zaakvak .zv.aan{opacity:1;transform:none}
 #s-zaakvak .les.aan{animation:lesflits 1s ease-out}
 @keyframes lesflits{0%{background:var(--geel)}100%{background:#fff}}
+
+/* deckard */
+.detrij{display:grid;grid-template-columns:1fr 330px;gap:44px;margin-top:28px;align-items:start}
+#s-niveaus .niv{min-height:236px;padding:20px 24px}
+#s-niveaus .niv b{font-size:64px}
+.deckard{margin:0;border:3px solid var(--inkt);box-shadow:8px 8px 0 var(--inkt);background:var(--inkt)}
+.deckard img{width:100%;display:block}
+.deckard figcaption{font:500 14px "IBM Plex Mono";color:var(--papier);padding:6px 10px;line-height:1.35}
 </style>
 </head>
 <body>
@@ -691,7 +699,13 @@ h2{font-size:72px;margin-bottom:34px}
     <div class="niv verschijn" style="background:var(--geel)"><b>2</b><h4>AI als hulp</h4><p>Feedback, taal of hulp bij een onderdeel, met vermelding.</p></div>
     <div class="niv verschijn" style="background:var(--roze)"><b>3</b><h4>AI als deel van de opdracht</h4><p>De opdracht draait rond AI, volgens jouw instructies.</p></div>
   </div>
-  <p class="groot verschijn" style="margin-top:40px;font-size:30px">Staat er geen niveau bij een opdracht, toets of examen, dan is AI <b>niet toegelaten</b>. Een AI-detector is <b>een aanwijzing, maar geen bewijs</b>. Twijfel je? <b>Schakel de directeur in</b>: hij zet samen met het IT-team de volgende stappen.</p>
+  <div class="detrij">
+    <div>
+      <p class="groot verschijn" style="font-size:28px;margin:0 0 14px">Staat er geen niveau bij een opdracht, toets of examen, dan is AI <b>niet toegelaten</b>.</p>
+      <p class="groot verschijn" style="font-size:28px;margin:0">Een AI-detector is <b>een aanwijzing, maar geen bewijs</b>. Twijfel je? <b>Schakel de directeur in</b>: hij zet samen met het IT-team de volgende stappen.</p>
+    </div>
+    <figure class="deckard verschijn"><img src="deckard-q8v4k2.jpg" alt="Deckard voert een scan uit in Blade Runner"><figcaption>Blade Runner (1982): Deckard test wie mens is.</figcaption></figure>
+  </div>
 </section>
 
 
