@@ -8,10 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--papier:#f4efe6;--papier2:#ebe4d6;--inkt:#1b1b1b;--grijs:#77706a;--rood:#ff533d;--geel:#ffc52e;--blauw:#2f6bff;--roze:#ff9ec4;--groen:#22a874}
+:root{--papier:#0b0e15;--papier2:#040508;--inkt:#E6E3DC;--tekst:#E6E3DC;--wit:#F6F4EF;--zacht:#C9CED8;--grijs:#A9B0BD;--donker:#0B0E15;--lijn:rgba(190,206,228,.26);--lijn2:rgba(200,214,235,.55);--paneel:rgba(255,255,255,.045);--rood:#FF6FA8;--roos:#FF6FA8;--geel:#FFBE5C;--amber:#FFBE5C;--blauw:#5EDCEC;--cyaan:#5EDCEC;--roze:#C7A6FF;--lila:#C7A6FF;--groen:#6FE3AE;--mint:#6FE3AE;--t-cyaan:rgba(94,220,236,.12);--t-amber:rgba(255,190,92,.13);--t-roos:rgba(255,111,168,.13);--t-lila:rgba(199,166,255,.14);--t-mint:rgba(111,227,174,.12);--g-cyaan:#21A9BE;--g-amber:#D4861F;--g-roos:#EE4B8B;--g-klei:#C88A50}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--papier2);overflow:hidden}
-body{font-family:"Source Serif 4",Georgia,serif;color:var(--inkt)}
+body{font-family:"Source Serif 4",Georgia,serif;color:var(--tekst)}
 #podium{position:absolute;width:1600px;height:900px;background:var(--papier);overflow:hidden}
 .slide{position:absolute;inset:0;padding:80px 120px;opacity:0;pointer-events:none;transition:opacity .45s ease}
 .slide.actief{opacity:1;pointer-events:auto}
@@ -33,12 +33,12 @@ h2{font-size:72px;margin-bottom:34px}
 #s-titel{display:flex;flex-direction:column;justify-content:center}
 #titelwoorden{position:absolute;inset:0;z-index:0}
 #s-titel > *:not(#titelwoorden){position:relative;z-index:1}
-.tw{position:absolute;font:500 20px "IBM Plex Mono";color:var(--grijs);background:var(--papier);padding:2px 8px;border:2px solid var(--inkt);border-radius:4px;white-space:nowrap;transition:transform 1.2s ease}
+.tw{position:absolute;font:500 20px "IBM Plex Mono";color:var(--grijs);background:var(--papier);padding:2px 8px;border:1px solid var(--lijn);border-radius:4px;white-space:nowrap;transition:transform 1.2s ease}
 
 /* resultaten: wafel */
 .reswrap{display:grid;grid-template-columns:640px 1fr;gap:70px;align-items:start;margin-top:10px}
 #wafel{display:grid;grid-template-columns:repeat(10,48px);gap:12px}
-.bol{width:48px;height:48px;border-radius:50%;border:3px solid var(--inkt);background:var(--papier);transition:background .4s,transform .4s}
+.bol{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--lijn);background:var(--papier);transition:background .4s,transform .4s}
 .bol.akkoord{background:var(--rood)}
 .bol.niet{background:var(--groen)}
 .bol.art7{box-shadow:0 0 0 5px var(--geel)}
@@ -49,9 +49,9 @@ h2{font-size:72px;margin-bottom:34px}
 
 /* cirkels */
 .cirkels{position:relative;height:620px;margin-top:10px}
-.cirkel{position:absolute;border-radius:50%;border:4px solid var(--inkt);display:flex;justify-content:center;padding-top:30px;font:800 32px "Bricolage Grotesque";opacity:0;transform:scale(.7);transition:opacity .6s,transform .7s cubic-bezier(.2,1.4,.4,1)}
+.cirkel{position:absolute;border-radius:50%;border:2px solid var(--lijn);display:flex;justify-content:center;padding-top:30px;font:800 32px "Bricolage Grotesque";opacity:0;transform:scale(.7);transition:opacity .6s,transform .7s cubic-bezier(.2,1.4,.4,1)}
 .cirkel.aan{opacity:1;transform:scale(1)}
-.c1{width:820px;height:620px;left:0;top:0;background:#fff}
+.c1{width:820px;height:620px;left:0;top:0;background:var(--paneel)}
 .c2{width:660px;height:490px;left:80px;top:115px;background:#cfe0ff}
 .c3{width:500px;height:360px;left:160px;top:235px;background:var(--roze)}
 .c4{width:300px;height:180px;left:260px;top:405px;background:var(--geel);align-items:center;padding:0;text-align:center;line-height:1.1;flex-direction:column;justify-content:center}
@@ -61,10 +61,10 @@ h2{font-size:72px;margin-bottom:34px}
 
 /* regels vs leren */
 .tweeluik{display:grid;grid-template-columns:1fr 1fr;gap:50px}
-.paneel{border:3px solid var(--inkt);background:#fff;padding:36px 40px;box-shadow:10px 10px 0 var(--inkt)}
+.paneel{border:1.5px solid var(--lijn);background:var(--paneel);padding:36px 40px;box-shadow:none}
 .paneel h3{font:800 38px "Bricolage Grotesque";margin:0 0 26px}
 .stroom{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.blok{font:700 24px "IBM Plex Mono";border:3px solid var(--inkt);padding:10px 16px}
+.blok{font:700 24px "IBM Plex Mono";border:1.5px solid var(--lijn);padding:10px 16px}
 .blok.uit{background:var(--geel)}
 .pijl{font:700 30px "IBM Plex Mono"}
 .paneel p{font-size:27px;line-height:1.45;margin:28px 0 0}
@@ -82,7 +82,7 @@ h2{font-size:72px;margin-bottom:34px}
 .kand.aan{opacity:1;transform:none}
 .kand .woord{font:600 36px "Source Serif 4";text-align:right}
 .kand .spoor{height:42px;position:relative}
-.kand .vul{height:100%;width:0;background:var(--blauw);border:3px solid var(--inkt);transition:width 1s cubic-bezier(.2,.9,.3,1)}
+.kand .vul{height:100%;width:0;background:var(--blauw);border:1.5px solid var(--lijn);transition:width 1s cubic-bezier(.2,.9,.3,1)}
 .kand .getal{font:700 30px "IBM Plex Mono"}
 .kand.gekozen .vul{background:var(--rood)}
 .kand.gekozen .woord{background:var(--geel);justify-self:end;padding:0 8px}
@@ -99,24 +99,24 @@ h2{font-size:72px;margin-bottom:34px}
 .tempwrap{display:grid;grid-template-columns:1fr 470px;gap:60px}
 .tbalk{display:grid;grid-template-columns:210px 1fr 100px;gap:18px;align-items:center;height:62px}
 .tbalk .woord{text-align:right;font:600 30px "Source Serif 4"}
-.tbalk .vul{height:36px;background:var(--roze);border:3px solid var(--inkt);transition:width .25s;min-width:3px}
+.tbalk .vul{height:36px;background:var(--roze);border:1.5px solid var(--lijn);transition:width .25s;min-width:3px}
 .tbalk .getal{font:700 26px "IBM Plex Mono"}
 .tbalk.hit .woord{background:var(--geel);justify-self:end;padding:0 8px}
 .tbalk.hit .vul{background:var(--rood)}
-.thermo{border:3px solid var(--inkt);background:#fff;padding:32px;box-shadow:10px 10px 0 var(--inkt)}
+.thermo{border:1.5px solid var(--lijn);background:var(--paneel);padding:32px;box-shadow:none}
 .thermo .tval{font:800 96px "Bricolage Grotesque";line-height:1}
 .thermo input{width:100%;accent-color:var(--rood);height:34px;margin:16px 0}
 .thermo p{font-size:24px;line-height:1.45;margin:0}
-.knop{margin-top:24px;font:700 24px "IBM Plex Mono";background:var(--geel);color:var(--inkt);border:3px solid var(--inkt);padding:14px 26px;cursor:pointer;box-shadow:5px 5px 0 var(--inkt)}
-.knop:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--inkt)}
+.knop{margin-top:24px;font:700 24px "IBM Plex Mono";background:var(--geel);color:var(--inkt);border:1.5px solid var(--lijn);padding:14px 26px;cursor:pointer;box-shadow:none}
+.knop:active{transform:translate(3px,3px);box-shadow:none}
 #tzin{font:600 42px "Source Serif 4";margin:0 0 22px;min-height:58px}
 #tzin b{background:var(--geel);padding:0 6px}
 
 /* embeddings */
-#kaart{position:absolute;left:120px;top:240px;width:880px;height:580px;border:3px solid var(--inkt);background:#fff;background-image:linear-gradient(#eee6d8 1px,transparent 1px),linear-gradient(90deg,#eee6d8 1px,transparent 1px);background-size:40px 40px}
+#kaart{position:absolute;left:120px;top:240px;width:880px;height:580px;border:1.5px solid var(--lijn);background:var(--paneel);background-image:linear-gradient(#eee6d8 1px,transparent 1px),linear-gradient(90deg,#eee6d8 1px,transparent 1px);background-size:40px 40px}
 .pt{position:absolute;transform:translate(-50%,-50%) scale(0);transition:transform .5s cubic-bezier(.2,1.5,.4,1);font:600 25px "Source Serif 4";white-space:nowrap;display:flex;align-items:center;gap:8px}
 .pt.aan{transform:translate(-50%,-50%) scale(1)}
-.pt i{width:20px;height:20px;border-radius:50%;border:3px solid var(--inkt);display:inline-block}
+.pt i{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--lijn);display:inline-block}
 .groepnaam{position:absolute;font:700 18px "IBM Plex Mono";text-transform:uppercase;opacity:0;transition:opacity .4s .3s}
 .groepnaam.aan{opacity:1}
 .vector{position:absolute;left:1060px;top:250px;width:440px;font:500 22px "IBM Plex Mono";line-height:1.6}
@@ -126,17 +126,17 @@ h2{font-size:72px;margin-bottom:34px}
 /* agent */
 #lus{position:absolute;left:100px;top:220px;width:620px;height:620px}
 .agentstappen{position:absolute;left:790px;top:240px;width:700px;display:grid;gap:18px}
-.astap{border:3px solid var(--inkt);background:#fff;padding:16px 22px;font-size:26px;line-height:1.4;display:flex;gap:18px}
-.astap .label{min-width:100px;padding:5px 8px;height:fit-content;border:2px solid var(--inkt)}
+.astap{border:1.5px solid var(--lijn);background:var(--paneel);padding:16px 22px;font-size:26px;line-height:1.4;display:flex;gap:18px}
+.astap .label{min-width:100px;padding:5px 8px;height:fit-content;border:1px solid var(--lijn)}
 
 /* smartschool-agent */
-.venster{position:absolute;left:120px;top:250px;width:640px;height:470px;border:3px solid var(--inkt);background:#fff;box-shadow:10px 10px 0 var(--inkt);overflow:hidden}
-.venster .bar{height:44px;border-bottom:3px solid var(--inkt);background:var(--papier);display:flex;align-items:center;gap:8px;padding:0 14px;font:500 16px "IBM Plex Mono"}
-.venster .bar i{width:14px;height:14px;border-radius:50%;border:2px solid var(--inkt);display:inline-block}
-.venster .url{margin-left:12px;border:2px solid var(--inkt);padding:2px 10px;flex:1;background:#fff}
+.venster{position:absolute;left:120px;top:250px;width:640px;height:470px;border:1.5px solid var(--lijn);background:var(--paneel);box-shadow:none;overflow:hidden}
+.venster .bar{height:44px;border-bottom:1.5px solid var(--lijn);background:var(--papier);display:flex;align-items:center;gap:8px;padding:0 14px;font:500 16px "IBM Plex Mono"}
+.venster .bar i{width:14px;height:14px;border-radius:50%;border:1px solid var(--lijn);display:inline-block}
+.venster .url{margin-left:12px;border:1px solid var(--lijn);padding:2px 10px;flex:1;background:var(--paneel)}
 .venster .inhoud{padding:24px 28px;display:grid;gap:14px}
-.venster .rij{display:flex;justify-content:space-between;align-items:center;border:2px solid var(--inkt);padding:10px 14px;font:500 20px "IBM Plex Mono"}
-.venster .rij span:last-child{border:2px solid var(--inkt);padding:2px 10px;background:var(--geel);font-weight:700}
+.venster .rij{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--lijn);padding:10px 14px;font:500 20px "IBM Plex Mono"}
+.venster .rij span:last-child{border:1px solid var(--lijn);padding:2px 10px;background:var(--geel);font-weight:700}
 .venster .rij.wis span:last-child{background:var(--rood);color:#fff}
 .venster .leest{position:absolute;inset:44px 0 0 0;background:repeating-linear-gradient(0deg,transparent 0 30px,rgba(255,83,61,.08) 30px 34px);animation:scan 3s linear infinite;pointer-events:none}
 @keyframes scan{from{background-position:0 0}to{background-position:0 136px}}
@@ -145,54 +145,54 @@ h2{font-size:72px;margin-bottom:34px}
 .klik{animation:klik .3s}
 @keyframes klik{50%{transform:scale(.94);background:var(--roze)}}
 .regels{position:absolute;left:840px;top:250px;width:660px;display:grid;gap:18px}
-.regel{border:3px solid var(--inkt);background:#fff;padding:18px 22px;font-size:27px;line-height:1.35;display:flex;gap:16px;align-items:flex-start}
-.regel .x{flex:none;width:40px;height:40px;border-radius:50%;border:3px solid var(--inkt);background:var(--rood);color:#fff;display:flex;align-items:center;justify-content:center;font:800 24px "Bricolage Grotesque"}
+.regel{border:1.5px solid var(--lijn);background:var(--paneel);padding:18px 22px;font-size:27px;line-height:1.35;display:flex;gap:16px;align-items:flex-start}
+.regel .x{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--lijn);background:var(--rood);color:#fff;display:flex;align-items:center;justify-content:center;font:800 24px "Bricolage Grotesque"}
 .regel .v{background:var(--groen)}
 .mag{display:grid;grid-template-columns:1fr 1fr;gap:40px}
-.mag h3{font:800 28px "Bricolage Grotesque";margin:0 0 12px;display:inline-block;padding:4px 14px;border:3px solid var(--inkt)}
+.mag h3{font:800 28px "Bricolage Grotesque";margin:0 0 12px;display:inline-block;padding:4px 14px;border:1.5px solid var(--lijn)}
 .mag .lijst{display:grid;gap:10px}
 .mag .regel{font-size:21px;padding:10px 16px;align-items:center}
 .mag .regel .x{width:32px;height:32px;font-size:19px}
 .citaat{font:600 44px/1.3 "Source Serif 4";max-width:1300px}
 .niveaus{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:10px}
-.niv{border:3px solid var(--inkt);padding:26px;box-shadow:8px 8px 0 var(--inkt);min-height:300px}
+.niv{border:1.5px solid var(--lijn);padding:26px;box-shadow:none;min-height:300px}
 .niv b{font:800 90px "Bricolage Grotesque";line-height:1;display:block}
 .niv h4{font:800 30px "Bricolage Grotesque";margin:14px 0 10px;line-height:1.05}
 .niv p{font-size:24px;line-height:1.4;margin:0}
 .ws{display:flex;gap:50px;margin-top:20px}
-.wsk{width:300px;height:300px;border-radius:50%;border:4px solid var(--inkt);box-shadow:10px 10px 0 var(--inkt);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.wsk{width:300px;height:300px;border-radius:50%;border:2px solid var(--lijn);box-shadow:none;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .wsk span{font:800 120px "Bricolage Grotesque";line-height:1}
 .wsk p{font:800 27px/1.05 "Bricolage Grotesque";margin:8px 0 0;text-align:center}
 /* lessen */
 .punten{list-style:none;padding:0;margin:0;display:grid;gap:30px;max-width:1300px}
 .punten li{font-size:36px;line-height:1.38;display:flex;gap:28px;align-items:flex-start}
-.punten .nr{flex:none;width:64px;height:64px;border-radius:50%;border:4px solid var(--inkt);display:flex;align-items:center;justify-content:center;font:800 34px "Bricolage Grotesque"}
+.punten .nr{flex:none;width:64px;height:64px;border-radius:50%;border:2px solid var(--lijn);display:flex;align-items:center;justify-content:center;font:800 34px "Bricolage Grotesque"}
 /* afwezigheden */
 .afwwrap{display:grid;grid-template-columns:470px 1fr;gap:70px;align-items:start}
-.stat{border:3px solid var(--inkt);background:#fff;padding:22px 28px;box-shadow:10px 10px 0 var(--inkt);margin-bottom:34px}
-.stat .label{display:inline-block;border:2px solid var(--inkt);padding:4px 10px}
+.stat{border:1.5px solid var(--lijn);background:var(--paneel);padding:22px 28px;box-shadow:none;margin-bottom:34px}
+.stat .label{display:inline-block;border:1px solid var(--lijn);padding:4px 10px}
 .stat b{display:block;font:800 104px "Bricolage Grotesque";line-height:1;margin:14px 0 6px}
 .stat p{font:500 22px "IBM Plex Mono";margin:0}
-.grafiek{position:relative;height:430px;border-bottom:4px solid var(--inkt);display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding:0 20px;align-items:end}
+.grafiek{position:relative;height:430px;border-bottom:2px solid var(--lijn);display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding:0 20px;align-items:end}
 .maand{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:end;height:100%;position:relative}
 .maand .naam{position:absolute;bottom:-46px;left:0;right:0;text-align:center;font:700 20px "IBM Plex Mono";text-transform:uppercase}
-.staaf{border:3px solid var(--inkt);border-bottom:0;position:relative;height:0;transition:height .8s cubic-bezier(.2,.9,.3,1)}
+.staaf{border:1.5px solid var(--lijn);border-bottom:0;position:relative;height:0;transition:height .8s cubic-bezier(.2,.9,.3,1)}
 .staaf span{position:absolute;top:-30px;left:50%;transform:translateX(-50%);font:700 17px "IBM Plex Mono";white-space:nowrap;opacity:0;transition:opacity .4s .5s}
 .staaf.op span{opacity:1}
 .staaf.vj{background:repeating-linear-gradient(45deg,var(--papier),var(--papier) 6px,#cfc6b6 6px,#cfc6b6 12px)}
 .staaf.l{background:var(--rood)}
 .staaf.b{background:var(--blauw)}
 .grafleg{display:flex;gap:30px;margin-top:62px;font:500 19px "IBM Plex Mono";flex-wrap:wrap}
-.grafleg i{display:inline-block;width:22px;height:22px;border:3px solid var(--inkt);vertical-align:-5px;margin-right:8px}
+.grafleg i{display:inline-block;width:22px;height:22px;border:1.5px solid var(--lijn);vertical-align:-5px;margin-right:8px}
 .klastab{width:100%;border-collapse:collapse;font:500 22px "IBM Plex Mono"}
-.klastab th{font:700 16px "IBM Plex Mono";text-transform:uppercase;letter-spacing:.05em;text-align:left;padding:0 8px 10px;border-bottom:3px solid var(--inkt)}
+.klastab th{font:700 16px "IBM Plex Mono";text-transform:uppercase;letter-spacing:.05em;text-align:left;padding:0 8px 10px;border-bottom:1.5px solid var(--lijn)}
 .klastab td{padding:11px 8px;border-bottom:2px solid rgba(27,27,27,.2);vertical-align:top}
 .klastab td:first-child{font:800 26px "Bricolage Grotesque"}
 .klastab .hoog{background:var(--geel);padding:0 6px}
 .klastab small{display:block;font:400 18px "Source Serif 4";color:var(--grijs);margin-top:2px}
 .graadwrap{display:grid;grid-template-columns:860px 1fr;gap:50px;align-items:start}
 .graadtab td{padding:7px 8px}
-.graadtab tr.graad td{font:800 24px "Bricolage Grotesque";border-top:3px solid var(--inkt);border-bottom:0;padding-top:12px}
+.graadtab tr.graad td{font:800 24px "Bricolage Grotesque";border-top:1.5px solid var(--lijn);border-bottom:0;padding-top:12px}
 .graadtab tr.graad td b{font-weight:800}
 .graadtab tr.sub td{font:500 21px "IBM Plex Mono";border-bottom:0}
 .graadtab tr.sub td:first-child{font:500 21px "IBM Plex Mono";padding-left:34px;color:var(--grijs)}
@@ -200,18 +200,18 @@ h2{font-size:72px;margin-bottom:34px}
 .regels2 .regel{font-size:25px}
 
 /* ===== taal: kleitabletten ===== */
-.klei{filter:drop-shadow(10px 10px 0 var(--inkt))}
+.klei{filter:drop-shadow(0 18px 30px rgba(0,0,0,.55))}
 .wig{opacity:0;transform:scale(1.8);transform-box:fill-box;transform-origin:center;transition:opacity .25s,transform .35s cubic-bezier(.2,1.5,.4,1)}
 .wig.aan{opacity:1;transform:none}
 .raadwrap{display:grid;grid-template-columns:1fr 620px;gap:60px;align-items:center;margin-top:10px}
-.gok{font:800 46px "Bricolage Grotesque";border:3px solid var(--inkt);background:#fff;padding:18px 28px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;box-shadow:8px 8px 0 var(--inkt)}
+.gok{font:800 46px "Bricolage Grotesque";border:1.5px solid var(--lijn);background:var(--paneel);padding:18px 28px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;box-shadow:none}
 .gok.fout{color:var(--grijs);text-decoration:line-through;text-decoration-thickness:4px;background:var(--papier)}
 .gok.juist{background:var(--geel)}
 .gok small{font:500 20px "IBM Plex Mono";text-decoration:none}
 /* wafel tabletten */
 .tabwrap{display:grid;grid-template-columns:660px 1fr;gap:70px;align-items:start}
 #tabwafel{display:grid;grid-template-columns:repeat(10,50px);gap:12px 14px}
-.tab{width:50px;height:40px;border:3px solid var(--inkt);border-radius:9px 9px 12px 12px;background:var(--papier);transition:background .4s,transform .4s}
+.tab{width:50px;height:40px;border:1.5px solid var(--lijn);border-radius:9px 9px 12px 12px;background:var(--papier);transition:background .4s,transform .4s}
 .tab.boek{background:#d9a066}
 .tab.lijst{background:var(--blauw)}
 .tablegende{display:grid;gap:30px;font-size:29px;line-height:1.35}
@@ -227,9 +227,9 @@ h2{font-size:72px;margin-bottom:34px}
 .tpunt p{font-size:22px;line-height:1.3;margin:0}
 .tpunt.boven{bottom:470px}
 .tpunt.onder{top:500px}
-.tstip{position:absolute;top:470px;width:30px;height:30px;margin-left:-15px;border-radius:50%;border:4px solid var(--inkt);background:var(--papier);opacity:0;transition:opacity .4s,background .4s}
+.tstip{position:absolute;top:470px;width:30px;height:30px;margin-left:-15px;border-radius:50%;border:2px solid var(--lijn);background:var(--papier);opacity:0;transition:opacity .4s,background .4s}
 .tstip.aan{opacity:1;background:var(--geel)}
-#tgat{position:absolute;top:474px;height:22px;background:repeating-linear-gradient(45deg,#d9a066,#d9a066 8px,var(--papier) 8px,var(--papier) 14px);border:3px solid var(--inkt);width:0;transition:width 1.2s cubic-bezier(.2,.9,.3,1)}
+#tgat{position:absolute;top:474px;height:22px;background:repeating-linear-gradient(45deg,#d9a066,#d9a066 8px,var(--papier) 8px,var(--papier) 14px);border:1.5px solid var(--lijn);width:0;transition:width 1.2s cubic-bezier(.2,.9,.3,1)}
 #tgatlabel{position:absolute;top:530px;font:700 22px "IBM Plex Mono";opacity:0;transition:opacity .5s .8s;text-align:center;width:330px;transform:translateX(-50%)}
 #tgatlabel.aan{opacity:1}
 /* ea-nasir */
@@ -239,19 +239,19 @@ h2{font-size:72px;margin-bottom:34px}
 .zak{background:var(--geel);padding:0 6px}
 .eafeit{border-left:8px solid var(--rood);padding:6px 0 6px 22px;font-size:27px;line-height:1.4;margin:0;max-width:760px;order:-1}
 /* zaakvak-woorden */
-.woordtab{display:grid;grid-template-columns:260px 1fr 1fr;border-top:4px solid var(--inkt);margin-top:6px}
-.woordtab > div{padding:9px 18px;border-bottom:2px solid var(--inkt);font-size:26px;line-height:1.25;display:flex;flex-direction:column;justify-content:center}
+.woordtab{display:grid;grid-template-columns:260px 1fr 1fr;border-top:2px solid var(--lijn);margin-top:6px}
+.woordtab > div{padding:9px 18px;border-bottom:1px solid var(--lijn);font-size:26px;line-height:1.25;display:flex;flex-direction:column;justify-content:center}
 .woordtab .kop{font:700 18px "IBM Plex Mono";text-transform:uppercase;letter-spacing:.06em;color:var(--grijs);padding:12px 18px}
 .woordtab .wd{font:800 32px "Bricolage Grotesque"}
 .woordtab .wd small{font:700 14px "IBM Plex Mono";text-transform:uppercase;letter-spacing:.06em;color:var(--blauw);margin-top:2px}
 .woordtab .thuis{color:var(--grijs)}
-.woordtab .les{background:#fff}
+.woordtab .les{background:var(--paneel)}
 .vier{display:flex;gap:14px;margin-top:22px;align-items:center;flex-wrap:wrap}
-.vier span{font:700 21px "IBM Plex Mono";border:3px solid var(--inkt);padding:8px 14px;background:var(--geel)}
+.vier span{font:700 21px "IBM Plex Mono";border:1.5px solid var(--lijn);padding:8px 14px;background:var(--geel)}
 .vier i{font:700 24px "IBM Plex Mono";font-style:normal}
 /* talenbeleid */
 .lijnen{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
-.lijn{border:3px solid var(--inkt);background:#fff;padding:28px 30px;box-shadow:10px 10px 0 var(--inkt);min-height:395px}
+.lijn{border:1.5px solid var(--lijn);background:var(--paneel);padding:28px 30px;box-shadow:none;min-height:395px}
 .lijn .nr{font:800 64px "Bricolage Grotesque";line-height:1}
 .lijn h3{font:800 32px "Bricolage Grotesque";margin:8px 0 16px;line-height:1.05}
 .lijn ul{margin:0;padding-left:22px;font-size:23px;line-height:1.4}
@@ -260,7 +260,7 @@ h2{font-size:72px;margin-bottom:34px}
 .lijn:nth-child(2) .nr{color:var(--rood)}
 .lijn:nth-child(3) .nr{color:var(--groen)}
 .agenda{display:flex;gap:12px;margin-top:40px;flex-wrap:nowrap}
-.agenda div{font:500 18px "IBM Plex Mono";border:3px solid var(--inkt);padding:8px 12px;background:var(--papier);white-space:nowrap}
+.agenda div{font:500 18px "IBM Plex Mono";border:1.5px solid var(--lijn);padding:8px 12px;background:var(--papier);white-space:nowrap}
 .agenda b{font-weight:700}
 
 /* ruzie nanni / ea-nasir */
@@ -287,13 +287,13 @@ h2{font-size:72px;margin-bottom:34px}
 /* hospiteerdagen */
 .hospwrap{display:grid;grid-template-columns:470px 1fr;gap:44px;align-items:center;margin-top:0}
 .hospstats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
-.hospstats div{border:3px solid var(--inkt);background:#fff;padding:10px 16px;box-shadow:7px 7px 0 var(--inkt)}
+.hospstats div{border:1.5px solid var(--lijn);background:var(--paneel);padding:10px 16px;box-shadow:none}
 .hospstats b{display:block;font:800 46px "Bricolage Grotesque";line-height:1}
 .hospstats span{font:500 15px "IBM Plex Mono";display:block;margin-top:4px}
 .hosptekst p{font-size:26px;line-height:1.35;margin:0 0 14px}
 .hospdank{border-left:8px solid var(--rood);padding-left:22px}
 .hospnamen{display:flex;flex-wrap:wrap;gap:8px 10px;margin:-6px 0 18px}
-.hospnamen span{font:600 19px "IBM Plex Mono";background:#fff;border:2.5px solid var(--inkt);padding:3px 10px;box-shadow:4px 4px 0 var(--inkt);opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.hospnamen span{font:600 19px "IBM Plex Mono";background:var(--paneel);border:1px solid var(--lijn);padding:3px 10px;box-shadow:none;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
 .verschijn.aan .hospnamen span{opacity:1;transform:none}
 .verschijn.aan .hospnamen span:nth-child(1){transition-delay:0.12s}
 .verschijn.aan .hospnamen span:nth-child(2){transition-delay:0.24s}
@@ -325,37 +325,37 @@ h2{font-size:72px;margin-bottom:34px}
 .naamcursor{display:inline-block;width:8px;height:92px;background:var(--rood);margin-left:6px;vertical-align:-6px;animation:knip 1s steps(1) infinite;opacity:0}
 .naamnieuw.typt .naamcursor{opacity:1}
 .naaminfo{display:grid;grid-template-columns:460px 1fr;gap:50px;align-items:center;margin-top:44px}
-.naamdatum{border:3px solid var(--inkt);background:#fff;padding:20px 26px;box-shadow:10px 10px 0 var(--inkt)}
+.naamdatum{border:1.5px solid var(--lijn);background:var(--paneel);padding:20px 26px;box-shadow:none}
 .naamdatum b{display:block;font:800 46px "Bricolage Grotesque";margin-top:8px}
 .naamoproep{font-size:30px;line-height:1.45;margin:0}
 
 /* OLB-dag */
-.olbwaarom{border:4px solid var(--inkt);background:#fff;padding:22px 30px 26px;box-shadow:10px 10px 0 var(--inkt)}
+.olbwaarom{border:2px solid var(--lijn);background:var(--paneel);padding:22px 30px 26px;box-shadow:none}
 .olbwaarom h3{font:800 34px "Bricolage Grotesque";margin:0 0 14px}
 .olbredenen{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .olbredenen div{font-size:22px;line-height:1.3;border-top:6px solid var(--rood);padding-top:10px}
 .olbredenen b{display:block;font:800 30px "Bricolage Grotesque";margin-bottom:4px}
 .olbonder{display:grid;grid-template-columns:1fr 440px;gap:40px;margin-top:50px;align-items:end}
-.olbbalk{display:flex;height:76px;border:4px solid var(--inkt)}
-.olbbalk > div{border-right:3px solid var(--inkt);display:flex;align-items:center;justify-content:center;overflow:hidden;transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.2,1.4,.4,1)}
+.olbbalk{display:flex;height:76px;border:2px solid var(--lijn)}
+.olbbalk > div{border-right:1.5px solid var(--lijn);display:flex;align-items:center;justify-content:center;overflow:hidden;transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.2,1.4,.4,1)}
 .olbbalk > div:last-child{border-right:0}
 .olbbalk.aan > div{transform:none}
 .olbbalk span{font:700 19px "IBM Plex Mono";white-space:nowrap}
 .olbtijden{display:flex;justify-content:space-between;font:700 18px "IBM Plex Mono";margin-top:8px}
-.olbnotitie{border:4px solid var(--inkt);background:var(--geel);padding:20px 26px;box-shadow:10px 10px 0 var(--inkt)}
+.olbnotitie{border:2px solid var(--lijn);background:var(--geel);padding:20px 26px;box-shadow:none}
 .olbnotitie h3{font:800 32px "Bricolage Grotesque";margin:0 0 8px;line-height:1.05}
 .olbnotitie p{font:700 20px "IBM Plex Mono";margin:0}
 .olbnoot{font-size:25px;line-height:1.4;margin:40px 0 0;border-left:8px solid var(--groen);padding-left:20px}
 
 /* ea-nasir: foto met bewerking */
-.eafoto{position:relative;width:470px;height:620px;border:4px solid var(--inkt);box-shadow:12px 12px 0 var(--inkt);background:#5b5b5b;overflow:hidden;margin-top:-6px}
+.eafoto{position:relative;width:470px;height:620px;border:2px solid var(--lijn);box-shadow:none;background:#5b5b5b;overflow:hidden;margin-top:-6px}
 .eafoto img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
 .eastempel{position:absolute;top:60px;right:24px;font:800 40px "Bricolage Grotesque";color:var(--rood);border:6px solid var(--rood);padding:2px 16px;transform:rotate(12deg) scale(2.2);opacity:0;background:rgba(255,255,255,.75);transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s}
 #s-eanasir.gestempeld .eastempel{transform:rotate(12deg) scale(1);opacity:1}
 .eabron{position:absolute;left:0;right:0;bottom:0;font:500 13px "IBM Plex Mono";color:#fff;background:rgba(0,0,0,.55);padding:5px 10px}
-.eareview{position:relative;z-index:2;border:3px solid var(--inkt);background:#fff;padding:26px 30px;box-shadow:10px 10px 0 var(--inkt);max-width:800px;margin:70px 0 0 -150px}
+.eareview{position:relative;z-index:2;border:1.5px solid var(--lijn);background:var(--paneel);padding:26px 30px;box-shadow:none;max-width:800px;margin:70px 0 0 -150px}
 .eakop{display:flex;gap:16px;align-items:center}
-.eaav{width:58px;height:58px;border-radius:50%;background:var(--blauw);color:#fff;font:800 30px "Bricolage Grotesque";display:flex;align-items:center;justify-content:center;border:3px solid var(--inkt)}
+.eaav{width:58px;height:58px;border-radius:50%;background:var(--blauw);color:#fff;font:800 30px "Bricolage Grotesque";display:flex;align-items:center;justify-content:center;border:1.5px solid var(--lijn)}
 .eakop b{display:block;font:800 30px "Bricolage Grotesque"}
 .eakop small{font:500 18px "IBM Plex Mono";color:var(--grijs)}
 .easterren{font-size:54px;letter-spacing:6px;color:#d8d0c2;margin:14px 0 6px}
@@ -366,13 +366,13 @@ h2{font-size:72px;margin-bottom:34px}
 #s-zaakvak .zv{opacity:0;transform:translateX(-14px);transition:opacity .4s,transform .4s}
 #s-zaakvak .zv.aan{opacity:1;transform:none}
 #s-zaakvak .les.aan{animation:lesflits 1s ease-out}
-@keyframes lesflits{0%{background:var(--geel)}100%{background:#fff}}
+@keyframes lesflits{0%{background:var(--geel)}100%{background:var(--paneel)}}
 
 /* deckard */
 .detrij{display:grid;grid-template-columns:1fr 330px;gap:44px;margin-top:28px;align-items:start}
 #s-niveaus .niv{min-height:236px;padding:20px 24px}
 #s-niveaus .niv b{font-size:64px}
-.deckard{margin:0;border:3px solid var(--inkt);box-shadow:8px 8px 0 var(--inkt);background:var(--inkt)}
+.deckard{margin:0;border:1.5px solid var(--lijn);box-shadow:none;background:var(--inkt)}
 .deckard img{width:100%;display:block}
 .deckard figcaption{font:500 14px "IBM Plex Mono";color:var(--papier);padding:6px 10px;line-height:1.35}
 
@@ -380,12 +380,135 @@ h2{font-size:72px;margin-bottom:34px}
 .sporen{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:4px}
 .spoor h3{font:800 34px "Bricolage Grotesque";margin:0 0 14px;display:flex;align-items:center;gap:12px}
 .spoor h3 span{display:inline-flex;width:46px;height:46px;border-radius:50%;background:var(--inkt);color:var(--papier);align-items:center;justify-content:center;font-size:26px}
-.vg{border:3px solid var(--inkt);background:#fff;padding:12px 16px;margin-bottom:14px;box-shadow:6px 6px 0 var(--inkt);font-size:21px;line-height:1.3}
+.vg{border:1.5px solid var(--lijn);background:var(--paneel);padding:12px 16px;margin-bottom:14px;box-shadow:none;font-size:21px;line-height:1.3}
 .vg b{display:block;font:700 17px "IBM Plex Mono";text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
 .spoor:nth-child(1) .vg{background:#cfe0ff}
 .spoor:nth-child(2) .vg{background:var(--geel)}
 .spoor:nth-child(3) .vg{background:var(--roze)}
 .vgdank{font-size:27px;line-height:1.4;margin:18px 0 0;border-left:8px solid var(--groen);padding-left:20px;max-width:1360px}
+
+
+/* ===== thema: sober donker, met een vleugje Blade Runner ===== */
+h1,h2{color:var(--wit)}
+.kicker{display:inline-flex;align-items:center;gap:14px;background:none;color:var(--cyaan);padding:0;font-size:18px;letter-spacing:.16em}
+.kicker::before{content:"";flex:none;width:30px;height:2px;background:currentColor;opacity:.85}
+.mark{background:none;color:var(--amber)}
+.markr{background:none;color:var(--roos)}
+h1 .mark,h2 .mark{text-shadow:0 0 22px rgba(255,190,92,.16)}
+.noot{color:var(--zacht)}
+#voet{color:var(--grijs)}
+#balk{height:4px;background:linear-gradient(90deg,var(--cyaan),var(--roos))}
+.eafeit,.hospdank,.olbnoot,.vgdank{border-left-width:4px}
+.tw{background:rgba(255,255,255,.035);color:var(--grijs)}
+/* resultaten */
+.bol{border:2px solid var(--lijn2);background:transparent}
+.bol.akkoord{background:var(--g-roos);border-color:var(--g-roos)}
+.bol.niet{background:var(--g-cyaan);border-color:var(--g-cyaan)}
+.bol.art7{box-shadow:0 0 0 4px var(--g-amber)}
+/* cirkels */
+.c1{background:rgba(255,255,255,.03)}
+.c2{background:var(--t-cyaan);border-color:rgba(94,220,236,.6)}
+.c3{background:var(--t-lila);border-color:rgba(199,166,255,.65)}
+.c4{background:var(--amber);border-color:var(--amber);color:var(--donker)}
+.anno{color:var(--zacht)}
+/* panelen met een accent (--a = lijn en kop, --ta = zachte vulling) */
+.paneel{border-color:var(--a,var(--lijn));background:var(--ta,var(--paneel))}
+.paneel h3{color:var(--a,var(--wit))}
+.niv{border-color:var(--a,var(--lijn));background:var(--ta,var(--paneel))}
+.niv b{color:var(--a,var(--wit))}
+.wsk{border-color:var(--a,var(--lijn2));background:var(--ta,var(--paneel))}
+.wsk span{color:var(--a,var(--wit))}
+.blok{border-color:var(--lijn2)}
+.blok.uit{background:var(--t-amber);border-color:var(--amber);color:var(--amber)}
+.pijl{color:var(--grijs)}
+/* temperatuur */
+.tbalk .vul{background:var(--g-cyaan);border:0;border-radius:0 4px 4px 0}
+.tbalk.hit .woord{background:none;color:var(--amber)}
+.tbalk.hit .vul{background:var(--g-roos)}
+.knop{background:var(--amber);color:var(--donker);border:0}
+.knop:active{transform:translate(1px,2px)}
+#tzin b{background:none;color:var(--amber);padding:0}
+/* woorden als getallen */
+#kaart{background-color:var(--paneel);background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px)}
+.pt i{border:0}
+.groepnaam{color:var(--grijs)}
+/* agent en Smartschool */
+.astap .label{border:0;color:var(--donker)}
+.venster{background:#0f131c;overflow:visible}
+.venster .bar{background:rgba(255,255,255,.06)}
+.venster .url{background:rgba(0,0,0,.3)}
+.venster .rij span:last-child{border:0;background:var(--amber);color:var(--donker)}
+.venster .rij.wis span:last-child{background:var(--roos);color:var(--donker)}
+.venster .leest{background:repeating-linear-gradient(0deg,transparent 0 30px,rgba(94,220,236,.07) 30px 34px)}
+#agentcursor path{fill:var(--roos);stroke:#0b0e15}
+#agentcursor .tag{background:var(--roos);color:var(--donker)}
+@keyframes klik{50%{transform:scale(.97);background:rgba(199,166,255,.22)}}
+.regel .x{border:0;background:var(--roos);color:var(--donker)}
+.regel .v{background:var(--mint)}
+.mag h3{border:0}
+.punten .nr{border-color:var(--cyaan);color:var(--cyaan)}
+/* afwezigheden */
+.stat .label{border:0;color:var(--donker)}
+.grafiek{border-bottom-color:var(--lijn2)}
+.staaf{border:0;border-radius:4px 4px 0 0}
+.staaf.vj{background:repeating-linear-gradient(45deg,rgba(255,255,255,.10) 0 6px,rgba(255,255,255,.24) 6px 12px)}
+.staaf.l{background:var(--g-roos)}
+.staaf.b{background:var(--g-cyaan)}
+.grafleg i{border:0;border-radius:3px}
+.klastab th{border-bottom-color:var(--lijn2)}
+.klastab td{border-bottom:1px solid var(--lijn)}
+.klastab .hoog{background:var(--t-amber);color:var(--amber)}
+.graadtab tr.graad td{border-top-color:var(--lijn2)}
+/* kleitabletten en tijdlijn */
+.gok.fout{background:transparent;color:var(--grijs)}
+.gok.juist{background:var(--t-amber);border-color:var(--amber);color:var(--amber)}
+.tab{border-color:var(--lijn2);background:transparent}
+.tab.boek{background:var(--g-klei);border-color:var(--g-klei)}
+.tab.lijst{background:var(--g-cyaan);border-color:var(--g-cyaan)}
+.tpunt .jaar{background:none;color:var(--cyaan);border:1px solid rgba(94,220,236,.6)}
+.tstip{border-color:var(--lijn2);background:var(--papier)}
+.tstip.aan{background:var(--amber);border-color:var(--amber)}
+#tgat{background:repeating-linear-gradient(45deg,var(--g-klei) 0 8px,transparent 8px 14px)}
+#tlijn line{stroke:var(--lijn2)}
+#tlijn polygon{fill:var(--lijn2)}
+#tlijn text{fill:var(--grijs)}
+/* ea-nasir */
+.eastempel{color:var(--roos);border-color:var(--roos);background:rgba(10,12,18,.72)}
+.eareview{background:rgba(16,20,29,.96)}
+.eaav{background:var(--g-cyaan);color:var(--donker);border:0}
+.easterren{color:rgba(255,255,255,.2)}
+.easterren .vol{color:var(--amber);-webkit-text-stroke:0}
+/* zaakvak, talenbeleid, vakgroepen */
+.zak{background:none;color:var(--amber);padding:0}
+.woordtab .les{background:var(--paneel)}
+@keyframes lesflits{0%{background:rgba(255,190,92,.32)}100%{background:var(--paneel)}}
+.vier span{border-color:var(--amber);background:var(--t-amber);color:var(--amber)}
+.vier i{color:var(--grijs)}
+.agenda div{background:var(--paneel)}
+.spoor:nth-child(1){--a:var(--cyaan);--ta:var(--t-cyaan)}
+.spoor:nth-child(2){--a:var(--amber);--ta:var(--t-amber)}
+.spoor:nth-child(3){--a:var(--lila);--ta:var(--t-lila)}
+.spoor h3 span{background:none;border:2px solid var(--a);color:var(--a)}
+.sporen .spoor .vg{background:var(--ta);border-color:var(--a)}
+.vg b{color:var(--a)}
+/* hospiteerdagen: een huis bij avond, de ramen gaan aan */
+.hospnamen span{background:var(--paneel)}
+#hospsvg [stroke="#1b1b1b"]{stroke:rgba(200,214,235,.6)}
+#hospsvg rect[fill="#fff"]{fill:#161b27}
+#hospsvg path[fill="#ff533d"]{fill:var(--g-roos)}
+#hospsvg .raam{fill:#1d2738}
+#hospsvg .raam.licht{fill:var(--amber)}
+#hdeur{fill:var(--g-amber)}
+/* naam, OLB-dag, Deckard */
+#oudenaam::after{background:var(--roos)}
+#nieuwenaam{background:none;color:var(--amber)}
+.olbredenen div{border-top:3px solid var(--roos)}
+.olbbalk > div{background:var(--ta,var(--paneel));box-shadow:inset 0 3px 0 var(--a,transparent)}
+.olbtijden{color:var(--grijs)}
+.olbnotitie{background:var(--t-amber);border-color:var(--amber)}
+.olbnotitie h3{color:var(--amber)}
+.deckard{background:#090b10}
+.deckard figcaption{color:var(--grijs)}
 
 /* opening: nachtstad */
 #s-open{padding:0;background:#000}
@@ -439,7 +562,7 @@ h2{font-size:72px;margin-bottom:34px}
       <div class="verschijn"><span class="tab boek"></span><span><b>± 85</b>rekeningen: gerst, bier, schapen, rantsoenen voor arbeiders</span></div>
       <div class="verschijn"><span class="tab lijst"></span><span><b>± 15</b>woordenlijsten, om nieuwe schrijvers op te leiden</span></div>
       <div class="verschijn"><span class="tab"></span><span><b>0</b>verhalen, gedichten of brieven</span></div>
-      <p class="verschijn" style="font-size:27px;line-height:1.4;margin:6px 0 0;border-left:8px solid var(--blauw);padding-left:20px">Het oudste lesmateriaal ter wereld? <b>Woordenlijsten.</b> Onze woordenschatroutine heeft een lange traditie.</p>
+      <p class="verschijn" style="font-size:27px;line-height:1.4;margin:6px 0 0;border-left:4px solid var(--blauw);padding-left:20px">Het oudste lesmateriaal ter wereld? <b>Woordenlijsten.</b> Onze woordenschatroutine heeft een lange traditie.</p>
     </div>
   </div>
 </section>
@@ -657,9 +780,9 @@ h2{font-size:72px;margin-bottom:34px}
   <canvas id="lus" width="1240" height="1240"></canvas>
   <div class="agentstappen">
     <div class="astap verschijn"><span class="label" style="background:var(--geel)">Doel</span><div>"Zoek een datum voor de oudercontacten die voor iedereen past."</div></div>
-    <div class="astap verschijn"><span class="label" style="background:#cfe0ff">Denk</span><div>Volgende stap voorspellen: "Ik moet eerst de agenda's bekijken."</div></div>
+    <div class="astap verschijn"><span class="label" style="background:var(--blauw)">Denk</span><div>Volgende stap voorspellen: "Ik moet eerst de agenda's bekijken."</div></div>
     <div class="astap verschijn"><span class="label" style="background:var(--roze)">Doe</span><div>Gebruikt een hulpmiddel: opent de gedeelde kalender.</div></div>
-    <div class="astap verschijn"><span class="label" style="background:#bfeedb">Bekijk</span><div>"Dinsdag 20 januari past voor 31 van de 33." En opnieuw: denk…</div></div>
+    <div class="astap verschijn"><span class="label" style="background:var(--groen)">Bekijk</span><div>"Dinsdag 20 januari past voor 31 van de 33." En opnieuw: denk…</div></div>
   </div>
 </section>
 
@@ -714,7 +837,7 @@ h2{font-size:72px;margin-bottom:34px}
   <p class="verschijn" style="font-size:24px;line-height:1.4;margin:0 0 20px;max-width:1360px">Een LVS-dossier, rapport of export uploaden naar een AI-tool is <span class="markr">persoonsgegevens delen met een externe partij</span>. Dat gaat sneller dan ooit, en het is verleidelijk om tijd te winnen.</p>
   <div class="mag">
     <div>
-      <h3 class="verschijn" style="background:var(--rood);color:#fff">Dit mag absoluut niet</h3>
+      <h3 class="verschijn" style="background:var(--roos);color:var(--donker)">Dit mag absoluut niet</h3>
       <div class="lijst">
         <div class="regel verschijn"><span class="x">✕</span><div>Dossiers, rapporten, punten of exports uploaden naar consumentenversies van AI-tools, gratis of betalend.</div></div>
         <div class="regel verschijn"><span class="x">✕</span><div>Zorg-, gezondheids- of gezinsinformatie uit het LVS uploaden zonder akkoord van de directeur.</div></div>
@@ -724,7 +847,7 @@ h2{font-size:72px;margin-bottom:34px}
       </div>
     </div>
     <div>
-      <h3 class="verschijn" style="background:var(--groen);color:#fff">Dit mag wel</h3>
+      <h3 class="verschijn" style="background:var(--groen);color:var(--donker)">Dit mag wel</h3>
       <div class="lijst">
         <div class="regel verschijn"><span class="x v">✓</span><div>Lesmateriaal, opdrachten en remediëring maken met elke goedgekeurde tool.</div></div>
         <div class="regel verschijn"><span class="x v">✓</span><div>Tools gebruiken waarvoor de school een verwerkersovereenkomst heeft (Copilot), met toestemming van de directeur en beperkt tot de gegevens die echt nodig zijn.</div></div>
@@ -740,14 +863,14 @@ h2{font-size:72px;margin-bottom:34px}
   <div><span class="kicker">Welke tools mag ik gebruiken?</span></div>
   <h2>Twee soorten tools op de schoollijst</h2>
   <div class="tweeluik" style="margin-top:20px">
-    <div class="paneel verschijn" style="background:#bfeedb">
-      <span class="label" style="border:2px solid var(--inkt);padding:4px 10px;background:#fff">Categorie A</span>
+    <div class="paneel verschijn" style="--a:var(--groen);--ta:var(--t-mint)">
+      <span class="label" style="border:1.5px solid var(--a);color:var(--a);padding:4px 10px">Categorie A</span>
       <h3 style="margin-top:18px">Met verwerkersovereenkomst</h3>
       <p style="margin-top:0">Copilot (aangemeld met je schoolaccount)<br>AI-functies in Smartschool</p>
       <p><b>Persoonsgegevens:</b> enkel met <span class="mark">toestemming van de directeur</span>, en alleen wat strikt nodig is.</p>
     </div>
-    <div class="paneel verschijn" style="background:var(--roze)">
-      <span class="label" style="border:2px solid var(--inkt);padding:4px 10px;background:#fff">Categorie B</span>
+    <div class="paneel verschijn" style="--a:var(--roos);--ta:var(--t-roos)">
+      <span class="label" style="border:1.5px solid var(--a);color:var(--a);padding:4px 10px">Categorie B</span>
       <h3 style="margin-top:18px">Zonder overeenkomst</h3>
       <p style="margin-top:0">ChatGPT · Grammarly · Canva AI<br>Khanmigo · Duolingo</p>
       <p><b>Persoonsgegevens:</b> <span class="mark">nooit</span>.</p>
@@ -761,10 +884,10 @@ h2{font-size:72px;margin-bottom:34px}
   <div><span class="kicker">AI in opdrachten en evaluatie</span></div>
   <h2 style="font-size:60px">Standaard geen AI. Mag het toch? Maak het niveau <span class="mark">expliciet</span>.</h2>
   <div class="niveaus">
-    <div class="niv verschijn" style="background:#fff;outline:6px solid var(--rood);outline-offset:6px"><b>0</b><h4>Geen AI</h4><p>Volledig eigen werk. Dit geldt altijd, tenzij jij een ander niveau vermeldt.</p></div>
-    <div class="niv verschijn" style="background:#cfe0ff"><b>1</b><h4>AI om te starten</h4><p>Ideeën en uitleg; de tekst of oplossing is eigen werk.</p></div>
-    <div class="niv verschijn" style="background:var(--geel)"><b>2</b><h4>AI als hulp</h4><p>Feedback, taal of hulp bij een onderdeel, met vermelding.</p></div>
-    <div class="niv verschijn" style="background:var(--roze)"><b>3</b><h4>AI als deel van de opdracht</h4><p>De opdracht draait rond AI, volgens jouw instructies.</p></div>
+    <div class="niv verschijn" style="--a:var(--roos);outline:2px solid var(--roos);outline-offset:6px"><b>0</b><h4>Geen AI</h4><p>Volledig eigen werk. Dit geldt altijd, tenzij jij een ander niveau vermeldt.</p></div>
+    <div class="niv verschijn" style="--a:var(--cyaan);--ta:var(--t-cyaan)"><b>1</b><h4>AI om te starten</h4><p>Ideeën en uitleg; de tekst of oplossing is eigen werk.</p></div>
+    <div class="niv verschijn" style="--a:var(--amber);--ta:var(--t-amber)"><b>2</b><h4>AI als hulp</h4><p>Feedback, taal of hulp bij een onderdeel, met vermelding.</p></div>
+    <div class="niv verschijn" style="--a:var(--lila);--ta:var(--t-lila)"><b>3</b><h4>AI als deel van de opdracht</h4><p>De opdracht draait rond AI, volgens jouw instructies.</p></div>
   </div>
   <div class="detrij">
     <div>
@@ -782,9 +905,9 @@ h2{font-size:72px;margin-bottom:34px}
   <div><span class="kicker">Vanaf januari</span></div>
   <h2>Zin om er meer mee te doen?</h2>
   <div class="ws">
-    <div class="wsk verschijn" style="background:#cfe0ff"><span>1</span><p>Brede<br>basiszorg</p></div>
-    <div class="wsk verschijn" style="background:var(--geel)"><span>2</span><p>Brede<br>remediëring</p></div>
-    <div class="wsk verschijn" style="background:var(--roze)"><span>3</span><p>Sterke<br>praktijken</p></div>
+    <div class="wsk verschijn" style="--a:var(--cyaan);--ta:var(--t-cyaan)"><span>1</span><p>Brede<br>basiszorg</p></div>
+    <div class="wsk verschijn" style="--a:var(--amber);--ta:var(--t-amber)"><span>2</span><p>Brede<br>remediëring</p></div>
+    <div class="wsk verschijn" style="--a:var(--lila);--ta:var(--t-lila)"><span>3</span><p>Sterke<br>praktijken</p></div>
   </div>
   <p class="groot verschijn" style="margin-top:50px">Vanaf januari volgen <span class="mark">drie workshops</span>, op vrijwillige basis, voor wie meer aan de slag wil met AI. Data en inschrijving volgen via Smartschool.</p>
 </section>
@@ -795,15 +918,15 @@ h2{font-size:72px;margin-bottom:34px}
   <h2 style="font-size:60px">Minder L-codes, minder B-codes</h2>
   <div class="afwwrap">
     <div>
-      <div class="stat verschijn"><span class="label" style="background:var(--rood);color:#fff">L · te laat</span><b>−57%</b><p>4.295 → 1.833 halve dagen</p></div>
-      <div class="stat verschijn"><span class="label" style="background:var(--blauw);color:#fff">B · problematisch afwezig</span><b>−32%</b><p>1.964 → 1.327 halve dagen</p></div>
+      <div class="stat verschijn"><span class="label" style="background:var(--g-roos)">L · te laat</span><b>−57%</b><p>4.295 → 1.833 halve dagen</p></div>
+      <div class="stat verschijn"><span class="label" style="background:var(--g-cyaan)">B · problematisch afwezig</span><b>−32%</b><p>1.964 → 1.327 halve dagen</p></div>
     </div>
     <div>
       <div class="grafiek" id="afwgraf"></div>
       <div class="grafleg">
         <span><i class="staaf vj" style="height:22px"></i>2025-2026</span>
-        <span><i style="background:var(--rood)"></i>L 2026-2027</span>
-        <span><i style="background:var(--blauw)"></i>B 2026-2027</span>
+        <span><i style="background:var(--g-roos)"></i>L 2026-2027</span>
+        <span><i style="background:var(--g-cyaan)"></i>B 2026-2027</span>
       </div>
     </div>
   </div>
@@ -834,8 +957,8 @@ h2{font-size:72px;margin-bottom:34px}
     <div class="regels2">
       <div class="regel verschijn"><span class="x v">✓</span><div><b>L is overal ongeveer gehalveerd</b>, in elke graad en elke finaliteit.</div></div>
       <div class="regel verschijn"><span class="x v">✓</span><div><b>De 1ste graad</b> heeft de minste L- en B-codes.</div></div>
-      <div class="regel verschijn"><span class="x" style="background:var(--geel);color:var(--inkt)">!</span><div><b>3de graad DA:</b> de enige groep waar B <b>stijgt</b> (6,7 → 7,9%).</div></div>
-      <div class="regel verschijn"><span class="x" style="background:var(--geel);color:var(--inkt)">!</span><div><b>2de graad A:</b> het meeste te laat komen (9,1%).</div></div>
+      <div class="regel verschijn"><span class="x" style="background:var(--amber);color:var(--donker)">!</span><div><b>3de graad DA:</b> de enige groep waar B <b>stijgt</b> (6,7 → 7,9%).</div></div>
+      <div class="regel verschijn"><span class="x" style="background:var(--amber);color:var(--donker)">!</span><div><b>2de graad A:</b> het meeste te laat komen (9,1%).</div></div>
     </div>
   </div>
   <p class="noot" style="position:absolute;left:120px;bottom:44px;color:var(--grijs);font-size:17px;max-width:1300px">September–november. D = doorstroom · DA = dubbele finaliteit · A = arbeidsmarkt.</p>
@@ -859,10 +982,10 @@ h2{font-size:72px;margin-bottom:34px}
     <div class="verschijn">
       <div class="label" style="margin-bottom:10px">Zo verloopt de dag</div>
       <div class="olbbalk" id="olbbalk">
-        <div style="flex:30;background:#cfe0ff"><span>terugkijken</span></div>
-        <div style="flex:30;background:var(--geel)"><span>2 vakbezoeken</span></div>
-        <div style="flex:30;background:var(--roze)"><span>keuze-uur</span></div>
-        <div style="flex:40;background:#bfeedb"><span>leerlingcontact</span></div>
+        <div style="flex:30;--a:var(--cyaan);--ta:var(--t-cyaan)"><span>terugkijken</span></div>
+        <div style="flex:30;--a:var(--amber);--ta:var(--t-amber)"><span>2 vakbezoeken</span></div>
+        <div style="flex:30;--a:var(--lila);--ta:var(--t-lila)"><span>keuze-uur</span></div>
+        <div style="flex:40;--a:var(--mint);--ta:var(--t-mint)"><span>leerlingcontact</span></div>
       </div>
       <div class="olbtijden"><span>9.00 · in de eigen klas</span><span>11.00 – 14.30 · met de titularis</span></div>
     </div>
@@ -1128,9 +1251,9 @@ document.getElementById('tkies').onclick = ()=>{ let r = Math.random(), i = 0; w
 
 /* ===== woorden als getallen ===== */
 const GROEPEN = [
-  {naam:'dieren',kleur:'#2f6bff',x:120,y:70,w:[['kat',150,170],['hond',250,140],['konijn',180,260],['hamster',300,230]]},
-  {naam:'schoolvakken',kleur:'#ffc52e',x:560,y:50,w:[['wiskunde',610,120],['Frans',740,190],['geschiedenis',620,240],['LO',770,110]]},
-  {naam:'feestdagen',kleur:'#ff9ec4',x:420,y:370,w:[['Kerstmis',570,430],['Nieuwjaar',720,480],['sneeuw',610,520],['Sinterklaas',450,480]]}];
+  {naam:'dieren',kleur:'#21A9BE',x:120,y:70,w:[['kat',150,170],['hond',250,140],['konijn',180,260],['hamster',300,230]]},
+  {naam:'schoolvakken',kleur:'#D4861F',x:560,y:50,w:[['wiskunde',610,120],['Frans',740,190],['geschiedenis',620,240],['LO',770,110]]},
+  {naam:'feestdagen',kleur:'#EE4B8B',x:420,y:370,w:[['Kerstmis',570,430],['Nieuwjaar',720,480],['sneeuw',610,520],['Sinterklaas',450,480]]}];
 const kaartEl = document.getElementById('kaart');
 GROEPEN.forEach((g,gi)=>{ const n = document.createElement('div'); n.className='groepnaam'; n.dataset.groep=gi; n.style.left=g.x+'px'; n.style.top=g.y+'px'; n.textContent=g.naam; kaartEl.append(n);
   g.w.forEach(([w,x,y])=>{ const p = document.createElement('div'); p.className='pt'; p.dataset.groep=gi; p.style.left=x+'px'; p.style.top=y+'px';
@@ -1144,18 +1267,17 @@ handlers['s-getallen'] = {
 /* ===== agent-lus ===== */
 (function(){
   const c = document.getElementById('lus'), x = c.getContext('2d'), M = 620, R = 400;
-  const knopen = [['Doel','#ffc52e'],['Denk','#cfe0ff'],['Doe','#ff9ec4'],['Bekijk','#bfeedb']];
+  const knopen = [['Doel','#FFBE5C'],['Denk','#5EDCEC'],['Doe','#C7A6FF'],['Bekijk','#6FE3AE']];
   let hoek = -Math.PI/2;
   (function t(){ x.clearRect(0,0,1240,1240);
-    x.strokeStyle = '#1b1b1b'; x.lineWidth = 6; x.setLineDash([4,22]); x.lineCap='round'; x.beginPath(); x.arc(M,M,R,0,7); x.stroke(); x.setLineDash([]);
+    x.strokeStyle = 'rgba(200,214,235,.5)'; x.lineWidth = 6; x.setLineDash([4,22]); x.lineCap='round'; x.beginPath(); x.arc(M,M,R,0,7); x.stroke(); x.setLineDash([]);
     knopen.forEach(([n,k],i)=>{ const a = -Math.PI/2 + i*Math.PI/2, px = M+R*Math.cos(a), py = M+R*Math.sin(a);
       const d = Math.abs(((hoek-a)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI), gl = Math.max(0,1-d/.5);
-      x.fillStyle = '#1b1b1b'; x.beginPath(); x.arc(px+12,py+12,112,0,7); x.fill();
-      x.fillStyle = k; x.strokeStyle = '#1b1b1b'; x.lineWidth = 7; x.beginPath(); x.arc(px-6*gl,py-6*gl,112,0,7); x.fill(); x.stroke();
-      x.fillStyle = '#1b1b1b'; x.font = '800 46px "Bricolage Grotesque"'; x.textAlign='center'; x.textBaseline='middle'; x.fillText(n,px-6*gl,py-6*gl); });
+      x.fillStyle = k; x.beginPath(); x.arc(px-6*gl,py-6*gl,112,0,7); x.fill();
+      x.fillStyle = '#0B0E15'; x.font = '800 46px "Bricolage Grotesque"'; x.textAlign='center'; x.textBaseline='middle'; x.fillText(n,px-6*gl,py-6*gl); });
     const ox = M+R*Math.cos(hoek), oy = M+R*Math.sin(hoek);
-    x.fillStyle = '#ff533d'; x.strokeStyle='#1b1b1b'; x.lineWidth=6; x.beginPath(); x.arc(ox,oy,26,0,7); x.fill(); x.stroke();
-    x.fillStyle = '#1b1b1b'; x.font = '500 30px "IBM Plex Mono"'; x.fillText('herhaal tot', M, M-22); x.fillText('het doel bereikt is', M, M+22);
+    x.fillStyle = '#FF6FA8'; x.strokeStyle='#0B0E15'; x.lineWidth=6; x.beginPath(); x.arc(ox,oy,26,0,7); x.fill(); x.stroke();
+    x.fillStyle = '#D5DAE3'; x.font = '500 36px "IBM Plex Mono"'; x.fillText('herhaal tot', M, M-22); x.fillText('het doel bereikt is', M, M+22);
     hoek += .012; requestAnimationFrame(t); })();
 })();
 
@@ -1254,7 +1376,7 @@ handlers['s-tijdlijn'] = {
 
 /* ===== hospiteerdagen: bezoekers lopen binnen ===== */
 (function(){
-  const g = document.getElementById('bezoekers'), kleuren = ['#2f6bff','#ff9ec4','#22a874','#ffc52e','#ff533d','#cfe0ff','#2f6bff','#ff9ec4'];
+  const g = document.getElementById('bezoekers'), kleuren = ['#21A9BE','#C7A6FF','#6FE3AE','#FFBE5C','#EE4B8B','#5EDCEC','#21A9BE','#C7A6FF'];
   kleuren.forEach((k,i)=>{ const b = document.createElementNS('http://www.w3.org/2000/svg','g'); b.setAttribute('class','bezoeker');
     const x = 30 + i*52, h = 70 + (i%3)*10;
     b.innerHTML = `<rect x="${x-16}" y="${470-h}" width="32" height="${h-28}" rx="12" fill="${k}" stroke="#1b1b1b" stroke-width="4"/><circle cx="${x}" cy="${470-h-14}" r="16" fill="#c98a5a" stroke="#1b1b1b" stroke-width="4"/><rect x="${x-18}" y="${470-h+8}" width="12" height="22" rx="4" fill="#1b1b1b" opacity=".8"/><line x1="${x-8}" y1="${442}" x2="${x-8}" y2="470" stroke="#1b1b1b" stroke-width="6"/><line x1="${x+8}" y1="${442}" x2="${x+8}" y2="470" stroke="#1b1b1b" stroke-width="6"/>`;
@@ -1504,6 +1626,22 @@ handlers['s-zaakvak'] = {
       actief = true; t0 = performance.now(); requestAnimationFrame(teken); },
     stap(){ actief = false; return false; }
   };
+})();
+
+/* ===== sfeer: van nacht naar dageraad, elke dia een tikje lichter ===== */
+(function(){
+  const n = slides.length, mix = (a,b,p)=>a.map((v,k)=>Math.round(v+(b[k]-v)*p)).join(',');
+  const korrel = a => `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='k'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 ${a} 0'/></filter><rect width='100%' height='100%' filter='url(%23k)'/></svg>")`;
+  slides.forEach((s,i)=>{ if (s.id === 's-open') return;
+    const p = Math.max(0, Math.min(1, (i-1)/(n-2)));
+    const boven = mix([7,9,15],[25,31,46],p), onder = mix([10,12,19],[40,36,50],p);
+    s.style.background = [
+      korrel((.09*(1-p)+.03).toFixed(3)),                                                                   // filmkorrel, steeds fijner
+      `conic-gradient(from 228deg at 100% 0%, transparent 0deg, rgba(160,205,255,${(.045*(1-p)).toFixed(3)}) 5deg, transparent 11deg)`, // één zoeklicht
+      `radial-gradient(55% 45% at 94% 0%, rgba(94,220,236,${(.07*(1-p)+.015).toFixed(3)}) 0%, transparent 70%)`,          // koele waas
+      `radial-gradient(120% 60% at 50% 128%, rgba(255,150,95,${(.03+.14*p).toFixed(3)}) 0%, transparent 72%)`,             // dageraad
+      `linear-gradient(180deg, rgb(${boven}) 0%, rgb(${onder}) 100%)`].join(',');
+  });
 })();
 
 let startDia = 1; try { startDia = parseInt(location.hash.slice(1))||1; } catch(e){}
