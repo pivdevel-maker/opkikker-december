@@ -357,6 +357,17 @@ h2{font-size:72px;margin-bottom:34px}
 .deckard{margin:0;border:3px solid var(--inkt);box-shadow:8px 8px 0 var(--inkt);background:var(--inkt)}
 .deckard img{width:100%;display:block}
 .deckard figcaption{font:500 14px "IBM Plex Mono";color:var(--papier);padding:6px 10px;line-height:1.35}
+
+/* vakgroepen taal */
+.sporen{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:4px}
+.spoor h3{font:800 34px "Bricolage Grotesque";margin:0 0 14px;display:flex;align-items:center;gap:12px}
+.spoor h3 span{display:inline-flex;width:46px;height:46px;border-radius:50%;background:var(--inkt);color:var(--papier);align-items:center;justify-content:center;font-size:26px}
+.vg{border:3px solid var(--inkt);background:#fff;padding:12px 16px;margin-bottom:14px;box-shadow:6px 6px 0 var(--inkt);font-size:21px;line-height:1.3}
+.vg b{display:block;font:700 17px "IBM Plex Mono";text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+.spoor:nth-child(1) .vg{background:#cfe0ff}
+.spoor:nth-child(2) .vg{background:var(--geel)}
+.spoor:nth-child(3) .vg{background:var(--roze)}
+.vgdank{font-size:27px;line-height:1.4;margin:18px 0 0;border-left:8px solid var(--groen);padding-left:20px;max-width:1360px}
 </style>
 </head>
 <body>
@@ -463,6 +474,25 @@ h2{font-size:72px;margin-bottom:34px}
     <div class="lijn verschijn"><div class="nr">3</div><h3>Taalafspraken en feedback</h3><ul><li>Vanaf DWI krijgt <b>elke leerling taalgerichte feedback</b> op de afgesproken taalafspraken.</li><li>Ook in de zaakvakken: taal telt mee in de feedback.</li></ul></div>
   </div>
   <div class="agenda verschijn"><div><b>jan</b> pannenkoekenpoëzie</div><div><b>4 feb</b> infoavond</div><div><b>maart</b> jeugdboekenmaand</div><div><b>mei</b> eindmeting AVI</div><div>vragen? <b>Heleen &amp; Chris</b></div></div>
+</section>
+
+<!-- vakgroepen -->
+<section class="slide" id="s-vakgroepen">
+  <div><span class="kicker">Uit jullie jaaractieplannen 2026-2027</span></div>
+  <h2>Zes vakgroepen, één richting: <span class="mark">taal</span></h2>
+  <div class="sporen">
+    <div class="spoor verschijn"><h3><span>1</span>Vaktaal</h3>
+      <div class="vg"><b>Menswetenschappen</b>elke les 2 à 5 sleutelwoorden, in vier vaste stappen</div>
+      <div class="vg"><b>Informatica</b>lijsten met vaktermen per vak op Smartschool</div>
+      <div class="vg"><b>LO</b>een woordenlijst per sport, met mondelinge check</div></div>
+    <div class="spoor verschijn"><h3><span>2</span>Lezen</h3>
+      <div class="vg"><b>Nederlands</b>om de twee weken een leessite per graad</div>
+      <div class="vg"><b>Economie</b>een gezamenlijke aanpak voor taalrijke vakteksten</div>
+      <div class="vg"><b>MVT</b>leesstrategieën per leerjaar vastleggen</div></div>
+    <div class="spoor verschijn"><h3><span>3</span>Instructietaal</h3>
+      <div class="vg"><b>MVT</b>elke les korte instructies in stappen, met een begripscheck</div></div>
+  </div>
+  <p class="vgdank verschijn"><b>Dit is jullie werk. Merci!</b> In januari stemmen de vakgroepen hun aanpak op elkaar af, zodat leerlingen in elk vak dezelfde taalsteun krijgen.</p>
 </section>
 
 <!-- T7 brug naar AI -->
@@ -895,7 +925,7 @@ const KLIKPLAN = {
   's-raadsel':[2,2], 's-tabletten':[1,1,2], 's-tijdlijn':[2,2,2], 's-talenbeleid':[1,1,2],
   's-resultaten':[1,1,2], 's-cirkels':[2,1,1], 's-getallen':[2,1,1], 's-agent':[1,1,2],
   's-ss-data':[1,6,5], 's-niveaus':[4,1,2], 's-workshops':[3,1], 's-afw':[1,1,2],
-  's-afw-graad':[1,2,2], 's-olb':[1,1,2]
+  's-afw-graad':[1,2,2], 's-olb':[1,1,2], 's-vakgroepen':[1,1,2]
 };
 let klik = 0;
 function deelstap(s, h){
