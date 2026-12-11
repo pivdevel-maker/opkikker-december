@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--papier:#0b0e15;--papier2:#040508;--inkt:#E6E3DC;--tekst:#E6E3DC;--wit:#F6F4EF;--zacht:#C9CED8;--grijs:#A9B0BD;--donker:#0B0E15;--lijn:rgba(190,206,228,.26);--lijn2:rgba(200,214,235,.55);--paneel:rgba(255,255,255,.045);--rood:#FF6FA8;--roos:#FF6FA8;--geel:#FFBE5C;--amber:#FFBE5C;--blauw:#5EDCEC;--cyaan:#5EDCEC;--roze:#C7A6FF;--lila:#C7A6FF;--groen:#6FE3AE;--mint:#6FE3AE;--t-cyaan:rgba(94,220,236,.12);--t-amber:rgba(255,190,92,.13);--t-roos:rgba(255,111,168,.13);--t-lila:rgba(199,166,255,.14);--t-mint:rgba(111,227,174,.12);--g-cyaan:#21A9BE;--g-amber:#D4861F;--g-roos:#EE4B8B;--g-klei:#C88A50}
+:root{--papier:#0b0e15;--papier2:#040508;--inkt:#E6E3DC;--tekst:#E6E3DC;--wit:#F6F4EF;--zacht:#C9CED8;--grijs:#A9B0BD;--donker:#0B0E15;--lijn:rgba(190,206,228,.26);--lijn2:rgba(200,214,235,.55);--paneel:rgba(255,255,255,.045);--rood:#FF5F52;--roos:#FF5F52;--geel:#FFBE5C;--amber:#FFBE5C;--blauw:#5EDCEC;--cyaan:#5EDCEC;--roze:#C7A6FF;--lila:#C7A6FF;--groen:#6FE3AE;--mint:#6FE3AE;--t-cyaan:rgba(94,220,236,.12);--t-amber:rgba(255,190,92,.13);--t-roos:rgba(255,95,82,.13);--t-lila:rgba(199,166,255,.14);--t-mint:rgba(111,227,174,.12);--g-cyaan:#21A9BE;--g-amber:#D4861F;--g-roos:#D0453D;--g-klei:#C88A50}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--papier2);overflow:hidden}
 body{font-family:"Source Serif 4",Georgia,serif;color:var(--tekst)}
@@ -918,8 +918,8 @@ h1 .mark,h2 .mark{text-shadow:0 0 22px rgba(255,190,92,.16)}
   <h2 style="font-size:60px">Minder L-codes, minder B-codes</h2>
   <div class="afwwrap">
     <div>
-      <div class="stat verschijn"><span class="label" style="background:var(--g-roos)">L · te laat</span><b>−57%</b><p>4.295 → 1.833 halve dagen</p></div>
-      <div class="stat verschijn"><span class="label" style="background:var(--g-cyaan)">B · problematisch afwezig</span><b>−32%</b><p>1.964 → 1.327 halve dagen</p></div>
+      <div class="stat verschijn"><span class="label" style="background:var(--roos)">L · te laat</span><b>−57%</b><p>4.295 → 1.833 halve dagen</p></div>
+      <div class="stat verschijn"><span class="label" style="background:var(--cyaan)">B · problematisch afwezig</span><b>−32%</b><p>1.964 → 1.327 halve dagen</p></div>
     </div>
     <div>
       <div class="grafiek" id="afwgraf"></div>
@@ -1253,7 +1253,7 @@ document.getElementById('tkies').onclick = ()=>{ let r = Math.random(), i = 0; w
 const GROEPEN = [
   {naam:'dieren',kleur:'#21A9BE',x:120,y:70,w:[['kat',150,170],['hond',250,140],['konijn',180,260],['hamster',300,230]]},
   {naam:'schoolvakken',kleur:'#D4861F',x:560,y:50,w:[['wiskunde',610,120],['Frans',740,190],['geschiedenis',620,240],['LO',770,110]]},
-  {naam:'feestdagen',kleur:'#EE4B8B',x:420,y:370,w:[['Kerstmis',570,430],['Nieuwjaar',720,480],['sneeuw',610,520],['Sinterklaas',450,480]]}];
+  {naam:'feestdagen',kleur:'#D0453D',x:420,y:370,w:[['Kerstmis',570,430],['Nieuwjaar',720,480],['sneeuw',610,520],['Sinterklaas',450,480]]}];
 const kaartEl = document.getElementById('kaart');
 GROEPEN.forEach((g,gi)=>{ const n = document.createElement('div'); n.className='groepnaam'; n.dataset.groep=gi; n.style.left=g.x+'px'; n.style.top=g.y+'px'; n.textContent=g.naam; kaartEl.append(n);
   g.w.forEach(([w,x,y])=>{ const p = document.createElement('div'); p.className='pt'; p.dataset.groep=gi; p.style.left=x+'px'; p.style.top=y+'px';
@@ -1276,7 +1276,7 @@ handlers['s-getallen'] = {
       x.fillStyle = k; x.beginPath(); x.arc(px-6*gl,py-6*gl,112,0,7); x.fill();
       x.fillStyle = '#0B0E15'; x.font = '800 46px "Bricolage Grotesque"'; x.textAlign='center'; x.textBaseline='middle'; x.fillText(n,px-6*gl,py-6*gl); });
     const ox = M+R*Math.cos(hoek), oy = M+R*Math.sin(hoek);
-    x.fillStyle = '#FF6FA8'; x.strokeStyle='#0B0E15'; x.lineWidth=6; x.beginPath(); x.arc(ox,oy,26,0,7); x.fill(); x.stroke();
+    x.fillStyle = '#FF5F52'; x.strokeStyle='#0B0E15'; x.lineWidth=6; x.beginPath(); x.arc(ox,oy,26,0,7); x.fill(); x.stroke();
     x.fillStyle = '#D5DAE3'; x.font = '500 36px "IBM Plex Mono"'; x.fillText('herhaal tot', M, M-22); x.fillText('het doel bereikt is', M, M+22);
     hoek += .012; requestAnimationFrame(t); })();
 })();
@@ -1376,7 +1376,7 @@ handlers['s-tijdlijn'] = {
 
 /* ===== hospiteerdagen: bezoekers lopen binnen ===== */
 (function(){
-  const g = document.getElementById('bezoekers'), kleuren = ['#21A9BE','#C7A6FF','#6FE3AE','#FFBE5C','#EE4B8B','#5EDCEC','#21A9BE','#C7A6FF'];
+  const g = document.getElementById('bezoekers'), kleuren = ['#21A9BE','#C7A6FF','#6FE3AE','#FFBE5C','#D0453D','#5EDCEC','#21A9BE','#C7A6FF'];
   kleuren.forEach((k,i)=>{ const b = document.createElementNS('http://www.w3.org/2000/svg','g'); b.setAttribute('class','bezoeker');
     const x = 30 + i*52, h = 70 + (i%3)*10;
     b.innerHTML = `<rect x="${x-16}" y="${470-h}" width="32" height="${h-28}" rx="12" fill="${k}" stroke="#1b1b1b" stroke-width="4"/><circle cx="${x}" cy="${470-h-14}" r="16" fill="#c98a5a" stroke="#1b1b1b" stroke-width="4"/><rect x="${x-18}" y="${470-h+8}" width="12" height="22" rx="4" fill="#1b1b1b" opacity=".8"/><line x1="${x-8}" y1="${442}" x2="${x-8}" y2="470" stroke="#1b1b1b" stroke-width="6"/><line x1="${x+8}" y1="${442}" x2="${x+8}" y2="470" stroke="#1b1b1b" stroke-width="6"/>`;
