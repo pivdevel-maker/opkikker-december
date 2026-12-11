@@ -1329,8 +1329,8 @@ h1 .mark,h2 .mark{text-shadow:none}
     <p>Zin om mee te denken over onze nieuwe naam en uitstraling? Stap in het <span class="mark">rebrandingteam</span>, samen met de cel communicatie van onze scholengroep. Laat het me weten!</p>
   </div>
   <aside class="notities">
-    <p><span class="klik">Bij het openen</span> Dezelfde stad als bij de opening, maar het wordt licht. Op het bord brandt alleen nog GO!, zoals aan het eind van de opening.</p>
-    <p><span class="klik">Klik 1 · de nieuwe naam</span> De dode letters van het oude bord verdwijnen. Even stilte. Dan licht de nieuwe naam op: GO! Atheneum Molenbeek.</p>
+    <p><span class="klik">Bij het openen</span> Dezelfde stad als bij de opening, maar het wordt licht. Aan de voet van de school ligt het kanaal. Op het bord brandt alleen nog GO!, zoals aan het eind van de opening.</p>
+    <p><span class="klik">Klik 1 · de nieuwe naam</span> De dode letters van het oude bord verdwijnen. Even stilte. Dan licht de nieuwe naam op: GO! Atheneum Molenbeek, en het water van het kanaal vangt het licht.</p>
     <p><span class="klik">Klik 2</span> Officieel vanaf 1 september 2027. Wie wil meedenken over de naam en de uitstraling, kan in het rebrandingteam stappen, samen met de cel communicatie van onze scholengroep.</p>
   </aside>
 </section>
@@ -1833,7 +1833,7 @@ handlers['s-zaakvak'] = {
     const g = c.createLinearGradient(0,0,0,HOR+40); g.addColorStop(0,'#111823'); g.addColorStop(.42,'#283040'); g.addColorStop(.72,'#5d5158'); g.addColorStop(.9,'#a4785c'); g.addColorStop(1,'#c99366');
     c.fillStyle = g; c.fillRect(0,0,W,HOR+40);
     c.save(); c.translate(1180,HOR+10); c.scale(2.2,.55); const z = c.createRadialGradient(0,0,0,0,0,420); z.addColorStop(0,'rgba(255,205,150,.55)'); z.addColorStop(.4,'rgba(235,160,110,.18)'); z.addColorStop(1,'rgba(0,0,0,0)'); c.fillStyle = z; c.fillRect(-500,-500,1000,1000); c.restore(); }
-  const ramen = []; for (let rx = 40; rx < 1560; rx += 34) [758, 796].forEach(ry=>{ if (rnd() < .45) return; ramen.push({x:rx + rnd()*6, y:ry, aan: rnd() < .14, t: rnd()}); });
+  const ramen = []; for (let rx = 40; rx < 1560; rx += 34) [742, 766].forEach(ry=>{ if (rnd() < .45) return; ramen.push({x:rx + rnd()*6, y:ry, aan: rnd() < .14, t: rnd()}); });
   function finaleVoorgrond(t){
     const L = sm(tLicht, tLicht+3, t);
     if (L > 0){ x.globalCompositeOperation = 'lighter'; const gg = x.createRadialGradient(620,660,0,620,660,760); gg.addColorStop(0,`rgba(255,190,130,${.17*L})`); gg.addColorStop(1,'rgba(255,170,110,0)'); x.fillStyle = gg; x.fillRect(0,260,1400,640); x.globalCompositeOperation = 'source-over'; }
@@ -1841,6 +1841,28 @@ handlers['s-zaakvak'] = {
     x.fillStyle = 'rgba(255,205,160,.10)'; x.fillRect(0,726,W,1.5);
     x.fillStyle = '#07070a'; const nst = Math.round((bordEind-150)/112); for (let k = 0; k <= nst; k++) x.fillRect(150 + k*(bordEind-170)/nst, goY+6, 4, 726-goY-6); x.fillRect(128, goY+6, bordEind-108, 5);
     ramen.forEach(rm=>{ const aan = rm.aan || (L > 0 && t > tLicht + 1.2 + rm.t*7); x.fillStyle = aan ? 'rgba(255,196,130,.48)' : 'rgba(60,64,78,.22)'; x.fillRect(rm.x, rm.y, 20, 11); });
+    // het kanaal aan de voet van de school: donker water dat de dageraad, de ramen en het bord vangt
+    const KAAI = 790, ONDER = H - 64, dg = .95*sm(.4,8,t);
+    const wg = x.createLinearGradient(0,KAAI,0,ONDER); wg.addColorStop(0,`rgba(${52+40*dg},${44+26*dg},${46+16*dg},1)`); wg.addColorStop(1,'rgba(14,13,17,1)');
+    x.fillStyle = wg; x.fillRect(0,KAAI,W,H-KAAI);
+    x.fillStyle = '#040405'; x.fillRect(0,KAAI-3,W,3); x.fillStyle = 'rgba(255,205,160,.10)'; x.fillRect(0,KAAI,W,1);
+    // een aangemeerde binnenvaartboot, rechts
+    x.fillStyle = '#060607'; x.beginPath(); x.moveTo(1236,KAAI+2); x.lineTo(1546,KAAI+2); x.lineTo(1562,KAAI+20); x.lineTo(1250,KAAI+20); x.fill();
+    x.fillRect(1474,KAAI-16,58,19); x.fillRect(1290,KAAI-6,150,9);
+    x.globalCompositeOperation = 'lighter';
+    x.fillStyle = 'rgba(255,196,130,.42)'; x.fillRect(1484,KAAI-11,12,7);
+    // de dageraad als brede, gebroken baan op het water
+    for (let yy = KAAI+3; yy < ONDER; yy += 3){ const d = (yy-KAAI)/(ONDER-KAAI), br = 260*(1-d*.4), a = .13*dg*(1-.6*d);
+      const sx0 = 1180 + Math.sin(t*.7 + yy*.15)*14; x.fillStyle = `rgba(255,190,140,${a})`; x.fillRect(sx0-br, yy, br*2, 1.2); }
+    // ramen weerspiegeld als korte, trillende strepen
+    ramen.forEach(rm=>{ const aan = rm.aan || (L > 0 && t > tLicht + 1.2 + rm.t*7); if (!aan) return;
+      for (let k = 0; k < 4; k++){ const yy = KAAI + (KAAI - rm.y - 11) + k*3; if (yy > ONDER) break; const dx = Math.sin(t*1.3 + rm.x*.07 + k)*3;
+        x.fillStyle = `rgba(255,196,130,${.15 - k*.03})`; x.fillRect(rm.x + dx, yy, 20 - k*3, 1.4); } });
+    // het bord in het water: eerst alleen het rode GO!, na de onthulling ook de nieuwe naam als warm licht
+    for (let yy = KAAI+4; yy < ONDER; yy += 3){ const d = (yy-KAAI)/(ONDER-KAAI), dx = Math.sin(t*1.1 + yy*.3)*4;
+      x.fillStyle = `rgba(255,83,61,${.16*(1-.7*d)})`; x.fillRect(128 + dx, yy, goX-150, 1.3);
+      if (L > 0){ x.fillStyle = `rgba(255,214,170,${.2*L*(1-.7*d)})`; x.fillRect(goX + dx*1.4, yy, (bordEind-goX)*(.82 + .18*Math.sin(yy*.9 + t)), 1.3); } }
+    x.globalCompositeOperation = 'source-over';
     const weg = sm(tKlik, tKlik+1.6, t);
     if (weg < 1){ x.font = '800 84px "Archivo"'; x.textBaseline = 'alphabetic'; x.globalAlpha = 1-weg; x.fillStyle = 'rgba(70,34,32,.95)'; x.fillText('4 BUSINESS', goX, goY); x.globalAlpha = 1; }
   }
