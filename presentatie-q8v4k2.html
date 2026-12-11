@@ -370,15 +370,13 @@ h2{font-size:72px;margin-bottom:34px}
 .vgdank{font-size:27px;line-height:1.4;margin:18px 0 0;border-left:8px solid var(--groen);padding-left:20px;max-width:1360px}
 
 /* opening: nachtstad */
-#s-open{padding:0;background:#0b0d18}
+#s-open{padding:0;background:#000}
 #stad{position:absolute;inset:0;width:1600px;height:900px}
-.opentekst{position:absolute;left:120px;top:120px;z-index:2}
-.openkaart{font:700 22px "IBM Plex Mono";letter-spacing:.32em;color:var(--rood);text-shadow:0 0 18px rgba(255,83,61,.7);opacity:0;transition:opacity 1.6s}
+.opentekst{position:absolute;left:120px;top:118px;z-index:2}
+.openkaart{font:600 19px "IBM Plex Mono";letter-spacing:.42em;color:var(--rood);text-shadow:0 0 16px rgba(255,83,61,.6);opacity:0;transition:opacity 2.2s 1s}
 #s-open.speel .openkaart{opacity:1}
-#opentitel{font:800 124px "Bricolage Grotesque";color:#f4efe6;letter-spacing:-.03em;margin:26px 0 0;line-height:1;min-height:124px;text-shadow:0 0 40px rgba(11,13,24,.9)}
-.opencursor{display:inline-block;width:12px;height:104px;background:var(--geel);margin-left:8px;vertical-align:-6px;animation:knip 1s steps(1) infinite;box-shadow:0 0 18px var(--geel)}
-.opensub{font:500 30px "IBM Plex Mono";color:rgba(244,239,230,.62);margin:30px 0 0;opacity:0;transition:opacity 1.2s}
-#s-open.klaar .opensub{opacity:1}
+#opentitel{font:800 96px "Bricolage Grotesque";color:#f1ece3;letter-spacing:-.03em;margin:22px 0 0;line-height:1;min-height:96px;text-shadow:0 0 30px rgba(0,0,0,.85),0 0 60px rgba(0,0,0,.6)}
+.opencursor{display:inline-block;width:10px;height:80px;background:var(--geel);margin-left:8px;vertical-align:-4px;animation:knip 1s steps(1) infinite;box-shadow:0 0 16px var(--geel)}
 #s-open ~ #voet{color:#555}
 </style>
 </head>
@@ -392,7 +390,6 @@ h2{font-size:72px;margin-bottom:34px}
   <div class="opentekst">
     <div class="openkaart">MOLENBEEK, DECEMBER 2026</div>
     <h1 id="opentitel"><span id="opentyp"></span><span class="opencursor"></span></h1>
-    <p class="opensub">Taal, AI en een nieuwe naam</p>
   </div>
 </section>
 
@@ -1291,61 +1288,173 @@ handlers['s-zaakvak'] = {
 };
 
 
-/* ===== opening: regen van spijkerschrift boven een nachtstad ===== */
+/* ===== opening: filmisch nachtbeeld (Blade Runner, Turner, Voight-Kampff) ===== */
 (function(){
-  const cv = document.getElementById('stad'), x = cv.getContext('2d'), W = 1600, H = 900;
+  const cv = document.getElementById('stad'), x = cv.getContext('2d'), W = 1600, H = 900, HOR = 560, BAR = 64;
   let r = 11; const rnd = ()=>((r = (r*9301+49297)%233280)/233280);
-  // skyline: gebouwen met ramen, een ziggurat en een uithangbord
-  const gebouwen = []; let gx = -20;
-  while (gx < W){ const w = 60 + rnd()*110, h = 120 + rnd()*260; gebouwen.push({x:gx, w, h, ramen:[]}); gx += w + 4 + rnd()*10; }
-  gebouwen.forEach(g=>{ for (let yy = H-g.h+18; yy < H-14; yy += 18) for (let xx = g.x+10; xx < g.x+g.w-10; xx += 14) if (rnd() < .22) g.ramen.push([xx,yy,rnd()]); });
-  const zig = {x:640, b:H-58};               // ziggurat (Ur, en de piramide uit de film)
-  const bord = {x:1000, y:505, w:540, h:74};  // uithangbord met de schoolnaam
-  const druppels = Array.from({length:260},()=>({x:rnd()*W, y:rnd()*H, v:9+rnd()*9, wig:rnd()<.16, l:10+rnd()*16}));
-  let t0 = 0, actief = false, naamFase = 0;
+  const maak = (w,h)=>{ const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+  const sm = (a,b,t)=>{ t = Math.min(1,Math.max(0,(t-a)/(b-a))); return t*t*(3-2*t); };
+
+  // lucht: donker boven, Turner-gloed van een zon in de smog
+  const lucht = maak(W,H); { const c = lucht.getContext('2d');
+    const g = c.createLinearGradient(0,0,0,HOR+10); g.addColorStop(0,'#030409'); g.addColorStop(.42,'#0f0e16'); g.addColorStop(.78,'#36221a'); g.addColorStop(1,'#93562a');
+    c.fillStyle = g; c.fillRect(0,0,W,HOR+10);
+    const zon = c.createRadialGradient(500,HOR-50,8,500,HOR-50,820); zon.addColorStop(0,'rgba(255,205,140,.55)'); zon.addColorStop(.12,'rgba(240,150,80,.32)'); zon.addColorStop(.45,'rgba(130,75,55,.12)'); zon.addColorStop(1,'rgba(0,0,0,0)');
+    c.fillStyle = zon; c.fillRect(0,0,W,HOR+10); }
+  // smog: zachte wolken, naadloos naast elkaar te leggen
+  const smog = maak(W,H); { const c = smog.getContext('2d');
+    for (let i = 0; i < 80; i++){ const cx = rnd()*W, cy = 150 + rnd()*520, rx = 220 + rnd()*620, ry = 30 + rnd()*120, k = rnd();
+      const kl = k < .5 ? '215,140,80' : k < .8 ? '115,85,100' : '70,100,110', a = .035 + rnd()*.06;
+      [cx-W, cx, cx+W].forEach(px=>{ c.save(); c.translate(px,cy); c.scale(rx/100, ry/100); const g = c.createRadialGradient(0,0,0,0,0,100);
+        g.addColorStop(0,`rgba(${kl},${a})`); g.addColorStop(1,`rgba(${kl},0)`); c.fillStyle = g; c.beginPath(); c.arc(0,0,100,0,7); c.fill(); c.restore(); }); } }
+  // de vlakte: een industrieel lichtertapijt tot aan de horizon
+  const vlakte = maak(W,H); const twinkel = []; { const c = vlakte.getContext('2d');
+    const g = c.createLinearGradient(0,HOR,0,H); g.addColorStop(0,'#3a2214'); g.addColorStop(.12,'#160e0b'); g.addColorStop(1,'#040304');
+    c.fillStyle = g; c.fillRect(0,HOR,W,H-HOR);
+    c.strokeStyle = 'rgba(255,170,90,.05)'; c.lineWidth = 1; for (let i = -16; i <= 16; i++){ c.beginPath(); c.moveTo(800+i*5, HOR); c.lineTo(800+i*240, H); c.stroke(); }
+    for (let i = 0; i < 3600; i++){ const d = Math.pow(rnd(),2.3), yy = HOR + 2 + d*(H-BAR-HOR), xx = 800 + (rnd()-.5)*W*(1+d*2.6); if (xx < 0 || xx > W) continue;
+      const k = rnd(), s = .5 + d*2.4, a = .25 + rnd()*.55;
+      c.fillStyle = k < .62 ? `rgba(255,185,105,${a})` : k < .92 ? `rgba(255,235,205,${a})` : `rgba(150,205,215,${a})`; c.fillRect(xx,yy,s,s*.7);
+      if (rnd() < .06) twinkel.push([xx,yy,s,rnd()*7,.6+rnd()*2]); } }
+  // ziggurat op de horizon (Ur, en de piramide uit de film)
+  const ZX = 640, ZB = 576, treden = [[620,48],[490,48],[370,48],[260,48],[150,40]];
+  const ZTOP = ZB - treden.reduce((s,[,h])=>s+h,0);
+  const zig = maak(W,H); { const c = zig.getContext('2d'); let y = ZB;
+    treden.forEach(([w,h])=>{ y -= h; c.fillStyle = '#060508'; c.fillRect(ZX-w/2, y, w, h);
+      c.fillStyle = 'rgba(255,175,95,.22)'; c.fillRect(ZX-w/2, y, w, 1.5);
+      for (let ry = y+8; ry < y+h-4; ry += 7) for (let rx = ZX-w/2+8; rx < ZX+w/2-8; rx += 6) if (rnd() < .2) { c.fillStyle = `rgba(255,${190+rnd()*50|0},${110+rnd()*80|0},${.25+rnd()*.5})`; c.fillRect(rx,ry,1.6,1.6); } }); }
+  // fakkeltorens die vuur spuwen
+  const torens = [{x:240,y:610},{x:1010,y:590},{x:1335,y:600},{x:1505,y:624},{x:905,y:574}].map(o=>({...o, h:26+rnd()*44, volg:.8+rnd()*4, start:-9, e:0}));
+  // voorgrond: gebouw met het uithangbord van de oude naam
+  const NAAM = 'GO! 4 BUSINESS', bord = {x:118, y:668}; let letters = null;
+  const druppels = Array.from({length:170},()=>({x:rnd()*W, y:rnd()*H, v:13+rnd()*11, l:18+rnd()*30, a:.05+rnd()*.08, wig:rnd() < .035}));
+  // film: korrel en vignet
+  const korrels = [0,1,2,3].map(()=>{ const c = maak(800,450), g = c.getContext('2d'), d = g.createImageData(800,450);
+    for (let i = 0; i < d.data.length; i += 4){ const v = Math.random()*255; d.data[i] = d.data[i+1] = d.data[i+2] = v; d.data[i+3] = Math.random() < .55 ? 16 : 0; } g.putImageData(d,0,0); return c; });
+  const vignet = maak(W,H); { const c = vignet.getContext('2d'), g = c.createRadialGradient(W/2,H/2,H*.35,W/2,H/2,W*.68);
+    g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(1,'rgba(0,0,0,.78)'); c.fillStyle = g; c.fillRect(0,0,W,H); }
+
+  // het oog (Voight-Kampff): iris en oogwit één keer tekenen
+  const EW = 720, EH = 480, OX = 360, OY = 240, IR = 118;
+  const oog = maak(EW,EH); { const c = oog.getContext('2d');
+    const s = c.createRadialGradient(OX,OY,IR*.8,OX,OY,340); s.addColorStop(0,'#77746f'); s.addColorStop(.45,'#4a4744'); s.addColorStop(1,'#0e0d0c'); c.fillStyle = s; c.fillRect(0,0,EW,EH);
+    for (let i = 0; i < 22; i++){ const a = rnd()*Math.PI*2; let aa = a; c.strokeStyle = `rgba(150,45,45,${.12+rnd()*.18})`; c.lineWidth = .8 + rnd(); c.beginPath();
+      for (let k = 0; k <= 8; k++){ const rr = 340 - k*(200-IR*.6)/8*1.4; aa += (rnd()-.5)*.08; const px = OX+Math.cos(aa)*rr, py = OY+Math.sin(aa)*rr; k ? c.lineTo(px,py) : c.moveTo(px,py); } c.stroke(); }
+    const ib = c.createRadialGradient(OX,OY,20,OX,OY,IR); ib.addColorStop(0,'#5e4220'); ib.addColorStop(.4,'#8c6a34'); ib.addColorStop(.52,'#4b675d'); ib.addColorStop(.86,'#2a4144'); ib.addColorStop(1,'#0a1113');
+    c.fillStyle = ib; c.beginPath(); c.arc(OX,OY,IR,0,7); c.fill();
+    for (let i = 0; i < 1500; i++){ const a = rnd()*Math.PI*2, r0 = 32+rnd()*22, r1 = IR*(.55+rnd()*.45), b = a + (rnd()-.5)*.28, k = rnd();
+      c.strokeStyle = k < .4 ? `rgba(225,190,130,${.05+rnd()*.14})` : k < .75 ? `rgba(120,172,158,${.05+rnd()*.14})` : `rgba(8,16,16,${.1+rnd()*.22})`; c.lineWidth = .5 + rnd()*1.1;
+      c.beginPath(); c.moveTo(OX+Math.cos(a)*r0, OY+Math.sin(a)*r0); c.quadraticCurveTo(OX+Math.cos(b)*(r0+r1)/2, OY+Math.sin(b)*(r0+r1)/2, OX+Math.cos(a)*r1, OY+Math.sin(a)*r1); c.stroke(); }
+    for (let i = 0; i < 46; i++){ const a = rnd()*Math.PI*2, rr = 58+rnd()*44; c.save(); c.translate(OX+Math.cos(a)*rr, OY+Math.sin(a)*rr); c.rotate(a);
+      c.fillStyle = `rgba(6,12,12,${.2+rnd()*.25})`; c.beginPath(); c.ellipse(0,0,4+rnd()*9,1.5+rnd()*3,0,0,7); c.fill(); c.restore(); }
+    c.strokeStyle = 'rgba(232,192,122,.32)'; c.lineWidth = 2.5; c.beginPath();
+    for (let i = 0; i <= 96; i++){ const a = i/96*Math.PI*2, rr = 57 + Math.sin(i*1.7)*4 + (rnd()-.5)*5; i ? c.lineTo(OX+Math.cos(a)*rr, OY+Math.sin(a)*rr) : c.moveTo(OX+Math.cos(a)*rr, OY+Math.sin(a)*rr); } c.closePath(); c.stroke();
+    const lb = c.createRadialGradient(OX,OY,IR*.8,OX,OY,IR+3); lb.addColorStop(0,'rgba(0,0,0,0)'); lb.addColorStop(1,'rgba(0,0,0,.88)'); c.fillStyle = lb; c.beginPath(); c.arc(OX,OY,IR+3,0,7); c.fill(); }
+  const ef = maak(EW,EH), ec = ef.getContext('2d');
+  function tekenOog(open, pupil, glans){ const c = ec;
+    c.globalCompositeOperation = 'source-over'; const h = c.createRadialGradient(OX,OY-10,60,OX,OY,390); h.addColorStop(0,'#33251e'); h.addColorStop(1,'#000'); c.fillStyle = h; c.fillRect(0,0,EW,EH);
+    const boven = OY + 215 - 450*open, onder = OY + 215;
+    c.save(); c.beginPath(); c.moveTo(48,OY+12); c.quadraticCurveTo(OX,boven,672,OY-12); c.quadraticCurveTo(OX,onder,48,OY+12); c.clip();
+    c.drawImage(oog,0,0);
+    const pg = c.createRadialGradient(OX,OY,pupil*.82,OX,OY,pupil*1.1); pg.addColorStop(0,'#020202'); pg.addColorStop(1,'rgba(2,2,2,0)'); c.fillStyle = pg; c.beginPath(); c.arc(OX,OY,pupil*1.1,0,7); c.fill();
+    if (glans > 0){ const eg = c.createRadialGradient(OX,OY+4,0,OX,OY,pupil*.95); eg.addColorStop(0,`rgba(255,160,70,${.42*glans})`); eg.addColorStop(1,'rgba(255,120,40,0)'); c.fillStyle = eg; c.beginPath(); c.arc(OX,OY,pupil,0,7); c.fill(); }
+    c.globalCompositeOperation = 'lighter';   // het vuur van de stad weerspiegelt in de iris
+    torens.forEach(tw=>{ if (tw.e <= 0) return; const fx = OX + (tw.x-800)/800*92, fy = OY + 26 + (tw.y-590)*.4, rr = 5 + 15*tw.e;
+      const fg = c.createRadialGradient(fx,fy,0,fx,fy,rr); fg.addColorStop(0,`rgba(255,225,160,${.9*tw.e})`); fg.addColorStop(.4,`rgba(255,130,40,${.55*tw.e})`); fg.addColorStop(1,'rgba(255,90,20,0)'); c.fillStyle = fg; c.fillRect(fx-rr,fy-rr,rr*2,rr*2); });
+    c.globalCompositeOperation = 'source-over';
+    c.fillStyle = 'rgba(255,250,240,.5)'; c.beginPath(); c.ellipse(OX-50,OY-44,17,10,-.5,0,7); c.fill(); c.beginPath(); c.arc(OX+34,OY+38,3,0,7); c.fill();
+    const sh = c.createLinearGradient(0,OY-150,0,OY-30); sh.addColorStop(0,'rgba(0,0,0,.8)'); sh.addColorStop(1,'rgba(0,0,0,0)'); c.fillStyle = sh; c.fillRect(0,0,EW,OY-30);
+    c.restore();
+    c.strokeStyle = 'rgba(0,0,0,.9)'; c.lineWidth = 6; c.beginPath(); c.moveTo(48,OY+12); c.quadraticCurveTo(OX,boven,672,OY-12); c.stroke();
+    c.save(); c.translate(OX,OY); c.scale(1,EH/EW); const rv = c.createRadialGradient(0,0,EW*.22,0,0,EW*.5); rv.addColorStop(0,'rgba(0,0,0,0)'); rv.addColorStop(1,'#000'); c.fillStyle = rv; c.fillRect(-EW,-EW,EW*2,EW*2); c.restore(); }
+  const EX = 1190, EY = 380, ES = 1.12;   // waar het oog als dubbele belichting in de lucht hangt
+
+  function flare(px,py,len,a,kl){ const g = x.createLinearGradient(px-len,0,px+len,0); g.addColorStop(0,`rgba(${kl},0)`); g.addColorStop(.5,`rgba(${kl},${a})`); g.addColorStop(1,`rgba(${kl},0)`); x.fillStyle = g; x.fillRect(px-len,py-1.2,len*2,2.4); }
+  let t0 = 0, actief = false, frame = 0, pupil = 42;
   function teken(ts){
-    if (!actief || slides[huidig].id !== 's-open'){ actief = false; return; } const t = (ts - t0)/1000;
-    const g = x.createLinearGradient(0,0,0,H); g.addColorStop(0,'#07080f'); g.addColorStop(.6,'#151129'); g.addColorStop(1,'#3a1626');
-    x.fillStyle = g; x.fillRect(0,0,W,H);
-    // gloed aan de horizon
-    const gl = x.createRadialGradient(1250,H-40,20,1250,H-40,700); gl.addColorStop(0,'rgba(255,83,61,.35)'); gl.addColorStop(1,'rgba(255,83,61,0)'); x.fillStyle = gl; x.fillRect(0,0,W,H);
-    // gebouwen
-    gebouwen.forEach(b=>{ x.fillStyle = '#0c0b17'; x.fillRect(b.x, H-b.h, b.w, b.h);
-      b.ramen.forEach(([wx,wy,k])=>{ const aan = Math.sin(t*.6 + k*40) > -.7; x.fillStyle = aan ? (k<.5 ? 'rgba(255,197,46,.55)' : 'rgba(255,140,90,.4)') : 'rgba(255,255,255,.04)'; x.fillRect(wx,wy,5,8); }); });
-    // ziggurat in vier treden
-    x.fillStyle = '#0f0d1c'; x.strokeStyle = 'rgba(255,197,46,.35)'; x.lineWidth = 2;
-    x.strokeStyle = 'rgba(255,197,46,.55)'; x.shadowColor = '#ffc52e'; x.shadowBlur = 10; [[620,0],[480,64],[340,128],[200,192]].forEach(([w,hh])=>{ x.fillRect(zig.x-w/2, zig.b-hh-64, w, 64); x.strokeRect(zig.x-w/2, zig.b-hh-64, w, 64); }); x.shadowBlur = 0;
-    x.fillStyle = 'rgba(255,197,46,.85)'; x.shadowColor = '#ffc52e'; x.shadowBlur = 20; x.fillRect(zig.x-7, zig.b-272, 14, 14); x.shadowBlur = 0;
-    // een vliegende auto trekt een lichtspoor door de lucht
-    const sx = ((t*70) % (W+400)) - 200, sy = 430 + Math.sin(t*.7)*18;
-    x.save(); const sg = x.createLinearGradient(sx-180,0,sx,0); sg.addColorStop(0,'rgba(255,83,61,0)'); sg.addColorStop(1,'rgba(255,83,61,.6)');
-    x.strokeStyle = sg; x.lineWidth = 3; x.beginPath(); x.moveTo(sx-180, sy+6); x.lineTo(sx, sy); x.stroke();
-    x.fillStyle = '#ffe3a0'; x.shadowColor = '#ffc52e'; x.shadowBlur = 16; x.beginPath(); x.arc(sx, sy, 4, 0, 7); x.fill(); x.restore();
-    // uithangbord: oude naam flikkert, wordt de nieuwe
-    const fl = naamFase === 0 ? (Math.random() < .08 ? .25 : 1) : (Math.random() < .015 ? .6 : 1);
-    if (t > 4.2 && naamFase === 0) naamFase = 1;
-    x.fillStyle = '#0a0912'; x.fillRect(bord.x-10, bord.y-10, bord.w+20, bord.h+20); x.fillRect(bord.x+bord.w/2-6, bord.y+bord.h+10, 12, 200);
-    x.save(); x.globalAlpha = fl; x.strokeStyle = naamFase ? '#ff533d' : '#8a8aa0'; x.lineWidth = 3; x.shadowColor = x.strokeStyle; x.shadowBlur = naamFase ? 22 : 6; x.strokeRect(bord.x, bord.y, bord.w, bord.h);
-    x.font = '800 32px "Bricolage Grotesque"'; x.textAlign = 'center'; x.textBaseline = 'middle';
-    let naam = naamFase ? 'GO! ATHENEUM MOLENBEEK' : 'GO! 4 BUSINESS';
-    if (t > 3.6 && t < 4.4){ const tekens = 'GO!ATHENEUMMOLENBEEK4BUSINESS'; naam = naam.split('').map(c=>c===' '?' ':(Math.random()<.5?tekens[Math.random()*tekens.length|0]:c)).join(''); }
-    x.fillStyle = naamFase ? '#ffd9d2' : '#9c9cb4'; x.fillText(naam, bord.x+bord.w/2, bord.y+bord.h/2+2); x.restore();
-    // regen, met hier en daar een spijkerschriftwig
-    druppels.forEach(d=>{ d.y += d.v; d.x -= d.v*.18; if (d.y > H){ d.y = -20; d.x = Math.random()*W*1.2; }
-      if (d.wig){ x.save(); x.translate(d.x,d.y); x.rotate(1.75); x.fillStyle = 'rgba(255,197,46,.75)'; x.shadowColor = '#ffc52e'; x.shadowBlur = 8;
-        x.beginPath(); x.moveTo(0,-6); x.lineTo(11,0); x.lineTo(0,6); x.fill(); x.fillRect(9,-1.2,16,2.4); x.restore(); }
-      else { x.strokeStyle = 'rgba(170,190,255,.22)'; x.lineWidth = 1.4; x.beginPath(); x.moveTo(d.x,d.y); x.lineTo(d.x+d.l*.18, d.y-d.l); x.stroke(); } });
-    // natte straat: spiegeling
-    const sp = x.createLinearGradient(0,H-60,0,H); sp.addColorStop(0,'rgba(255,83,61,.10)'); sp.addColorStop(1,'rgba(255,197,46,.06)'); x.fillStyle = sp; x.fillRect(0,H-60,W,60);
+    if (!actief || slides[huidig].id !== 's-open'){ actief = false; return; } const t = (ts - t0)/1000; frame++;
+    const z = 1 + .045*Math.min(1, t/30);   // trage camerabeweging naar voren
+    x.setTransform(z,0,0,z,(1-z)*800,(1-z)*470); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1;
+    x.drawImage(lucht,0,0);
+    const off = (t*9) % W; x.drawImage(smog,-off,0); x.drawImage(smog,W-off,0);
+    // zoeklichten vanaf de ziggurat
+    x.globalCompositeOperation = 'lighter';
+    [0,2.1].forEach(k=>{ const a = -Math.PI/2 + Math.sin(t*.23 + k)*.62, len = 1150, b = .032;
+      const g = x.createLinearGradient(ZX,ZTOP,ZX+Math.cos(a)*len,ZTOP+Math.sin(a)*len); g.addColorStop(0,'rgba(205,220,255,.13)'); g.addColorStop(1,'rgba(205,220,255,0)');
+      x.fillStyle = g; x.beginPath(); x.moveTo(ZX,ZTOP); x.lineTo(ZX+Math.cos(a-b)*len, ZTOP+Math.sin(a-b)*len); x.lineTo(ZX+Math.cos(a+b)*len, ZTOP+Math.sin(a+b)*len); x.fill(); });
+    x.globalCompositeOperation = 'source-over';
+    x.drawImage(vlakte,0,0); x.drawImage(zig,0,0);
+    x.globalCompositeOperation = 'lighter'; const bk = .5 + .5*Math.sin(t*2.2);
+    const bg = x.createRadialGradient(ZX,ZTOP-4,0,ZX,ZTOP-4,26); bg.addColorStop(0,`rgba(255,200,120,${.5+.4*bk})`); bg.addColorStop(1,'rgba(255,150,60,0)'); x.fillStyle = bg; x.fillRect(ZX-26,ZTOP-30,52,52);
+    twinkel.forEach(([tx,ty,s,p,f])=>{ x.fillStyle = `rgba(255,220,170,${.25+.5*Math.abs(Math.sin(t*f+p))})`; x.fillRect(tx,ty,s,s*.7); });
+    // vuur uit de torens
+    let gloed = 0;
+    torens.forEach(tw=>{ if (t > tw.volg){ tw.start = t; tw.volg = t + 2.6 + Math.random()*4.5; }
+      const u = t - tw.start; tw.e = u < 1.5 ? Math.sin(Math.PI*u/1.5) : 0; gloed += tw.e;
+      x.globalCompositeOperation = 'source-over'; x.fillStyle = '#040304'; x.fillRect(tw.x-3, tw.y-tw.h, 6, tw.h);
+      if (tw.e > 0){ x.globalCompositeOperation = 'lighter'; const fy = tw.y - tw.h - 10 - 26*tw.e, rr = 14 + 46*tw.e;
+        const amb = x.createRadialGradient(tw.x,fy,0,tw.x,fy,320); amb.addColorStop(0,`rgba(255,130,50,${.2*tw.e})`); amb.addColorStop(1,'rgba(255,100,30,0)'); x.fillStyle = amb; x.fillRect(tw.x-320,fy-320,640,640);
+        const fg = x.createRadialGradient(tw.x,fy,0,tw.x,fy,rr); fg.addColorStop(0,`rgba(255,240,200,${.95*tw.e})`); fg.addColorStop(.35,`rgba(255,150,50,${.75*tw.e})`); fg.addColorStop(1,'rgba(255,80,20,0)'); x.fillStyle = fg; x.fillRect(tw.x-rr,fy-rr,rr*2,rr*2);
+        flare(tw.x,fy,180*tw.e,.35*tw.e,'255,170,110'); } });
+    // een spinner glijdt traag door de smog
+    x.globalCompositeOperation = 'lighter'; const sx = W + 120 - ((t*48) % (W+360)), sy = 300 + Math.sin(t*.5)*14;
+    const sg = x.createLinearGradient(sx,0,sx+150,0); sg.addColorStop(0,'rgba(255,215,170,.45)'); sg.addColorStop(1,'rgba(255,215,170,0)'); x.strokeStyle = sg; x.lineWidth = 1.5; x.beginPath(); x.moveTo(sx,sy); x.lineTo(sx+150,sy-5); x.stroke();
+    const kg = x.createRadialGradient(sx,sy,0,sx,sy,16); kg.addColorStop(0,'rgba(255,245,225,.95)'); kg.addColorStop(1,'rgba(255,200,140,0)'); x.fillStyle = kg; x.fillRect(sx-16,sy-16,32,32);
+    flare(sx,sy,260,.32,'150,200,255'); if ((t*1.7) % 1 < .12){ x.fillStyle = 'rgba(255,60,50,.9)'; x.fillRect(sx+18,sy+3,3,3); }
+    // nevel vooraan
+    x.globalCompositeOperation = 'source-over'; x.globalAlpha = .38; const off2 = (t*22) % W; x.drawImage(smog,-off2,170); x.drawImage(smog,W-off2,170); x.globalAlpha = 1;
+    // voorgrondgebouw met het oude uithangbord dat langzaam uitdooft
+    x.fillStyle = '#030203'; x.fillRect(50,726,540,H-726); x.fillRect(50,694,160,40); x.fillRect(470,708,40,30);
+    x.fillRect(bord.x+30,bord.y,6,58); x.fillRect(bord.x+330,bord.y,6,58);
+    x.font = '800 46px "Bricolage Grotesque"'; x.textBaseline = 'alphabetic';
+    if (!letters){ letters = NAAM.split('').map((ch,i)=>({ch, x:0, sterf: i < 3 ? 1e9 : 0}));
+      const volgorde = letters.slice(3).filter(l=>l.ch !== ' ').sort(()=>rnd()-.5); volgorde.forEach((l,i)=>l.sterf = 7.5 + i*.85 + rnd()*.4); }
+    { let lx = bord.x; letters.forEach(l=>{ l.x = lx; lx += x.measureText(l.ch).width + 2; }); }
+    let brandt = 0;
+    letters.forEach(l=>{ if (l.ch === ' ') return; const u = t - l.sterf;
+      let aan = u < -.6 ? (Math.random() > .015) : u < 0 ? (Math.random() > .55) : false;
+      if (l.sterf > 1e8) aan = Math.random() > .025;
+      if (aan){ brandt++; x.fillStyle = '#ffe0d8'; x.shadowColor = '#ff533d'; x.shadowBlur = 26; x.fillText(l.ch,l.x,bord.y); x.shadowBlur = 10; x.fillText(l.ch,l.x,bord.y); x.shadowBlur = 0; }
+      else { x.fillStyle = 'rgba(48,24,26,.8)'; x.fillText(l.ch,l.x,bord.y); } });
+    if (brandt){ x.globalCompositeOperation = 'lighter'; const rg = x.createRadialGradient(bord.x+190,bord.y-10,0,bord.x+190,bord.y-10,300); rg.addColorStop(0,`rgba(255,83,61,${.022*brandt})`); rg.addColorStop(1,'rgba(255,83,61,0)'); x.fillStyle = rg; x.fillRect(bord.x-120,bord.y-310,620,620); x.globalCompositeOperation = 'source-over'; }
+    // fijne regen, hier en daar een spijkerschriftwig
+    x.globalCompositeOperation = 'lighter';
+    druppels.forEach(d=>{ d.y += d.v; d.x -= d.v*.12; if (d.y > H+40){ d.y = -40; d.x = Math.random()*W*1.15; }
+      if (d.wig){ x.save(); x.translate(d.x,d.y); x.rotate(1.69); x.fillStyle = 'rgba(255,200,120,.22)'; x.beginPath(); x.moveTo(0,-4); x.lineTo(8,0); x.lineTo(0,4); x.fill(); x.fillRect(7,-.8,12,1.6); x.restore(); }
+      else { x.strokeStyle = `rgba(200,215,235,${d.a})`; x.lineWidth = 1; x.beginPath(); x.moveTo(d.x,d.y); x.lineTo(d.x+d.l*.12, d.y-d.l); x.stroke(); } });
+    x.setTransform(1,0,0,1,0,0);
+    // dubbele belichting: het oog in de lucht
+    const ogen = sm(2.4,5.2,t);
+    if (ogen > 0){
+      const kn = t < 6.2 ? 1 : t < 6.5 ? 1-sm(6.2,6.5,t) : t < 6.66 ? 0 : t < 7.5 ? sm(6.66,7.5,t) : t < 14 ? 1 : t < 14.3 ? 1-sm(14,14.3,t) : t < 14.42 ? 0 : sm(14.42,15.3,t);
+      pupil += ((42 + Math.sin(t*.9)*2.5 - 11*Math.min(1,gloed)) - pupil)*.06;
+      tekenOog(kn, pupil, sm(8.5,10.5,t)*(.55+.45*Math.sin(t*1.3)));
+      x.globalCompositeOperation = 'screen'; x.globalAlpha = .68*ogen; x.filter = 'blur(.8px)'; x.drawImage(ef, EX-EW*ES/2, EY-EH*ES/2, EW*ES, EH*ES); x.filter = 'none'; x.globalAlpha = 1;
+      // vizier van de Voight-Kampff
+      x.globalCompositeOperation = 'source-over'; const va = sm(3.6,5.6,t)*.9, R = IR*ES + 26;
+      x.strokeStyle = `rgba(244,239,230,${.3*va})`; x.lineWidth = 1; x.beginPath(); x.arc(EX,EY,R,0,7); x.stroke();
+      for (let i = 0; i < 72; i++){ const a = i/72*Math.PI*2, l = i % 6 ? 6 : 13; x.beginPath(); x.moveTo(EX+Math.cos(a)*R, EY+Math.sin(a)*R); x.lineTo(EX+Math.cos(a)*(R+l), EY+Math.sin(a)*(R+l)); x.stroke(); }
+      [[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy])=>{ x.beginPath(); x.moveTo(EX+dx*(R+22), EY+dy*(R+22)); x.lineTo(EX+dx*(R+52), EY+dy*(R+52)); x.stroke(); });
+      x.save(); x.beginPath(); x.arc(EX,EY,R,0,7); x.clip(); const sy2 = EY - R + ((t*55) % (2*R));
+      const sl = x.createLinearGradient(0,sy2-18,0,sy2); sl.addColorStop(0,'rgba(244,239,230,0)'); sl.addColorStop(1,`rgba(244,239,230,${.16*va})`); x.fillStyle = sl; x.fillRect(EX-R,sy2-18,2*R,18); x.restore();
+      x.fillStyle = `rgba(244,239,230,${.5*va})`; x.font = '500 14px "IBM Plex Mono"'; x.textBaseline = 'middle';
+      x.fillText('V O I G H T - K A M P F F', EX + R*.72 + 18, EY + R*.72 + 26);
+    }
+    x.globalCompositeOperation = 'source-over';
+    x.drawImage(vignet,0,0);
+    x.globalAlpha = .55; x.drawImage(korrels[(frame>>1) % 4],0,0,W,H); x.globalAlpha = 1;
+    const zwart = 1 - sm(.1,2.4,t); if (zwart > 0){ x.fillStyle = `rgba(0,0,0,${zwart})`; x.fillRect(0,0,W,H); }
+    x.fillStyle = '#000'; x.fillRect(0,0,W,BAR); x.fillRect(0,H-BAR,W,BAR);
     requestAnimationFrame(teken);
   }
   // titel tikt in, letter per letter, zoals een taalmodel schrijft
-  let typTimer = null;
+  let typTimer = null, typWacht = null;
   function typ(){ const doel = 'Personeelsvergadering', el = document.getElementById('opentyp'); let i = 0; el.textContent = '';
-    clearInterval(typTimer); setTimeout(()=>{ typTimer = setInterval(()=>{ el.textContent = doel.slice(0, ++i); if (i >= doel.length){ clearInterval(typTimer); document.getElementById('s-open').classList.add('klaar'); } }, 75); }, 1400); }
+    clearInterval(typTimer); clearTimeout(typWacht); typWacht = setTimeout(()=>{ typTimer = setInterval(()=>{ el.textContent = doel.slice(0, ++i); if (i >= doel.length){ clearInterval(typTimer); document.getElementById('s-open').classList.add('klaar'); } }, 80); }, 2700); }
   handlers['s-open'] = {
     in(){ const sl = document.getElementById('s-open'); sl.classList.remove('speel','klaar'); void sl.offsetWidth; sl.classList.add('speel');
-      naamFase = 0; actief = true; t0 = performance.now(); requestAnimationFrame(teken); typ(); },
+      letters = null; r = 11; torens.forEach(tw=>{ tw.start = -9; tw.e = 0; tw.volg = .8 + Math.random()*3.5; }); pupil = 42; frame = 0;
+      actief = true; t0 = performance.now(); requestAnimationFrame(teken); typ(); },
     stap(){ actief = false; return false; }
   };
 })();
