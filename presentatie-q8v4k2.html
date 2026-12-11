@@ -881,7 +881,7 @@ const handlers = {};
 function ga(i){
   i = Math.max(0, Math.min(slides.length-1, i));
   slides[huidig].classList.remove('actief');
-  huidig = i; stap = 0;
+  huidig = i; stap = 0; klik = 0;
   const s = slides[i];
   s.querySelectorAll('.verschijn,.cirkel').forEach(e=>e.classList.remove('aan'));
   s.classList.add('actief');
@@ -890,10 +890,27 @@ function ga(i){
   document.getElementById('balk').style.width = ((i+1)/slides.length*100) + '%';
   try { history.replaceState(null,'','#'+(i+1)); } catch(e){}
 }
+/* maximaal drie klikken per dia: elke klik voert één of meer deelstappen uit */
+const KLIKPLAN = {
+  's-raadsel':[2,2], 's-tabletten':[1,1,2], 's-tijdlijn':[2,2,2], 's-talenbeleid':[1,1,2],
+  's-resultaten':[1,1,2], 's-cirkels':[2,1,1], 's-getallen':[2,1,1], 's-agent':[1,1,2],
+  's-ss-data':[1,6,5], 's-niveaus':[4,1,2], 's-workshops':[3,1], 's-afw':[1,1,2],
+  's-afw-graad':[1,2,2], 's-olb':[1,1,2]
+};
+let klik = 0;
+function deelstap(s, h){
+  if (h?.stap) return h.stap(++stap);
+  const items = s.querySelectorAll('.verschijn,.cirkel'); if (stap < items.length){ items[stap++].classList.add('aan'); return true; } return false;
+}
 function volgende(){
-  const s = slides[huidig], h = handlers[s.id];
-  if (h?.stap){ if (h.stap(++stap)) return; }
-  else { const items = s.querySelectorAll('.verschijn,.cirkel'); if (stap < items.length){ items[stap++].classList.add('aan'); return; } }
+  const s = slides[huidig], h = handlers[s.id], plan = KLIKPLAN[s.id];
+  if (plan){
+    if (klik < plan.length){ const k = plan[klik++], dia = huidig;
+      deelstap(s, h); for (let j=1;j<k;j++) setTimeout(()=>{ if (huidig === dia) deelstap(s, h); }, j*260);
+      return; }
+    ga(huidig+1); return;
+  }
+  if (deelstap(s, h)) return;
   ga(huidig+1);
 }
 addEventListener('keydown', e=>{
