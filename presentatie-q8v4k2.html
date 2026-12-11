@@ -232,12 +232,7 @@ h2{font-size:72px;margin-bottom:34px}
 #tgat{position:absolute;top:474px;height:22px;background:repeating-linear-gradient(45deg,#d9a066,#d9a066 8px,var(--papier) 8px,var(--papier) 14px);border:1.5px solid var(--lijn);width:0;transition:width 1.2s cubic-bezier(.2,.9,.3,1)}
 #tgatlabel{position:absolute;top:530px;font:700 22px "IBM Plex Mono";opacity:0;transition:opacity .5s .8s;text-align:center;width:330px;transform:translateX(-50%)}
 #tgatlabel.aan{opacity:1}
-/* ea-nasir */
-.eawrap{display:grid;grid-template-columns:470px 1fr;gap:70px;align-items:start}
-.brief p{font-size:33px;line-height:1.4;margin:0 0 20px}
-.brief .wie{font:700 20px "IBM Plex Mono";text-transform:uppercase;letter-spacing:.05em;color:var(--grijs);margin-bottom:10px}
 .zak{background:var(--geel);padding:0 6px}
-.eafeit{border-left:8px solid var(--rood);padding:6px 0 6px 22px;font-size:27px;line-height:1.4;margin:0;max-width:760px;order:-1}
 /* zaakvak-woorden */
 .woordtab{display:grid;grid-template-columns:260px 1fr 1fr;border-top:2px solid var(--lijn);margin-top:6px}
 .woordtab > div{padding:9px 18px;border-bottom:1px solid var(--lijn);font-size:26px;line-height:1.25;display:flex;flex-direction:column;justify-content:center}
@@ -263,26 +258,6 @@ h2{font-size:72px;margin-bottom:34px}
 .agenda div{font:500 18px "IBM Plex Mono";border:1.5px solid var(--lijn);padding:8px 12px;background:var(--papier);white-space:nowrap}
 .agenda b{font-weight:700}
 
-/* ruzie nanni / ea-nasir */
-#ruzie{margin-top:-30px}
-#ruzie g{transform-box:fill-box}
-#ruzie #nanni{transform-origin:50% 100%}
-#ruzie #ballon{transform-origin:10% 100%;transform:scale(0);opacity:0}
-#ruzie .puf{opacity:0;transform-box:fill-box;transform-origin:center}
-#ruzie.speel #nanni{animation:tier .9s ease-in-out .3s 3 both}
-#ruzie.speel #ballon{animation:ballon .45s cubic-bezier(.2,1.6,.4,1) .5s forwards}
-#ruzie.speel .puf{animation:stoom 1.6s ease-out infinite}
-#ruzie.speel .puf:nth-child(2){animation-delay:.5s}
-#ruzie.speel .puf:nth-child(3){animation-delay:1s}
-#ruzie.speel #zweet{animation:zweet 1.4s ease-in 1s infinite}
-#ruzie.speel #staaf{transform-origin:50% 50%;animation:wiebel 2.4s ease-in-out 1.2s infinite}
-#ruzie.speel #eanasir{transform-origin:50% 100%;animation:krimp .6s ease-out .9s both}
-@keyframes tier{0%,100%{transform:none}20%{transform:translateY(-14px) rotate(-3deg)}40%{transform:translateY(0) rotate(2deg)}60%{transform:translateY(-8px) rotate(-2deg)}80%{transform:rotate(1deg)}}
-@keyframes ballon{to{transform:scale(1);opacity:1}}
-@keyframes stoom{0%{opacity:0;transform:translateY(10px) scale(.5)}30%{opacity:1}100%{opacity:0;transform:translateY(-40px) scale(1.4)}}
-@keyframes zweet{0%{transform:translateY(0);opacity:1}80%{opacity:1}100%{transform:translateY(40px);opacity:0}}
-@keyframes wiebel{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
-@keyframes krimp{to{transform:scaleY(.96) translateX(6px)}}
 
 /* hospiteerdagen */
 .hospwrap{display:grid;grid-template-columns:470px 1fr;gap:44px;align-items:center;margin-top:0}
@@ -347,20 +322,6 @@ h2{font-size:72px;margin-bottom:34px}
 .olbnotitie p{font:700 20px "IBM Plex Mono";margin:0}
 .olbnoot{font-size:25px;line-height:1.4;margin:40px 0 0;border-left:8px solid var(--groen);padding-left:20px}
 
-/* ea-nasir: foto met bewerking */
-.eafoto{position:relative;width:470px;height:620px;border:2px solid var(--lijn);box-shadow:none;background:#5b5b5b;overflow:hidden;margin-top:-6px}
-.eafoto img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
-.eastempel{position:absolute;top:60px;right:24px;font:800 40px "Bricolage Grotesque";color:var(--rood);border:6px solid var(--rood);padding:2px 16px;transform:rotate(12deg) scale(2.2);opacity:0;background:rgba(255,255,255,.75);transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s}
-#s-eanasir.gestempeld .eastempel{transform:rotate(12deg) scale(1);opacity:1}
-.eabron{position:absolute;left:0;right:0;bottom:0;font:500 13px "IBM Plex Mono";color:#fff;background:rgba(0,0,0,.55);padding:5px 10px}
-.eareview{position:relative;z-index:2;border:1.5px solid var(--lijn);background:var(--paneel);padding:26px 30px;box-shadow:none;max-width:800px;margin:70px 0 0 -150px}
-.eakop{display:flex;gap:16px;align-items:center}
-.eaav{width:58px;height:58px;border-radius:50%;background:var(--blauw);color:#fff;font:800 30px "Bricolage Grotesque";display:flex;align-items:center;justify-content:center;border:1.5px solid var(--lijn)}
-.eakop b{display:block;font:800 30px "Bricolage Grotesque"}
-.eakop small{font:500 18px "IBM Plex Mono";color:var(--grijs)}
-.easterren{font-size:54px;letter-spacing:6px;color:#d8d0c2;margin:14px 0 6px}
-.easterren .vol{color:var(--geel);-webkit-text-stroke:2px var(--inkt)}
-.eareview p{font-size:30px;line-height:1.4;margin:0}
 
 /* zaakvak: vlotte cascade */
 #s-zaakvak .zv{opacity:0;transform:translateX(-14px);transition:opacity .4s,transform .4s}
@@ -398,7 +359,7 @@ h1 .mark,h2 .mark{text-shadow:0 0 22px rgba(255,190,92,.16)}
 .noot{color:var(--zacht)}
 #voet{color:var(--grijs)}
 #balk{height:4px;background:linear-gradient(90deg,var(--cyaan),var(--roos))}
-.eafeit,.hospdank,.olbnoot,.vgdank{border-left-width:4px}
+.hospdank,.olbnoot,.vgdank{border-left-width:4px}
 .tw{background:rgba(255,255,255,.035);color:var(--grijs)}
 /* resultaten */
 .bol{border:2px solid var(--lijn2);background:transparent}
@@ -472,12 +433,6 @@ h1 .mark,h2 .mark{text-shadow:0 0 22px rgba(255,190,92,.16)}
 #tlijn line{stroke:var(--lijn2)}
 #tlijn polygon{fill:var(--lijn2)}
 #tlijn text{fill:var(--grijs)}
-/* ea-nasir */
-.eastempel{color:var(--roos);border-color:var(--roos);background:rgba(10,12,18,.72)}
-.eareview{background:rgba(16,20,29,.96)}
-.eaav{background:var(--g-cyaan);color:var(--donker);border:0}
-.easterren{color:rgba(255,255,255,.2)}
-.easterren .vol{color:var(--amber);-webkit-text-stroke:0}
 /* zaakvak, talenbeleid, vakgroepen */
 .zak{background:none;color:var(--amber);padding:0}
 .woordtab .les{background:var(--paneel)}
@@ -519,6 +474,94 @@ h1 .mark,h2 .mark{text-shadow:0 0 22px rgba(255,190,92,.16)}
 #s-open.speel #opentitel{opacity:1}
 #opentitel{opacity:0;transition:opacity 2.4s 2.2s;font:800 96px "Bricolage Grotesque";color:#f1ece3;letter-spacing:-.03em;margin:22px 0 0;line-height:1;min-height:96px;text-shadow:0 0 30px rgba(0,0,0,.85),0 0 60px rgba(0,0,0,.6)}
 #s-open ~ #voet{color:#555}
+/* ===== onderwijspact ===== */
+.pvb{position:absolute;top:88px;right:120px;font:700 15px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);border:1.5px solid var(--amber);padding:5px 12px}
+.prij{display:grid;grid-template-columns:150px 1fr;gap:30px;align-items:start;margin-top:44px}
+.plabel{font:700 17px "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--grijs);padding-top:12px}
+.pchips{display:flex;gap:14px;flex-wrap:wrap}
+.pchips span{font:700 27px "Bricolage Grotesque";color:var(--wit);border:1.5px solid var(--lijn2);background:var(--paneel);padding:10px 20px}
+.ptijd{position:relative;height:104px;margin-right:6px}
+.plijn{position:absolute;left:0;right:0;top:42px;height:2px;background:var(--lijn2)}
+.pmoment{position:absolute;top:0}
+.pmoment::before{content:"";position:absolute;left:-9px;top:34px;width:18px;height:18px;border-radius:50%;background:var(--amber)}
+.pmoment b{display:block;font:700 20px "IBM Plex Mono",monospace;color:var(--cyaan);white-space:nowrap}
+.pmoment span{display:block;margin-top:34px;font-size:24px;white-space:nowrap;color:var(--tekst)}
+.pmoment span small{display:block;font:500 17px "IBM Plex Mono",monospace;color:var(--grijs);margin-top:4px}
+.pmoment.eind{transform:translateX(-100%);text-align:right}
+.pmoment.eind::before{left:auto;right:-9px}
+.pgeldtitel{font-size:27px;margin:4px 0 14px;color:var(--tekst)}
+.pgeldtitel b{color:var(--amber)}
+.pgeldtitel small{font:500 17px "IBM Plex Mono",monospace;color:var(--grijs);margin-left:8px}
+.pbalk{display:flex;gap:2px;height:46px;transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.3,0,.2,1) .2s}
+.prij.aan .pbalk{transform:none}
+.pbalk div{min-width:0}
+.pbalk .k{background:var(--g-amber);border-radius:4px 0 0 4px}
+.pbalk .b{background:var(--g-cyaan)}
+.pbalk .r{background:repeating-linear-gradient(45deg,rgba(169,176,189,.45) 0 6px,rgba(169,176,189,.12) 6px 12px);border-radius:0 4px 4px 0}
+.pbalklab{display:flex;gap:2px;margin-top:10px}
+.pbalklab div{min-width:0;font:500 18px "IBM Plex Mono",monospace;color:var(--zacht);white-space:nowrap}
+.pbalklab b{display:block;font:800 32px "Bricolage Grotesque";color:var(--wit);line-height:1.05}
+.pnoot{position:absolute;left:120px;bottom:44px;color:var(--grijs);font-size:17px;max-width:1300px;margin:0}
+.pkaarten{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.pkaart{border:1.5px solid var(--a,var(--lijn));background:var(--ta,var(--paneel));padding:22px 28px}
+.pkaart b{display:block;font:800 62px "Bricolage Grotesque";line-height:1;color:var(--a,var(--wit))}
+.pkaart h4{font:800 28px "Bricolage Grotesque";margin:12px 0 6px;line-height:1.1;color:var(--wit)}
+.pkaart p{font-size:23px;line-height:1.4;margin:0;color:var(--tekst)}
+.pkaart.breed{grid-column:span 2}
+.pkaart.breed p{margin-top:12px}
+.ponzeker{display:inline-block;margin-top:14px;font:700 16px "IBM Plex Mono",monospace;color:var(--donker);background:var(--amber);padding:4px 10px}
+.pduo{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.pduo .paneel p{margin-top:0}
+.penook{margin-top:34px;display:flex;gap:18px;align-items:stretch}
+.penook b{font:700 17px "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--grijs);padding-top:16px;min-width:96px}
+.penook span{flex:1;border:1.5px solid var(--lijn);background:var(--paneel);padding:14px 20px;font-size:24px;line-height:1.35}
+.pgeld{display:grid;grid-template-columns:420px 70px 1fr;gap:20px;align-items:center;margin-top:4px}
+.ppijl{font:800 54px "Bricolage Grotesque";color:var(--grijs);text-align:center;opacity:0;transition:opacity .5s .3s}
+#s-pact-geld.f1 .ppijl{opacity:1}
+.pstraks{opacity:0;transition:opacity .5s .4s;padding:0 0 10px}
+#s-pact-geld.f1 .pstraks{opacity:1}
+#pstroom{display:grid;grid-template-columns:repeat(8,34px);gap:10px;margin-top:12px}
+#pstroom i{display:block;height:34px;border-radius:4px;background:var(--grijs);opacity:.5;transition:transform .8s cubic-bezier(.5,0,.3,1),opacity .8s}
+#s-pact-geld.f1 #pstroom i{transform:translateX(26px) scale(.82);opacity:.16}
+.pstromen p{font:500 21px "IBM Plex Mono",monospace;color:var(--zacht);margin:16px 0 0;transition:opacity .6s}
+#s-pact-geld.f1 .pstromen p{opacity:.6}
+.penv{display:grid;gap:14px}
+.env{border:1.5px solid var(--a);background:var(--ta);padding:22px 28px;opacity:0;transform:translateX(-30px);transition:opacity .5s .5s,transform .5s .5s}
+.env b{font:800 34px "Bricolage Grotesque";color:var(--a)}
+#s-pact-geld.f1 .env{opacity:1;transform:none}
+#s-pact-geld.f1 .env:nth-child(3){transition-delay:.65s}
+#s-pact-geld.f1 .env:nth-child(4){transition-delay:.8s}
+.pslot{position:relative;height:30px;margin:-4px 0;opacity:0;transition:opacity .5s}
+.pslot::before{content:"";position:absolute;left:0;right:0;top:14px;border-top:3px dashed var(--roos)}
+.pslot span{position:absolute;left:24px;top:0;font:700 17px "IBM Plex Mono",monospace;color:var(--donker);background:var(--roos);padding:3px 10px}
+#s-pact-geld.f2 .pslot{opacity:1}
+.pkeuze{font-size:28px;line-height:1.4;margin:38px 0 0;border-left:4px solid var(--amber);padding-left:22px;max-width:1300px}
+.pkeuze b{color:var(--amber)}
+.pvragen{display:grid;grid-template-columns:1fr 1fr;gap:18px 26px}
+.pvraag{display:flex;gap:18px;align-items:flex-start;border:1.5px solid var(--lijn);background:var(--paneel);padding:18px 22px}
+.pvraag .q{flex:none;width:44px;height:44px;border-radius:50%;background:var(--amber);color:var(--donker);display:flex;align-items:center;justify-content:center;font:800 26px "Bricolage Grotesque"}
+.pvraag b{display:block;font:800 28px "Bricolage Grotesque";line-height:1.15;color:var(--wit)}
+.pvraag small{display:block;font-size:21px;line-height:1.4;color:var(--zacht);margin-top:6px}
+.pvraag:last-child{grid-column:span 2}
+.plijst{margin:0;padding-left:26px;font-size:25px;line-height:1.4}
+.plijst li{margin-bottom:10px}
+.plijst.open{list-style:none;padding-left:0}
+.plijst.open li{position:relative;padding-left:40px}
+.plijst.open li::before{content:"?";position:absolute;left:0;top:2px;width:28px;height:28px;border-radius:50%;background:var(--amber);color:var(--donker);font:800 18px/28px "Bricolage Grotesque";text-align:center}
+.pvraagmij{font-size:28px;line-height:1.4;margin:34px 0 0;border-left:4px solid var(--amber);padding-left:22px}
+.pvraagmij b{color:var(--amber)}
+.pbronnen{position:absolute;left:120px;right:120px;bottom:40px;font:500 15px "IBM Plex Mono",monospace;color:var(--grijs);margin:0}
+
+/* ===== sprekersnotities ===== */
+.notities{display:none}
+#notitiepaneel{position:fixed;left:0;right:0;bottom:0;max-height:40vh;overflow:auto;background:rgba(8,10,16,.97);color:#E6E3DC;border-top:2px solid #5EDCEC;font:400 20px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:16px 28px 20px;z-index:50;display:none}
+#notitiepaneel.open{display:block}
+#notitiepaneel .nkop{font:700 14px "IBM Plex Mono",monospace;color:#5EDCEC;letter-spacing:.08em;text-transform:uppercase}
+#notitiepaneel h2{font-size:24px;margin:6px 0 10px;color:#fff}
+#notitiepaneel p{margin:0 0 10px}
+#notitiepaneel .klik{font:700 14px "IBM Plex Mono",monospace;color:#5EDCEC;margin-right:8px}
+#notitiepaneel b{color:#FFBE5C}
+#notitiepaneel .nvolg,#notitiepaneel .bron{color:#A9B0BD;font-size:16px}
 </style>
 </head>
 <body>
@@ -568,7 +611,7 @@ h1 .mark,h2 .mark{text-shadow:0 0 22px rgba(255,190,92,.16)}
 </section>
 
 <!-- T3 tijdlijn -->
-<section class="slide" id="s-tijdlijn">
+<section class="slide-uit" id="s-tijdlijn" style="display:none">
   <div><span class="kicker">Eerst tellen, dan pas vertellen</span></div>
   <h2>Gilgamesj kwam pas veel later</h2>
   <svg id="tlijn" viewBox="0 0 1600 900"><line x1="120" y1="485" x2="420" y2="485" stroke="#1b1b1b" stroke-width="4" stroke-dasharray="4 10"/><text x="436" y="494" font-family="IBM Plex Mono" font-weight="700" font-size="26">//</text><line x1="480" y1="485" x2="1480" y2="485" stroke="#1b1b1b" stroke-width="4"/><polygon points="1480,473 1504,485 1480,497" fill="#1b1b1b"/></svg>
@@ -582,30 +625,6 @@ h1 .mark,h2 .mark{text-shadow:0 0 22px rgba(255,190,92,.16)}
   <div class="tpunt onder" style="left:960px;top:580px"><span class="jaar">ca. 2600 v.C.</span><h3>De eerste literatuur</h3><p>spreuken, hymnes en wijze raad</p></div>
   <div class="tstip" style="left:1180px"></div>
   <div class="tpunt boven" style="left:1180px"><span class="jaar">ca. 2100 v.C.</span><h3>Gilgamesj</h3><p>de eerste verhalen over de koning van Uruk, het oudste grote verhaal ter wereld</p></div>
-  <div class="tstip" style="left:1355px"></div>
-  <div class="tpunt onder" style="left:1360px;top:500px;width:300px"><span class="jaar">ca. 1750 v.C.</span><h3>Ea-nasir</h3><p>de oudste klachtbrief van een klant…</p></div>
-</section>
-
-<!-- T4 ea-nasir -->
-<section class="slide" id="s-eanasir">
-  <div><span class="kicker">Ur, ca. 1750 v.C.</span></div>
-  <h2>De oudste klantenklacht ter wereld</h2>
-  <div class="eawrap">
-    <div class="eafoto">
-      <img id="eaimg" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Complaint_tablet_to_Ea-Nasir_2020.jpg/1280px-Complaint_tablet_to_Ea-Nasir_2020.jpg" alt="Kleitablet met de klacht aan Ea-nasir" onerror="this.style.display='none';document.getElementById('eanood').style.display='block';document.querySelector('.eabron').style.display='none'">
-      <svg class="klei" id="eanood" viewBox="0 0 500 520" width="440" height="460" style="display:none;margin:60px auto 0"></svg>
-      <div class="eastempel">KLACHT</div>
-      <div class="eabron">Foto: Zunkir, CC BY-SA 4.0 · bewerkt · British Museum</div>
-    </div>
-    <div style="display:flex;flex-direction:column">
-      <div class="eareview verschijn">
-        <div class="eakop"><span class="eaav">N</span><div><b>Nanni</b><small>klant van Ea-nasir Koperhandel</small></div></div>
-        <div class="easterren"><span class="vol">★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
-        <p>“Slechte koperstaven geleverd. Mijn boodschapper werd onbeleefd weggestuurd. <b>Ik wil mijn geld terug!</b>”</p>
-      </div>
-      <p class="eafeit verschijn">Een klacht in klei: zo'n 3.800 jaar oud, en nog altijd herkenbaar. Ea-nasir bewaarde de klachten zelf, bij hem thuis.</p>
-    </div>
-  </div>
 </section>
 
 <!-- T5 zaakvak -->
@@ -964,6 +983,144 @@ h1 .mark,h2 .mark{text-shadow:0 0 22px rgba(255,190,92,.16)}
   <p class="noot" style="position:absolute;left:120px;bottom:44px;color:var(--grijs);font-size:17px;max-width:1300px">September–november. D = doorstroom · DF = dubbele finaliteit · A = arbeidsmarkt.</p>
 </section>
 
+<!-- ===== LUIK 3: ONDERWIJSPACT ===== -->
+<!-- P1 wat is het onderwijspact -->
+<section class="slide" id="s-pact">
+  <div><span class="kicker">Onderwijspact · goedgekeurd op 11 december 2026</span></div>
+  <span class="pvb">onder voorbehoud</span>
+  <h2>Bijna 200 maatregelen, <span class="mark">stap voor stap</span></h2>
+  <div class="prij verschijn">
+    <div class="plabel">wie</div>
+    <div class="pchips"><span>minister Demir</span><span>4 onderwijsvakbonden</span><span>5 koepels, ook het GO!</span></div>
+  </div>
+  <div class="prij verschijn">
+    <div class="plabel">wanneer</div>
+    <div class="ptijd">
+      <div class="plijn"></div>
+      <div class="pmoment" style="left:0%"><b>11/12/2026</b><span>akkoord<small>decreet volgt nog</small></span></div>
+      <div class="pmoment" style="left:18%"><b>sept 2027</b><span>nieuwe personeelsregels</span></div>
+      <div class="pmoment" style="left:44%"><b>sept 2028</b><span>extra geld</span></div>
+      <div class="pmoment eind" style="left:100%"><b>uiterlijk 2031</b><span>volledige hervorming</span></div>
+    </div>
+  </div>
+  <div class="prij verschijn">
+    <div class="plabel">hoeveel</div>
+    <div>
+      <p class="pgeldtitel"><b>tot 209 miljoen euro</b> extra per jaar, vanaf september 2028 <small>(in miljoen euro)</small></p>
+      <div class="pbalk"><div class="k" style="flex:156"></div><div class="b" style="flex:32"></div><div class="r" style="flex:21"></div></div>
+      <div class="pbalklab"><div style="flex:156"><b>156</b>kleuteronderwijs</div><div style="flex:32"><b>32</b>basisscholen</div><div style="flex:21"><b>21</b>overige</div></div>
+    </div>
+  </div>
+  <p class="noot pnoot">De volledige tekst van het pact is nog niet publiek. Alles komt uit de berichtgeving van 11 december 2026.</p>
+  <aside class="notities">
+    <p><span class="klik">Bij het openen</span> Vrijdag 11 december keurde de Vlaamse regering het onderwijspact goed. Belangrijk vooraf: de volledige tekst is nog niet publiek. Alles wat ik vandaag vertel, komt uit de berichtgeving van die dag. Er moet ook nog een decreet komen.</p>
+    <p><span class="klik">Klik 1 · wie</span> Het is een akkoord tussen minister Demir, de vier onderwijsvakbonden en de vijf koepels, ook het GO!. Samen bijna 200 maatregelen.</p>
+    <p><span class="klik">Klik 2 · wanneer</span> Nieuwe personeelsregels vanaf september 2027, extra geld vanaf september 2028, de volledige hervorming uiterlijk in 2031.</p>
+    <p><span class="klik">Klik 3 · hoeveel</span> Tot 209 miljoen euro extra per jaar vanaf september 2028. Daarvan gaat <b>156 miljoen naar het kleuteronderwijs</b> (70% voor lesgeven, 30% voor ondersteuning) en <b>32 miljoen naar de basisscholen</b>, voor administratieve en organisatorische ondersteuning.</p>
+  </aside>
+</section>
+
+<!-- P2 wat verandert er voor leerkrachten -->
+<section class="slide" id="s-pact-lk">
+  <div><span class="kicker">Onderwijspact · voor jullie als leerkracht</span></div>
+  <span class="pvb">onder voorbehoud</span>
+  <h2>Wat verandert er voor <span class="mark">jullie</span>?</h2>
+  <div class="pkaarten">
+    <div class="pkaart verschijn" style="--a:var(--amber);--ta:var(--t-amber)"><b>2 uur</b><h4>op school beschikbaar</h4><p>voor schoolgebonden taken</p><span class="ponzeker">? details nog onbekend</span></div>
+    <div class="pkaart verschijn" style="--a:var(--cyaan);--ta:var(--t-cyaan)"><b>1 school</b><h4>voor starters</h4><p>zo veel mogelijk een volledig schooljaar, met begeleiding. Na 2 schooljaren in principe een TADD.</p></div>
+    <div class="pkaart verschijn" style="--a:var(--mint);--ta:var(--t-mint)"><b>vast</b><h4>De vaste benoeming blijft</h4><p>De 38-urenweek komt er niet.</p></div>
+    <div class="pkaart verschijn" style="--a:var(--lila);--ta:var(--t-lila)"><b>71 → 5</b><h4>ambten</h4></div>
+    <div class="pkaart breed verschijn"><b>minder planlast</b><p>Geen dossiers meer voor een doorlichting, geen onderwijsdoelen per les of toets. De inspectie kijkt naar resultaten en het dagelijkse werk.</p></div>
+  </div>
+  <aside class="notities">
+    <p><span class="klik">Klik 1 · 2 uur en starters</span> Leerkrachten moeten voortaan 2 uur op school beschikbaar blijven voor schoolgebonden taken. De details ken ik nog niet: is dat per week? Wordt het vergoed? Mag dat ook studie of opvang zijn?</p>
+    <p>Starters krijgen zo veel mogelijk van bij het begin een volledig schooljaar in één school, met begeleiding op maat. Na twee schooljaren tijdelijke aanstellingen hebben ze in principe recht op een tijdelijke aanstelling van doorlopende duur (TADD), tenzij de evaluatie dat verhindert.</p>
+    <p><span class="klik">Klik 2 · benoeming en ambten</span> De vaste benoeming blijft bestaan. De 38-urenweek komt er niet. Het aantal ambten gaat van 71 naar 5.</p>
+    <p><span class="klik">Klik 3 · planlast</span> Geen aparte dossiers meer voor een doorlichting, en geen onderwijsdoelen meer per les of toets aanduiden. De inspectie kijkt meer naar leerresultaten en het dagelijkse schoolwerk. Minder projecten en campagnes, maar uitstappen met een duidelijke onderwijskundige meerwaarde blijven.</p>
+  </aside>
+</section>
+
+<!-- P3 afwezigheden, vervanging en studie -->
+<section class="slide" id="s-pact-afw">
+  <div><span class="kicker">Onderwijspact · afwezigheden en vervanging</span></div>
+  <span class="pvb">onder voorbehoud</span>
+  <h2>Doel: <span class="mark">minder studie</span>, vlotter vervangen</h2>
+  <div class="pduo">
+    <div class="paneel verschijn" style="--a:var(--cyaan);--ta:var(--t-cyaan)"><h3>Vervangingsgeld in september</h3><p>Een groot deel krijgen we al bij de start van het schooljaar. Extra geld kan bij uitzonderlijk veel afwezigen.</p></div>
+    <div class="paneel verschijn" style="--a:var(--amber);--ta:var(--t-amber)"><h3>Nieuw: de connect-leerkracht</h3><p>Ervaren en vrijwillig, met een extra vergoeding. Springt regionaal in bij afwezigheden en helpt tussendoor leerlingen en collega's.</p></div>
+  </div>
+  <div class="penook verschijn"><b>en ook</b><span>De klassenraad beslist zelf over een tijdelijke of definitieve uitsluiting.</span><span>Agressie of bedreigingen tegen personeel worden aan de politie gemeld.</span></div>
+  <aside class="notities">
+    <p><span class="klik">Bij het openen</span> Dit sluit aan bij de cijfers over afwezigheden en te laat komen van daarnet. Het pact wil dat leerlingen minder uren in de studie doorbrengen.</p>
+    <p><span class="klik">Klik 1 · vervangingsgeld</span> Scholen krijgen een groot deel van het vervangingsgeld al bij het begin van het schooljaar, en kunnen bijkomend geld vragen als er uitzonderlijk veel leerkrachten afwezig zijn.</p>
+    <p><span class="klik">Klik 2 · connect-leerkracht</span> Een nieuwe functie. Ervaren leerkrachten kunnen vrijwillig instappen, krijgen een extra vergoeding en springen regionaal in bij afwezigheden. Tussen hun vervangingen door ondersteunen ze leerlingen en collega's.</p>
+    <p><span class="klik">Klik 3 · en ook</span> De klassenraad kan voortaan zelf beslissen over een tijdelijke of definitieve uitsluiting van een leerling. Agressie of bedreigingen tegen onderwijspersoneel worden aan de politie gemeld.</p>
+  </aside>
+</section>
+
+<!-- P4 geld en organisatie -->
+<section class="slide" id="s-pact-geld">
+  <div><span class="kicker">Onderwijspact · geld en organisatie van de school</span></div>
+  <span class="pvb">onder voorbehoud</span>
+  <h2>38 geldstromen worden <span class="mark">3 enveloppen</span></h2>
+  <div class="pgeld">
+    <div class="pstromen"><div class="plabel">nu</div><div id="pstroom"></div><p>38 aparte geldstromen</p></div>
+    <div class="ppijl">→</div>
+    <div><div class="plabel pstraks">straks</div><div class="penv">
+      <div class="env" style="--a:var(--cyaan);--ta:var(--t-cyaan)"><b>Lesgeven</b></div>
+      <div class="pslot"><span>✕ geen geld verschuiven, ook niet omgekeerd</span></div>
+      <div class="env" style="--a:var(--amber);--ta:var(--t-amber)"><b>Ondersteuning in en rond de klas</b></div>
+      <div class="env" style="--a:var(--lila);--ta:var(--t-lila)"><b>Organisatie van de school</b></div>
+    </div></div>
+  </div>
+  <p class="pkeuze verschijn">Meer vrijheid binnen de enveloppen, maar ook <b>moeilijkere keuzes</b>: een extra zorgleerkracht of een secretariaatsmedewerker?</p>
+  <aside class="notities">
+    <p><span class="klik">Klik 1 · enveloppen</span> Vandaag zijn er 38 aparte geldstromen. Die worden 3 enveloppen: lesgeven, ondersteuning in en rond de klas, en de organisatie van de school.</p>
+    <p><span class="klik">Klik 2 · slot</span> Geld voor lesgeven mag niet naar ondersteuning of administratie, en omgekeerd ook niet.</p>
+    <p><span class="klik">Klik 3 · keuzes</span> Binnen de enveloppen krijgen we meer vrijheid, maar ook moeilijkere keuzes. Bijvoorbeeld: kiezen we voor een extra zorgleerkracht, of voor een secretariaatsmedewerker? Hoe we de enveloppen moeten verantwoorden, is nog niet bekend.</p>
+  </aside>
+</section>
+
+<!-- P5 mijn vragen -->
+<section class="slide" id="s-pact-vragen">
+  <div><span class="kicker">Onderwijspact · mijn vragen</span></div>
+  <span class="pvb">onder voorbehoud</span>
+  <h2>Waar botst het met <span class="mark">wat al loopt</span>?</h2>
+  <div class="pvragen">
+    <div class="pvraag verschijn"><span class="q">?</span><div><b>Professionaliseren, maar wanneer?</b><small>Geen pedagogische studiedagen meer in het secundair, en nascholing mag geen lesuitval geven.</small></div></div>
+    <div class="pvraag verschijn"><span class="q">?</span><div><b>Minder studie, maar wie vangt op?</b><small>Opvang is verplicht, en de 1ste en 2de graad mogen niet vroeger naar huis.</small></div></div>
+    <div class="pvraag verschijn"><span class="q">?</span><div><b>Een zwaardere klassenraad, met minder tijd?</b><small>50 in plaats van 60 evaluatiedagen, maar wel beslissen over uitsluiting.</small></div></div>
+    <div class="pvraag verschijn"><span class="q">?</span><div><b>Vervangingsgeld, maar waar zijn de kandidaten?</b><small>Niets specifiek voor Brussel.</small></div></div>
+    <div class="pvraag verschijn"><span class="q">?</span><div><b>En het secundair?</b><small>Het meeste extra geld gaat naar het kleuter- en lager onderwijs.</small></div></div>
+  </div>
+  <aside class="notities">
+    <p><span class="klik">Bij het openen</span> Dit zijn mijn vragen. Geen politiek oordeel, wel plaatsen waar het pact botst met maatregelen die al lopen.</p>
+    <p><span class="klik">Klik 1 · professionaliseren</span> Het pact wil meer professionalisering. Maar sinds september 2026 zijn de pedagogische studiedagen in het secundair afgeschaft, en mag professionalisering geen lesuitval veroorzaken. Het lager hield anderhalve dag voor de nieuwe minimumdoelen, het secundair niet, terwijl er in oktober 2026 ook nieuwe minimumdoelen voor het secundair kwamen. Wie tijdens de schooluren nascholing volgt, stuurt zijn klas naar de studie.</p>
+    <p><b>Opvang</b> Sinds dit schooljaar is zinvolle opvang verplicht, en leerlingen van de 1ste en 2de graad mogen niet meer vroeger naar huis of later naar school als het eerste of laatste lesuur uitvalt. Dat geeft meer studie. Het pact belooft nu minder studie, maar wie vangt die leerlingen op? Waarschijnlijk dezelfde leerkrachten, via die 2 beschikbare uren.</p>
+    <p><span class="klik">Klik 2 · klassenraad</span> Er zijn minder evaluatiedagen (van 60 naar 50) en minder leerkrachten moeten verplicht op de klassenraad aanwezig zijn. Tegelijk krijgt de klassenraad wel de zwaardere beslissing om leerlingen uit te sluiten.</p>
+    <p><b>Vervanging</b> Vervangingsgeld in september helpt pas als er sollicitanten zijn. Vrijwillige pools, zoals het vroegere lerarenplatform, raakten net in de steden het minst gevuld. Er is niets specifiek voor Brussel; een Brusselpremie werd eerder afgewezen.</p>
+    <p><span class="klik">Klik 3 · secundair</span> Het meeste extra geld gaat naar het kleuter- en lager onderwijs. Voor het secundair zie ik weinig nieuw geld.</p>
+  </aside>
+</section>
+
+<!-- P6 wat weten we nog niet, wat doe ik -->
+<section class="slide" id="s-pact-verder">
+  <div><span class="kicker">Onderwijspact · hoe gaat het verder?</span></div>
+  <h2>Wat we nog niet weten, en <span class="mark">wat ik doe</span></h2>
+  <div class="pduo">
+    <div class="paneel verschijn"><h3>Nog niet duidelijk</h3><ul class="plijst open"><li>wat die 2 uur precies inhouden</li><li>wat specifiek geldt voor het secundair en voor Brussel</li><li>hoe we de enveloppen moeten verantwoorden</li><li>het decreet zelf</li></ul></div>
+    <div class="paneel verschijn" style="--a:var(--cyaan);--ta:var(--t-cyaan)"><h3>Volgende stappen</h3><ul class="plijst"><li>De minister geeft toelichting in het parlement.</li><li>De ronde van de directeurs komt dit jaar vroeger dan mei of juni.</li><li>Zodra de volledige tekst er is, bezorg ik jullie meer informatie.</li></ul></div>
+  </div>
+  <p class="pvraagmij verschijn">Vragen of bezorgdheden? <b>Kom ermee naar mij.</b> Ik geef ze door via onze scholengroep.</p>
+  <p class="pbronnen">Bronnen: BRUZZ/Belga en VRT NWS (11/12/2026) · P-magazine · VRT NWS (14/12/2025 en 16/05/2026) · Vlaams Parlement, plenaire vergadering van 9/12/2026</p>
+  <aside class="notities">
+    <p><span class="klik">Klik 1 · nog niet duidelijk</span> Wat die 2 uur precies inhouden, welke maatregelen specifiek gelden voor het secundair en voor Brussel, hoe de verantwoording van de enveloppen eruitziet, en de decretale uitwerking.</p>
+    <p><span class="klik">Klik 2 · volgende stappen</span> De minister geeft toelichting in het parlement, en de ronde van de directeurs komt dit jaar vroeger dan mei of juni. Ik bezorg jullie meer informatie zodra de volledige tekst er is.</p>
+    <p><span class="klik">Klik 3 · vragen</span> Vragen en bezorgdheden mogen naar mij, zodat ik ze via onze scholengroep kan doorgeven.</p>
+    <p class="bron">Bronnen: BRUZZ/Belga, 11/12/2026, "Demir stelt 'Onderwijspact' voor" (bruzz.be) · VRT NWS, 11/12/2026, "Kleinere kleuterklassen en leerkrachten 2 uur langer op school" · P-magazine, "Demir heeft haar onderwijspact, maar de grote heilige huisjes blijven overeind" · VRT NWS, 14/12/2025 (pedagogische studiedagen en verplichte opvang) en 16/05/2026 (leerlingen niet meer vroeger naar huis) · Vlaams Parlement, plenaire vergadering 9/12/2026 (actuele vragen over het onderwijspact).</p>
+  </aside>
+</section>
+
 <!-- 11 slot -->
 <!-- OLB-dag -->
 <section class="slide" id="s-olb">
@@ -1045,6 +1202,7 @@ h1 .mark,h2 .mark{text-shadow:0 0 22px rgba(255,190,92,.16)}
 <div id="balk"></div>
 <div id="voet"></div>
 </div>
+<div id="notitiepaneel"></div>
 
 <script>
 /* ===== Resultaten van de website: invullen na de meting ===== */
@@ -1081,20 +1239,23 @@ function ga(i){
   document.getElementById('voet').textContent = (i+1) + ' / ' + slides.length;
   document.getElementById('balk').style.width = ((i+1)/slides.length*100) + '%';
   try { history.replaceState(null,'','#'+(i+1)); } catch(e){}
+  notitiesBijwerken();
 }
 /* maximaal drie klikken per dia: elke klik voert één of meer deelstappen uit */
 const KLIKPLAN = {
-  's-raadsel':[2,2], 's-tabletten':[1,1,2], 's-tijdlijn':[2,2,2], 's-talenbeleid':[1,1,2],
+  's-raadsel':[2,2], 's-tabletten':[1,1,2], 's-tijdlijn':[2,2,1], 's-talenbeleid':[1,1,2],
   's-resultaten':[1,1,2], 's-cirkels':[2,1,1], 's-getallen':[2,1,1], 's-agent':[1,1,2],
   's-ss-data':[1,6,5], 's-niveaus':[4,1,2], 's-workshops':[3,1], 's-afw':[1,1,2],
-  's-afw-graad':[1,2,2], 's-olb':[1,1,2], 's-vakgroepen':[1,1,2]
+  's-afw-graad':[1,2,2], 's-olb':[1,1,2], 's-vakgroepen':[1,1,2],
+  's-pact-lk':[2,2,1], 's-pact-geld':[1,1,1], 's-pact-vragen':[2,2,1]
 };
 let klik = 0;
 function deelstap(s, h){
   if (h?.stap) return h.stap(++stap);
   const items = s.querySelectorAll('.verschijn,.cirkel'); if (stap < items.length){ items[stap++].classList.add('aan'); return true; } return false;
 }
-function volgende(){
+function volgende(){ volgendeStap(); notitiesBijwerken(); }
+function volgendeStap(){
   const s = slides[huidig], h = handlers[s.id], plan = KLIKPLAN[s.id];
   if (plan){
     if (klik < plan.length){ const k = plan[klik++], dia = huidig;
@@ -1105,11 +1266,13 @@ function volgende(){
   if (deelstap(s, h)) return;
   ga(huidig+1);
 }
-addEventListener('keydown', e=>{
+function toets(e){
   if (['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(e.key)){ e.preventDefault(); volgende(); }
   if (['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){ e.preventDefault(); ga(huidig-1); }
-  if (e.key==='f'||e.key==='F'){ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
-});
+  if ((e.key==='f'||e.key==='F') && e.view === window){ (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(()=>{}); }
+  if ((e.key==='n'||e.key==='N') && e.view === window){ e.preventDefault(); openNotities(); }
+}
+addEventListener('keydown', toets);
 podium.addEventListener('click', e=>{ if (e.target.closest('button,input')) return; e.clientX > innerWidth/3 ? volgende() : ga(huidig-1); });
 
 /* ===== titel: woordlabels met kansen ===== */
@@ -1351,10 +1514,6 @@ handlers['s-raadsel'] = {
     if (n === 3){ document.getElementById('gok1').classList.add('fout'); document.getElementById('gok2').classList.add('fout'); document.getElementById('gok3').classList.add('juist'); document.getElementById('tabletuitleg').style.opacity = 1; }
     return true; } return false; }
 };
-handlers['s-eanasir'] = {
-  in(){ const sl = document.getElementById('s-eanasir'); sl.classList.remove('gestempeld'); setTimeout(()=>sl.classList.add('gestempeld'), 900);
-    const nood = document.getElementById('eanood'); if (!nood.dataset.klaar){ nood.dataset.klaar = 1; schrijfTablet(kleitablet(nood, 500, 520, 7, 31), 0); } },
-  stap(n){ const items = slides[huidig].querySelectorAll('.verschijn'); if (n <= items.length){ items[n-1].classList.add('aan'); return true; } return false; } };
 const tw = document.getElementById('tabwafel');
 for (let i=0;i<100;i++){ const t = document.createElement('div'); t.className = 'tab'; tw.append(t); }
 handlers['s-tabletten'] = {
@@ -1369,7 +1528,7 @@ handlers['s-tijdlijn'] = {
   stap(n){ const s = slides[huidig], p = s.querySelectorAll('.tpunt'), d = s.querySelectorAll('.tstip');
     if (n <= 2){ p[n-1].classList.add('aan'); d[n-1].classList.add('aan'); return true; }
     if (n === 3){ document.getElementById('tgat').style.width = '350px'; document.getElementById('tgatlabel').classList.add('aan'); return true; }
-    if (n <= 6){ p[n-2].classList.add('aan'); d[n-2].classList.add('aan'); return true; }
+    if (n <= p.length+1){ p[n-2].classList.add('aan'); d[n-2].classList.add('aan'); return true; }
     return false; }
 };
 
@@ -1627,6 +1786,57 @@ handlers['s-zaakvak'] = {
     stap(){ actief = false; return false; }
   };
 })();
+
+/* ===== onderwijspact: 38 geldstromen worden 3 enveloppen ===== */
+(function(){
+  const box = document.getElementById('pstroom'); if (!box) return;
+  for (let i=0;i<38;i++){ const t = document.createElement('i'); t.style.transitionDelay = (i*16)+'ms'; box.append(t); }
+  handlers['s-pact-geld'] = {
+    in(){ document.getElementById('s-pact-geld').classList.remove('f1','f2'); },
+    stap(n){ const s = document.getElementById('s-pact-geld');
+      if (n === 1){ s.classList.add('f1'); return true; }
+      if (n === 2){ s.classList.add('f2'); return true; }
+      if (n === 3){ s.querySelector('.pkeuze').classList.add('aan'); return true; }
+      return false; }
+  };
+})();
+
+/* ===== sprekersnotities: toets N opent ze in een apart venster (bv. op je laptopscherm) ===== */
+var notitieVenster = null;
+function diaTitel(s){ const h = s && s.querySelector('h1,h2'); return h ? h.textContent.replace(/\s+/g,' ').trim() : ''; }
+function notitieHTML(){
+  const s = slides[huidig], n = s.querySelector('.notities'), plan = KLIKPLAN[s.id];
+  const tot = plan ? plan.length : Math.min(3, s.querySelectorAll('.verschijn,.cirkel').length || (handlers[s.id]?.stap ? 3 : 0));
+  const nu = plan ? klik : stap, volg = slides[huidig+1];
+  return `<div class="nkop">Dia ${huidig+1} / ${slides.length}${tot ? ` · klik ${Math.min(nu,tot)} van ${tot}` : ''}</div>`
+    + `<h2>${diaTitel(s) || '&nbsp;'}</h2>`
+    + `<div class="ntekst">${n ? n.innerHTML : '<p class="leeg">Geen notities bij deze dia.</p>'}</div>`
+    + `<div class="nvolg">Volgende dia: ${volg ? (diaTitel(volg) || 'zonder titel') : 'einde'}</div>`;
+}
+function notitiesBijwerken(){
+  try {
+    if (notitieVenster && !notitieVenster.closed){ const d = notitieVenster.document.getElementById('inhoud'); if (d) d.innerHTML = notitieHTML(); }
+    const p = document.getElementById('notitiepaneel'); if (p && p.classList.contains('open')) p.innerHTML = notitieHTML();
+  } catch(e){}
+}
+function openNotities(){
+  let w = null; try { w = window.open('', 'pv-notities', 'width=860,height=700'); } catch(e){}
+  if (!w){ document.getElementById('notitiepaneel').classList.toggle('open'); notitiesBijwerken(); return; }
+  notitieVenster = w; const d = w.document;
+  d.open(); d.write(`<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><title>Sprekersnotities</title><style>
+    body{margin:0;background:#0b0e15;color:#E6E3DC;font:400 24px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;padding:26px 34px}
+    .nkop{font:700 15px ui-monospace,Menlo,Consolas,monospace;color:#5EDCEC;letter-spacing:.08em;text-transform:uppercase}
+    h2{font-size:32px;line-height:1.15;margin:10px 0 18px;color:#fff}
+    .ntekst p{margin:0 0 16px} .ntekst b{color:#FFBE5C}
+    .klik{display:block;font:700 15px ui-monospace,Menlo,Consolas,monospace;color:#5EDCEC;letter-spacing:.04em;margin-bottom:2px}
+    .leeg{color:#A9B0BD;font-style:italic} .bron{color:#A9B0BD;font-size:16px}
+    .nvolg{margin-top:22px;padding-top:12px;border-top:1px solid rgba(190,206,228,.26);color:#A9B0BD;font-size:18px}
+    .tip{color:#6E7685;font-size:14px;margin-top:18px}
+  </style></head><body><div id="inhoud"></div><p class="tip">Pijltjes, spatie of je presenter werken ook in dit venster.</p></body></html>`);
+  d.close();
+  w.addEventListener('keydown', toets);
+  notitiesBijwerken(); try { w.focus(); } catch(e){}
+}
 
 /* ===== sfeer: van nacht naar dageraad, elke dia een tikje lichter ===== */
 (function(){
