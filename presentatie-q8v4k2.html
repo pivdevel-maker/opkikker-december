@@ -285,26 +285,30 @@ h2{font-size:72px;margin-bottom:34px}
 @keyframes krimp{to{transform:scaleY(.96) translateX(6px)}}
 
 /* hospiteerdagen */
-.hospwrap{display:grid;grid-template-columns:620px 1fr;gap:50px;align-items:center;margin-top:0}
-.hospstats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+.hospwrap{display:grid;grid-template-columns:470px 1fr;gap:44px;align-items:center;margin-top:0}
+.hospstats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
 .hospstats div{border:3px solid var(--inkt);background:#fff;padding:10px 16px;box-shadow:7px 7px 0 var(--inkt)}
-.hospstats b{display:block;font:800 50px "Bricolage Grotesque";line-height:1}
-.hospstats span{font:500 18px "IBM Plex Mono"}
-.hosptekst p{font-size:27px;line-height:1.4;margin:0 0 18px}
+.hospstats b{display:block;font:800 46px "Bricolage Grotesque";line-height:1}
+.hospstats span{font:500 15px "IBM Plex Mono";display:block;margin-top:4px}
+.hosptekst p{font-size:26px;line-height:1.35;margin:0 0 14px}
 .hospdank{border-left:8px solid var(--rood);padding-left:22px}
 .hospnamen{display:flex;flex-wrap:wrap;gap:8px 10px;margin:-6px 0 18px}
-.hospnamen span{font:600 22px "IBM Plex Mono";background:#fff;border:2.5px solid var(--inkt);padding:4px 12px;box-shadow:4px 4px 0 var(--inkt);opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.hospnamen span{font:600 19px "IBM Plex Mono";background:#fff;border:2.5px solid var(--inkt);padding:3px 10px;box-shadow:4px 4px 0 var(--inkt);opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
 .verschijn.aan .hospnamen span{opacity:1;transform:none}
-.verschijn.aan .hospnamen span:nth-child(1){transition-delay:0.15s}
-.verschijn.aan .hospnamen span:nth-child(2){transition-delay:0.30s}
-.verschijn.aan .hospnamen span:nth-child(3){transition-delay:0.45s}
-.verschijn.aan .hospnamen span:nth-child(4){transition-delay:0.60s}
-.verschijn.aan .hospnamen span:nth-child(5){transition-delay:0.75s}
-.verschijn.aan .hospnamen span:nth-child(6){transition-delay:0.90s}
-.verschijn.aan .hospnamen span:nth-child(7){transition-delay:1.05s}
-.verschijn.aan .hospnamen span:nth-child(8){transition-delay:1.20s}
-.verschijn.aan .hospnamen span:nth-child(9){transition-delay:1.35s}
-.verschijn.aan .hospnamen span:nth-child(10){transition-delay:1.50s}
+.verschijn.aan .hospnamen span:nth-child(1){transition-delay:0.12s}
+.verschijn.aan .hospnamen span:nth-child(2){transition-delay:0.24s}
+.verschijn.aan .hospnamen span:nth-child(3){transition-delay:0.36s}
+.verschijn.aan .hospnamen span:nth-child(4){transition-delay:0.48s}
+.verschijn.aan .hospnamen span:nth-child(5){transition-delay:0.60s}
+.verschijn.aan .hospnamen span:nth-child(6){transition-delay:0.72s}
+.verschijn.aan .hospnamen span:nth-child(7){transition-delay:0.84s}
+.verschijn.aan .hospnamen span:nth-child(8){transition-delay:0.96s}
+.verschijn.aan .hospnamen span:nth-child(9){transition-delay:1.08s}
+.verschijn.aan .hospnamen span:nth-child(10){transition-delay:1.20s}
+.verschijn.aan .hospnamen span:nth-child(11){transition-delay:1.32s}
+.verschijn.aan .hospnamen span:nth-child(12){transition-delay:1.44s}
+.verschijn.aan .hospnamen span:nth-child(13){transition-delay:1.56s}
+.verschijn.aan .hospnamen span:nth-child(14){transition-delay:1.68s}
 
 .bezoeker{transition:transform 2.6s cubic-bezier(.4,0,.3,1),opacity .4s}
 #hospsvg .raam{transition:fill .5s}
@@ -872,7 +876,7 @@ h2{font-size:72px;margin-bottom:34px}
   <div><span class="kicker">Een woord van dank</span></div>
   <h2>Dank je wel voor de <span class="mark">hospiteerdagen</span></h2>
   <div class="hospwrap">
-    <svg id="hospsvg" viewBox="0 0 760 520" width="620" height="424">
+    <svg id="hospsvg" viewBox="0 0 760 520" width="470" height="321">
       <line x1="0" y1="470" x2="760" y2="470" stroke="#1b1b1b" stroke-width="5"/>
       <rect x="430" y="120" width="300" height="350" fill="#fff" stroke="#1b1b1b" stroke-width="5"/>
       <path d="M410 125 L580 40 L750 125 Z" fill="#ff533d" stroke="#1b1b1b" stroke-width="5" stroke-linejoin="round"/>
@@ -890,7 +894,7 @@ h2{font-size:72px;margin-bottom:34px}
         <div><b data-tot="10">0</b><span>vakken om te proeven</span></div>
       </div>
       <div class="verschijn"><p>Merci aan wie zijn <span class="mark">klas openzette</span> en een les op maat maakte:</p>
-        <div class="hospnamen"><span>Lotte Selders</span><span>Dhr. Ben El Abed</span></div></div>
+        <div class="hospnamen"><span>Sidney Aelbrecht</span><span>Heleen Allary</span><span>Soufiane Ben El Abed</span><span>Anja Capiau</span><span>Steffi Cardoen</span><span>Younes El Rhifari</span><span>Kellen Havaux</span><span>Anaïs Jansoone</span><span>Donna Rogge</span><span>Romane Schietecat</span><span>Tijs Schouppe</span><span>Lotte Selders</span><span>Sylvie Vandensteen</span><span>Kato Vander Gucht</span></div></div>
       <div class="verschijn hospdank"><p>En aan onze begeleiders:</p>
         <div class="hospnamen"><span>Delfine</span><span>Marleen</span><span>Rayane</span><span>Sami</span><span>Severine</span><span>Soufiane</span><span>Veerle</span><span>Veronique</span></div></div>
     </div>
