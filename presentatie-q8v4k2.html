@@ -122,21 +122,6 @@ h2{font-size:72px;margin-bottom:34px}
 .vector{position:absolute;left:1060px;top:250px;width:440px;font:500 22px "IBM Plex Mono";line-height:1.6}
 .vector b{font:700 34px "Archivo"}
 .vector p{font:400 27px "Source Serif 4";line-height:1.45}
-#puntgrafiek{position:absolute;left:120px;top:240px;width:880px;height:580px;border:1.5px solid var(--lijn);background:var(--paneel)}
-#pgsvg{display:block}
-#pgsvg .pgp{transition:opacity .5s}
-#pgsvg .ring{transition:opacity .35s}
-#pgsvg .pzone,#pgsvg .plijn,#pgsvg .zlab{transition:opacity .6s}
-#pgsvg text{paint-order:stroke;stroke:#12161A;stroke-width:6px;stroke-linejoin:round}
-.puntuitleg{position:absolute;left:1060px;top:250px;width:440px}
-.pstap{font:400 27px/1.45 "Source Serif 4",serif;margin:0 0 38px;color:var(--tekst);opacity:0;transform:translateY(12px);transition:opacity .6s,transform .6s}
-.pstap.aan{opacity:1;transform:none}
-.pstap b{font-weight:700;color:var(--wit)}
-.plegende,.pfout{display:block;margin-top:12px;font:500 19px "IBM Plex Mono",monospace;color:var(--zacht)}
-.plegende i{display:inline-block;width:15px;height:15px;margin:0 9px 0 0;vertical-align:-1px}
-.pl-gewoon{border-radius:50%;background:#86BCC9}
-.pl-spam{background:#C9605A;margin-left:26px!important}
-.pfout b{font-size:26px;color:#DB8E4E}
 
 /* agent */
 #lus{position:absolute;left:100px;top:220px;width:620px;height:620px}
@@ -1032,24 +1017,6 @@ h1 .mark,h2 .mark{text-shadow:none}
   </div>
 </section>
 
-<!-- 4b punten en een lijn -->
-<section class="slide" id="s-punten">
-  <div><span class="kicker">Machine learning, in beeld</span></div>
-  <h2>Leren is een <span class="mark">lijn zoeken</span> tussen punten</h2>
-  <div id="puntgrafiek"><svg id="pgsvg" viewBox="0 0 880 580" width="880" height="580" role="img" aria-label="Grafiek: mails als punten, een lijn scheidt spam van gewone mail"></svg></div>
-  <div class="puntuitleg">
-    <p class="pstap"><b>Elke mail is een punt.</b><span class="plegende"><i class="pl-gewoon"></i>gewone mail<i class="pl-spam"></i>spam</span></p>
-    <p class="pstap"><b>Leren</b> = de lijn bijstellen tot er weinig fouten zijn.<span class="pfout">fout ingedeeld: <b id="pfout">–</b></span></p>
-    <p class="pstap">Deze lijn: <b>3 getallen</b>.<br>Een taalmodel: <span class="mark">miljarden</span>.</p>
-  </div>
-  <aside class="notities">
-    <p><span class="klik">Bij het openen</span> Hoe leert een computer dan? Een eenvoudig voorbeeld: spam herkennen.</p>
-    <p><span class="klik">Klik 1 · punten</span> Elke mail wordt een punt in een grafiek. Hoe meer verdachte woorden zoals "gratis" of "klik hier", hoe meer naar rechts. Hoe meer links, hoe hoger. Rond is een gewone mail, vierkant is spam. Dat weten we al: dit zijn de voorbeelden waaruit het model leert.</p>
-    <p><span class="klik">Klik 2 · de lijn</span> Het model begint met een willekeurige lijn: alles aan de rode kant noemt het spam. Eerst liggen veel punten aan de verkeerde kant (de oranje ringen). Het model verschuift en draait de lijn telkens een beetje, tot er bijna geen fouten meer zijn. Eén mail blijft fout: een nieuwsbrief met veel links. Perfect wordt het nooit.</p>
-    <p><span class="klik">Klik 3 · een nieuwe mail</span> Komt er een nieuwe mail binnen, dan kijkt het model alleen aan welke kant van de lijn die valt. Deze lijn ligt vast met 3 getallen: dat zijn de "gewichten" van daarnet. Een taalmodel doet in wezen hetzelfde, maar met miljarden getallen, en in plaats van een rechte lijn op een blad een sterk geplooide grens in duizenden dimensies. Straks zien we dat ook woorden punten worden.</p>
-  </aside>
-</section>
-
 <!-- 5 taalmodel -->
 <section class="slide" id="s-taalmodel">
   <div><span class="kicker">Een taalmodel</span></div>
@@ -1601,70 +1568,6 @@ handlers['s-getallen'] = {
   stap(n){ if (n<=3){ kaartEl.querySelectorAll(`[data-groep="${n-1}"]`).forEach((p,i)=>setTimeout(()=>p.classList.add('aan'),i*120)); return true; }
     if (n===4){ document.querySelector('#s-getallen .vector').classList.add('aan'); return true; } return false; }
 };
-
-/* ===== punten en een lijn: zo leert een model ===== */
-(function(){
-  const svg = document.getElementById('pgsvg'); if (!svg) return; const NS = 'http://www.w3.org/2000/svg';
-  const X0 = 86, X1 = 850, Y0 = 34, Y1 = 506;
-  const sx = v => X0 + v/10*(X1-X0), sy = v => Y1 - v/10*(Y1-Y0);
-  const el = (n, a, ouder = svg)=>{ const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); ouder.append(e); return e; };
-  const tekst = (x, y, t, a = {}, ouder = svg)=>{ const e = el('text', Object.assign({x, y, fill:'#A9B0BD', 'font-family':'IBM Plex Mono, monospace', 'font-size':17}, a), ouder); e.textContent = t; return e; };
-  el('line', {x1:X0, y1:Y1, x2:X1, y2:Y1, stroke:'rgba(228,222,211,.35)', 'stroke-width':1.5});
-  el('line', {x1:X0, y1:Y0, x2:X0, y2:Y1, stroke:'rgba(228,222,211,.35)', 'stroke-width':1.5});
-  tekst(X1, Y1+42, 'verdachte woorden (gratis, klik hier …) →', {'text-anchor':'end'});
-  tekst(0, 0, 'aantal links →', {transform:`translate(${X0-26},${Y1}) rotate(-90)`});
-  const zone = el('polygon', {class:'pzone', fill:'rgba(201,96,90,.11)', opacity:0});
-  const lijn = el('line', {class:'plijn', stroke:'#E4DED3', 'stroke-width':3, 'stroke-linecap':'round', opacity:0});
-  const zSpam = tekst(sx(9.8), sy(9.5), 'spam', {class:'zlab', 'text-anchor':'end', fill:'#C9605A', 'font-size':19, opacity:0});
-  const zGewoon = tekst(sx(.3), sy(.35), 'gewone mail', {class:'zlab', fill:'#86BCC9', 'font-size':19, opacity:0});
-  const GEWOON = [[1,1],[2.7,.45],[.5,2.5],[3,1.5],[1.5,3.5],[4,.8],[2.5,2.8],[.8,5],[3.5,3.2],[5,1.2],[1.2,6.2],[4.2,2.5],[6.5,.8],[2.2,4.6],[6,3.5]];
-  const SPAM = [[8,7],[9,5],[7,8.5],[5.6,5.4],[8.5,2.8],[5.2,7.8],[9.2,8.8],[7.2,4.6],[4.6,8.6],[6.8,3.2],[3.8,6.9]];
-  const vorm = (g, x, y, spam, kleur)=> spam ? el('rect', {x:x-10, y:y-10, width:20, height:20, fill:kleur}, g) : el('circle', {cx:x, cy:y, r:11, fill:kleur}, g);
-  const punten = [...GEWOON.map(p=>({p, spam:false})), ...SPAM.map(p=>({p, spam:true}))];
-  punten.forEach((d, i)=>{ const x = sx(d.p[0]), y = sy(d.p[1]);
-    d.ring = el('circle', {class:'ring', cx:x, cy:y, r:21, fill:'none', stroke:'#DB8E4E', 'stroke-width':2.5, opacity:0});
-    d.g = el('g', {class:'pgp', opacity:0}); vorm(d.g, x, y, d.spam, d.spam ? '#C9605A' : '#86BCC9'); d.volg = (i*7) % punten.length; });
-  const NIEUW = [7.6, 6.0], nieuw = el('g', {class:'pgp', opacity:0});
-  const nVraag = el('g', {}, nieuw); el('circle', {cx:sx(NIEUW[0]), cy:sy(NIEUW[1]), r:13, fill:'#E4DED3'}, nVraag);
-  const q = el('text', {x:sx(NIEUW[0]), y:sy(NIEUW[1])+6, 'text-anchor':'middle', 'font-family':'Archivo, sans-serif', 'font-weight':800, 'font-size':17, fill:'#080B0E'}, nVraag); q.textContent = '?';
-  const nSpam = el('g', {opacity:0, style:'transition:opacity .6s'}, nieuw); vorm(nSpam, sx(NIEUW[0]), sy(NIEUW[1]), true, '#C9605A');
-  el('circle', {cx:sx(NIEUW[0]), cy:sy(NIEUW[1]), r:22, fill:'none', stroke:'#E4DED3', 'stroke-width':2}, nSpam);
-  const nLab = tekst(sx(NIEUW[0])-34, sy(NIEUW[1])+6, 'nieuwe mail →', {'text-anchor':'end', fill:'#E4DED3', 'font-size':18}, nieuw);
-  // de lijn: w1·x + w2·y + b = 0, spam als het resultaat positief is
-  const START = [0, 1, -2], EIND = [1, .8, -8], STAPPEN = 6;
-  const f = (w, p)=> w[0]*p[0] + w[1]*p[1] + w[2];
-  function teken(w){
-    const s = [], hoek = [[0,0],[10,0],[10,10],[0,10]];
-    if (w[1]) [0,10].forEach(x=>{ const y = -(w[0]*x + w[2])/w[1]; if (y >= 0 && y <= 10) s.push([x,y]); });
-    if (w[0]) [0,10].forEach(y=>{ const x = -(w[1]*y + w[2])/w[0]; if (x >= 0 && x <= 10) s.push([x,y]); });
-    if (s.length >= 2){ s.sort((a,b)=>a[0]-b[0] || a[1]-b[1]); const a = s[0], b = s[s.length-1];
-      lijn.setAttribute('x1', sx(a[0])); lijn.setAttribute('y1', sy(a[1])); lijn.setAttribute('x2', sx(b[0])); lijn.setAttribute('y2', sy(b[1])); }
-    const poly = []; hoek.forEach((c, i)=>{ const d = hoek[(i+1)%4], fc = f(w,c), fd = f(w,d);
-      if (fc > 0) poly.push(c); if ((fc > 0) !== (fd > 0)){ const u = fc/(fc-fd); poly.push([c[0]+u*(d[0]-c[0]), c[1]+u*(d[1]-c[1])]); } });
-    zone.setAttribute('points', poly.map(c=>sx(c[0])+','+sy(c[1])).join(' '));
-    let fout = 0; punten.forEach(d=>{ const mis = (f(w, d.p) > 0) !== d.spam; if (mis) fout++; d.ring.setAttribute('opacity', mis ? 1 : 0); });
-    document.getElementById('pfout').textContent = fout;
-  }
-  let timers = [];
-  const later = (fn, ms)=> timers.push(setTimeout(fn, ms));
-  const rustig = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const uitleg = ()=> document.querySelectorAll('#s-punten .pstap');
-  handlers['s-punten'] = {
-    in(){ timers.forEach(clearTimeout); timers = [];
-      punten.forEach(d=>{ d.g.setAttribute('opacity', 0); d.ring.setAttribute('opacity', 0); });
-      [zone, lijn, zSpam, zGewoon, nieuw, nSpam].forEach(e=>e.setAttribute('opacity', 0)); nVraag.setAttribute('opacity', 1); nLab.textContent = 'nieuwe mail →';
-      uitleg().forEach(p=>p.classList.remove('aan')); document.getElementById('pfout').textContent = '–'; },
-    stap(n){
-      if (n === 1){ uitleg()[0].classList.add('aan'); punten.forEach(d=>later(()=>d.g.setAttribute('opacity', 1), rustig ? 0 : 200 + d.volg*55)); return true; }
-      if (n === 2){ uitleg()[1].classList.add('aan'); teken(START); [zone, lijn, zSpam, zGewoon].forEach(e=>e.setAttribute('opacity', 1));
-        if (rustig){ teken(EIND); return true; }
-        for (let k = 1; k <= STAPPEN; k++) later(()=>{ const u = 1 - Math.pow(1 - k/STAPPEN, 2); teken(START.map((v,i)=>v + u*(EIND[i]-v))); }, 900 + k*700);
-        return true; }
-      if (n === 3){ uitleg()[2].classList.add('aan'); teken(EIND); nieuw.setAttribute('opacity', 1);
-        later(()=>{ nVraag.setAttribute('opacity', 0); nSpam.setAttribute('opacity', 1); nLab.textContent = 'nieuwe mail: spam'; }, rustig ? 0 : 1300); return true; }
-      return false; }
-  };
-})();
 
 /* ===== agent-lus ===== */
 (function(){
