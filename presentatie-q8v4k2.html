@@ -1558,7 +1558,7 @@ document.getElementById('tkies').onclick = ()=>{ let r = Math.random(), i = 0; w
 const GROEPEN = [
   {naam:'dieren',kleur:'#21A9BE',x:120,y:70,w:[['kat',150,170],['hond',250,140],['konijn',180,260],['hamster',300,230]]},
   {naam:'schoolvakken',kleur:'#D4861F',x:560,y:50,w:[['wiskunde',610,120],['Frans',740,190],['geschiedenis',620,240],['LO',770,110]]},
-  {naam:'feestdagen',kleur:'#D0453D',x:420,y:370,w:[['Kerstmis',570,430],['Nieuwjaar',720,480],['sneeuw',610,520],['Sinterklaas',450,480]]}];
+  {naam:'feestdagen',kleur:'#D0453D',x:420,y:370,w:[['Kerstmis',570,430],['Nieuwjaar',720,480],['Carnaval',610,520],['Sinterklaas',450,480]]}];
 const kaartEl = document.getElementById('kaart');
 GROEPEN.forEach((g,gi)=>{ const n = document.createElement('div'); n.className='groepnaam'; n.dataset.groep=gi; n.style.left=g.x+'px'; n.style.top=g.y+'px'; n.textContent=g.naam; kaartEl.append(n);
   g.w.forEach(([w,x,y])=>{ const p = document.createElement('div'); p.className='pt'; p.dataset.groep=gi; p.style.left=x+'px'; p.style.top=y+'px';
